@@ -24,6 +24,7 @@ import { RegionalCoverWarning } from "./regional-cover-warning";
 import { countWeekdays } from "@/lib/utils";
 import { countWorkingDays } from "@/lib/working-week";
 import { AddChildForm, childName, usageLine, useChildren } from "@/components/team/children";
+import { AskLink } from "@/components/assistant/ask-link";
 
 type LeaveType = {
   id: string;
@@ -65,13 +66,24 @@ type LeaveBalance = {
   avgHoursPerDay?: number;
 };
 
+/** "2026-12-22" → "22 Dec 2026", for questions to Ask Coverboard. */
+function formatAskDate(ymd: string): string {
+  const d = new Date(`${ymd}T00:00:00Z`);
+  return Number.isNaN(+d)
+    ? ymd
+    : d.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
+}
+
 export function RequestForm({
   leaveTypes,
   currentUserId,
   teamMembers,
+  initial,
 }: {
   leaveTypes: LeaveType[];
   currentUserId?: string;
+  /** Fields filled in from a link, e.g. Ask Coverboard's Book button. Checked by the page. */
+  initial?: { leaveTypeId?: string; startDate?: string; endDate?: string; fromAssistant?: boolean };
   /**
    * Admins and managers: the team, so they can record leave for someone else
    * (e.g. maternity leave from a MATB1). Recorded as approved.
@@ -84,9 +96,9 @@ export function RequestForm({
   const [subjectId, setSubjectId] = useState(currentUserId ?? "");
   const forSomeoneElse = !!currentUserId && !!subjectId && subjectId !== currentUserId;
   const subjectName = teamMembers?.find((m) => m.id === subjectId)?.name ?? null;
-  const [startDate, setStartDate] = useState("");
-  const [endDate, setEndDate] = useState("");
-  const [leaveTypeId, setLeaveTypeId] = useState("");
+  const [startDate, setStartDate] = useState(initial?.startDate ?? "");
+  const [endDate, setEndDate] = useState(initial?.endDate ?? initial?.startDate ?? "");
+  const [leaveTypeId, setLeaveTypeId] = useState(initial?.leaveTypeId ?? "");
   const [note, setNote] = useState("");
   const [sicknessNote, setSicknessNote] = useState("");
   const [evidenceProvided, setEvidenceProvided] = useState(false);
@@ -418,6 +430,11 @@ export function RequestForm({
 
   return (
     <form onSubmit={handleSubmit} className="space-y-6">
+      {initial?.fromAssistant && (
+        <div className="rounded-md border border-brand-100 bg-brand-50/60 p-3 text-sm text-gray-700">
+          Filled in from Ask Coverboard. Check the details, then submit.
+        </div>
+      )}
       {error && (
         <div className="rounded-md bg-red-50 p-3 text-sm text-red-700">
           {error}
@@ -506,6 +523,14 @@ export function RequestForm({
         <p className="-mt-4 text-xs text-gray-500">
           <span className="font-medium text-gray-700">{selectedTypeMeaning.term}:</span> {selectedTypeMeaning.meaning}
         </p>
+      )}
+      {selectedLeaveType && startDate && endDate && !forSomeoneElse && (
+        <AskLink
+          className="-mt-3 text-xs"
+          question={`Will ${leaveTypeListName(selectedLeaveType.name)} from ${formatAskDate(startDate)} to ${formatAskDate(endDate)} be paid, and how much of my balance would it use?`}
+        >
+          Will this be paid?
+        </AskLink>
       )}
 
       {/* Unpaid parental leave: which child (limits are per child) */}

@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useSession, signOut } from "next-auth/react";
 import { Avatar } from "@/components/ui/avatar";
 import { LogOut, Menu } from "lucide-react";
+import { AskButton } from "@/components/assistant/ask-link";
 
 export function Topbar({ onMenuClick }: { onMenuClick?: () => void }) {
   const { data: session } = useSession();
@@ -27,6 +28,7 @@ export function Topbar({ onMenuClick }: { onMenuClick?: () => void }) {
       </div>
 
       <div className="flex items-center gap-3 md:gap-4">
+        <AskButton />
         {user && (
           <div className="flex items-center gap-2 md:gap-3">
             <Link href="/settings/profile" className="flex items-center gap-2 md:gap-3 hover:opacity-80 transition-opacity">

@@ -6,7 +6,16 @@ import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/com
 
 export const metadata: Metadata = { title: "New Request" };
 
-export default async function NewRequestPage() {
+const YMD = /^\d{4}-\d{2}-\d{2}$/;
+const ymdOrUndefined = (v: string | string[] | undefined) =>
+  typeof v === "string" && YMD.test(v) && !Number.isNaN(Date.parse(v)) ? v : undefined;
+
+export default async function NewRequestPage({
+  searchParams,
+}: {
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
+}) {
+  const params = await searchParams;
   const { session } = await requireActiveSession();
   const orgId = (session.user as Record<string, unknown>).organizationId as string;
   const currentUserId = (session.user as Record<string, unknown>).id as string;
@@ -26,6 +35,17 @@ export default async function NewRequestPage() {
     },
     orderBy: { name: "asc" },
   });
+
+  // Filled in from a link (Ask Coverboard's Book button). Only a leave type of
+  // this team and real dates are used; anything else is ignored.
+  const start = ymdOrUndefined(params.start);
+  const end = ymdOrUndefined(params.end);
+  const initial = {
+    leaveTypeId: leaveTypes.find((leaveType) => leaveType.id === params.leaveType)?.id,
+    startDate: start,
+    endDate: end && start && end >= start ? end : undefined,
+    fromAssistant: params.from === "assistant",
+  };
 
   // Admins and managers can record leave for someone on their team.
   const teamMembers = canRecordForOthers
@@ -62,6 +82,7 @@ export default async function NewRequestPage() {
             leaveTypes={leaveTypes}
             currentUserId={currentUserId}
             teamMembers={teamMembers}
+            initial={initial}
           />
         </CardContent>
       </Card>

@@ -8,6 +8,7 @@ import { TrialBanner } from "@/components/layout/trial-banner";
 import { PastDueBanner } from "@/components/layout/past-due-banner";
 import { DeletionScheduledBanner } from "@/components/layout/deletion-scheduled-banner";
 import { EmailVerificationBanner } from "@/components/layout/email-verification-banner";
+import { getAssistantClientConfig } from "@/lib/assistant/access";
 
 export default async function DashboardLayout({
   children,
@@ -29,6 +30,7 @@ export default async function DashboardLayout({
         subscriptionStatus: true,
         cardAdded: true,
         deletionScheduledFor: true,
+        plan: true,
       },
     }),
     prisma.user.findUnique({
@@ -66,5 +68,15 @@ export default async function DashboardLayout({
     </>
   ) : null;
 
-  return <DashboardShell banner={banner}>{children}</DashboardShell>;
+  const assistant = await getAssistantClientConfig(
+    orgId,
+    org?.plan,
+    (role as "ADMIN" | "MANAGER" | "MEMBER" | undefined) ?? "MEMBER"
+  );
+
+  return (
+    <DashboardShell banner={banner} assistant={assistant}>
+      {children}
+    </DashboardShell>
+  );
 }

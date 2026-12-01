@@ -925,3 +925,37 @@ export function rightToWorkRecheckEmail(data: {
     `),
   };
 }
+
+// ─── Ask Coverboard: a question passed to HR ─────────────────────────
+
+export function assistantAskHrEmail(data: {
+  askerName: string;
+  askerEmail: string;
+  orgName: string;
+  question: string;
+  answer: string;
+}): { subject: string; html: string } {
+  const para = (t: string) =>
+    esc(t)
+      .split(/\n{2,}/)
+      .map((p) => `<p style="margin:0 0 10px;font-size:14px;color:#111827;line-height:1.6;">${p.replace(/\n/g, "<br>")}</p>`)
+      .join("");
+  return {
+    subject: `${data.askerName} has a leave question`,
+    html: layout(`
+      <h1 style="margin:0 0 8px;font-size:20px;color:#111827;">${esc(data.askerName)} has a leave question</h1>
+      <p style="margin:0 0 20px;font-size:14px;color:#6b7280;line-height:1.6;">
+        They asked Ask Coverboard and chose to send it to HR at ${esc(data.orgName)}. Reply to this email to answer them at ${esc(data.askerEmail)}.
+      </p>
+      <p style="margin:0 0 4px;font-size:12px;font-weight:600;color:#6b7280;text-transform:uppercase;letter-spacing:.05em;">Their question</p>
+      ${para(data.question)}
+      ${
+        data.answer
+          ? `<p style="margin:16px 0 4px;font-size:12px;font-weight:600;color:#6b7280;text-transform:uppercase;letter-spacing:.05em;">What Ask Coverboard told them</p>
+      <div style="border-left:3px solid #e5e7eb;padding-left:12px;">${para(data.answer)}</div>`
+          : ""
+      }
+      <p style="margin:16px 0 0;font-size:13px;color:#9ca3af;line-height:1.6;">Ask Coverboard gives guidance only. Please check the answer before relying on it.</p>
+    `),
+  };
+}

@@ -25,7 +25,7 @@ import { Input } from "@/components/ui/input";
 import { Dialog } from "@/components/ui/dialog";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useToast } from "@/components/ui/toast";
-import { Plus, MessageSquare, CheckCircle, XCircle, User, ChevronRight, SquareKanban, ExternalLink, Unlink, Pencil, Trash2, AlertTriangle, Banknote, MapPin, CreditCard } from "lucide-react";
+import { Plus, MessageSquare, CheckCircle, XCircle, User, ChevronRight, SquareKanban, ExternalLink, Unlink, Pencil, Trash2, AlertTriangle, Banknote, MapPin, CreditCard, MessageCircleQuestion } from "lucide-react";
 import { EarningsCoveragePanel } from "@/components/settings/earnings-coverage-panel";
 import { Select } from "@/components/ui/select";
 import { cn } from "@/lib/utils";
@@ -654,6 +654,28 @@ export default function SettingsPage() {
                   <div>
                     <p className="text-sm font-semibold text-gray-900">Billing &amp; plan</p>
                     <p className="text-xs text-gray-500">Manage your subscription, invoices, and payment method</p>
+                  </div>
+                </div>
+                <ChevronRight size={18} className="text-gray-400" />
+              </div>
+            </CardContent>
+          </Card>
+        </Link>
+      )}
+
+      {/* Ask Coverboard link (admin only) */}
+      {isAdmin && (
+        <Link href="/settings/assistant">
+          <Card className="hover:border-brand-200 hover:shadow-sm transition-all cursor-pointer">
+            <CardContent className="py-4">
+              <div className="flex items-center justify-between">
+                <div className="flex items-center gap-3">
+                  <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-brand-50 text-brand-600">
+                    <MessageCircleQuestion size={18} />
+                  </div>
+                  <div>
+                    <p className="text-sm font-semibold text-gray-900">Ask Coverboard</p>
+                    <p className="text-xs text-gray-500">The leave assistant: turn it on, add your policy, see questions it couldn&apos;t answer</p>
                   </div>
                 </div>
                 <ChevronRight size={18} className="text-gray-400" />

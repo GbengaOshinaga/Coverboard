@@ -6,6 +6,7 @@ import { leaveYearForOrg } from "@/lib/leave-year-server";
 import { prisma } from "@/lib/prisma";
 import { getUserLeaveBalances } from "@/lib/leave-balances";
 import { LeaveBalances } from "@/components/dashboard/leave-balances";
+import { AskSuggestions } from "@/components/assistant/ask-link";
 import { MyRequests } from "@/components/leave/my-requests";
 import { MyCoverRequests } from "@/components/dashboard/my-cover-requests";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -157,6 +158,7 @@ export default async function MyTimeOffPage() {
       )}
 
       <LeaveBalances balances={balances} />
+      <AskSuggestions ids={["carry", "sick", "paternity"]} />
 
       <div>
         <h2 className="mb-3 text-lg font-semibold text-gray-900">
