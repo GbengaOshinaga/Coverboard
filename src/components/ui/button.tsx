@@ -12,7 +12,7 @@ const Button = forwardRef<HTMLButtonElement, ButtonProps>(
       <button
         ref={ref}
         className={cn(
-          "inline-flex items-center justify-center rounded-md font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50",
+          "inline-flex items-center justify-center rounded-md font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50",
           {
             "bg-brand-600 text-white hover:bg-brand-700": variant === "default",
             "border border-gray-300 bg-white text-gray-700 hover:bg-gray-50":
@@ -23,7 +23,7 @@ const Button = forwardRef<HTMLButtonElement, ButtonProps>(
           },
           {
             "h-8 px-3 text-sm": size === "sm",
-            "h-10 px-4 text-sm": size === "md",
+            "h-11 px-5 text-sm": size === "md",
             "h-12 px-6 text-base": size === "lg",
           },
           className

@@ -51,7 +51,7 @@ export function Dialog({
         className={cn(
           // Cap height to viewport and let the body scroll so tall dialogs
           // (e.g. the member form) don't overflow off-screen on phones.
-          "relative z-50 mx-4 flex max-h-[90vh] w-full max-w-lg flex-col overflow-y-auto rounded-lg bg-white p-4 shadow-xl sm:mx-auto sm:p-6",
+          "relative z-50 mx-4 flex max-h-[90vh] w-full max-w-lg flex-col overflow-y-auto rounded-xl bg-clay-canvas p-4 shadow-xl sm:mx-auto sm:p-6",
           className
         )}
       >

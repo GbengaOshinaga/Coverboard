@@ -8,7 +8,7 @@ export function LandingNavbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
 
   return (
-    <header className="fixed top-0 left-0 right-0 z-50 bg-white/80 backdrop-blur-md border-b border-gray-100">
+    <header className="fixed top-0 left-0 right-0 z-50 bg-clay-canvas/80 backdrop-blur-md border-b border-gray-200">
       <nav className="mx-auto max-w-6xl flex items-center justify-between px-6 py-4">
         <Link href="/" className="flex items-center gap-2">
           <div className="h-8 w-8 rounded-lg bg-brand-600 flex items-center justify-center text-white font-bold text-sm">
@@ -33,7 +33,7 @@ export function LandingNavbar() {
           </Link>
           <Link
             href="/signup"
-            className="text-sm font-medium text-white bg-brand-600 hover:bg-brand-700 px-4 py-2 rounded-lg transition-colors"
+            className="text-sm font-semibold text-white bg-brand-600 hover:bg-brand-700 px-5 py-2.5 rounded-md transition-colors"
           >
             Get started free
           </Link>
@@ -49,14 +49,14 @@ export function LandingNavbar() {
       </nav>
 
       {mobileOpen && (
-        <div className="md:hidden border-t border-gray-100 bg-white px-6 py-4 space-y-3">
+        <div className="md:hidden border-t border-gray-200 bg-clay-canvas px-6 py-4 space-y-3">
           <a href="/#features" onClick={() => setMobileOpen(false)} className="block text-sm text-gray-600 py-2">Features</a>
           <a href="/#how-it-works" onClick={() => setMobileOpen(false)} className="block text-sm text-gray-600 py-2">How it works</a>
           <a href="/pricing" onClick={() => setMobileOpen(false)} className="block text-sm text-gray-600 py-2">Pricing</a>
           <Link href="/guides" onClick={() => setMobileOpen(false)} className="block text-sm text-gray-600 py-2">Guides</Link>
           <div className="flex flex-col gap-2 pt-2">
             <Link href="/login" className="text-sm font-medium text-gray-700 text-center py-2">Log in</Link>
-            <Link href="/signup" className="text-sm font-medium text-white bg-brand-600 text-center py-2 rounded-lg">Get started free</Link>
+            <Link href="/signup" className="text-sm font-semibold text-white bg-brand-600 text-center py-2.5 rounded-md">Get started free</Link>
           </div>
         </div>
       )}

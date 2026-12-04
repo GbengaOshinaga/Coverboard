@@ -23,15 +23,13 @@ import { PRICING } from "@/config/pricing";
 function HeroSection() {
   return (
     <section className="relative pt-32 pb-20 md:pt-40 md:pb-28 overflow-hidden">
-      <div className="absolute inset-0 -z-10 bg-gradient-to-b from-brand-50/60 to-white" />
-      <div className="absolute top-20 left-1/2 -translate-x-1/2 w-[800px] h-[800px] rounded-full bg-brand-100/40 blur-3xl -z-10" />
 
       <div className="mx-auto max-w-4xl px-6 text-center">
         <div className="mb-6 text-sm font-semibold uppercase tracking-wider text-brand-700">
           STAFF COVER FOR UK SHIFT-BASED TEAMS
         </div>
 
-        <h1 className="text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight text-gray-900 leading-[1.1]">
+        <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-medium tracking-display text-gray-950 leading-[1.02]">
           Know who's off. Know where you're short.
           <br />
         </h1>
@@ -257,16 +255,22 @@ const pillars = [
     title: "Leave",
     description: "Manage requests, balances and approvals.",
     preview: LeavePreview,
+    card: "bg-clay-lavender",
+    dark: false,
   },
   {
     title: "Absence",
     description: "See how sickness affects your team.",
     preview: AbsencePreview,
+    card: "bg-clay-peach",
+    dark: false,
   },
   {
     title: "Cover",
     description: "See who's available and get warned before a request leaves you short.",
     preview: CoverPreview,
+    card: "bg-clay-teal",
+    dark: true,
   },
 ];
 
@@ -306,11 +310,11 @@ const hrEssentialsOnPaidPlans = ["statutory pay", "right to work checks", "an au
 
 function FeaturesSection() {
   return (
-    <section id="features" className="py-20 md:py-28 bg-white">
+    <section id="features" className="py-20 md:py-24">
       <div className="mx-auto max-w-6xl px-6">
         <div className="text-center max-w-2xl mx-auto mb-14">
           <p className="text-sm font-semibold text-brand-600 mb-3">Leave · Absence · Cover</p>
-          <h2 className="text-3xl md:text-4xl font-bold text-gray-900 tracking-tight">
+          <h2 className="text-3xl md:text-5xl font-medium text-gray-950 tracking-display leading-[1.05]">
             Everything you need to keep shifts covered.
           </h2>
           <p className="mt-4 text-gray-600 text-lg">
@@ -321,10 +325,10 @@ function FeaturesSection() {
 
         <div className="grid md:grid-cols-3 gap-6">
           {pillars.map((p) => (
-            <div key={p.title} className="rounded-lg border border-gray-200 bg-gray-50 p-5 md:p-6">
+            <div key={p.title} className={`rounded-xl p-6 md:p-8 ${p.card}`}>
               <p.preview />
-              <h3 className="mt-6 text-lg font-semibold text-gray-900">{p.title}</h3>
-              <p className="mt-1 text-gray-600 text-sm leading-relaxed">{p.description}</p>
+              <h3 className={`mt-6 text-lg font-semibold ${p.dark ? "text-white" : "text-gray-950"}`}>{p.title}</h3>
+              <p className={`mt-1 text-sm leading-relaxed ${p.dark ? "text-white/80" : "text-gray-950/75"}`}>{p.description}</p>
             </div>
           ))}
         </div>
@@ -343,11 +347,11 @@ function FeaturesSection() {
 
 function FindCoverSection() {
   return (
-    <section id="find-cover" className="py-20 md:py-28 bg-brand-50/40 border-y border-brand-100">
+    <section id="find-cover" className="py-20 md:py-24 bg-clay-surface-soft">
       <div className="mx-auto max-w-6xl px-6 grid md:grid-cols-2 gap-10 md:gap-14 items-center">
         <div>
           <p className="text-sm font-semibold text-brand-600 mb-3">Finding cover</p>
-          <h2 className="text-3xl md:text-4xl font-bold text-gray-900 tracking-tight">
+          <h2 className="text-3xl md:text-5xl font-medium text-gray-950 tracking-display leading-[1.05]">
             Before you say yes, see the gap.
           </h2>
           <p className="mt-4 text-gray-600 text-lg">
@@ -450,7 +454,7 @@ const statutoryPayPoints = [
 
 function StatutoryPaySection() {
   return (
-    <section id="statutory-pay" className="py-20 md:py-28 bg-white">
+    <section id="statutory-pay" className="py-20 md:py-24">
       <div className="mx-auto max-w-6xl px-6 grid md:grid-cols-2 gap-10 md:gap-14 items-center">
         <div className="md:order-2">
           <p className="text-sm font-semibold text-brand-600 mb-3">
@@ -459,7 +463,7 @@ function StatutoryPaySection() {
               {STATUTORY_PAY_PLAN_NOTE}
             </span>
           </p>
-          <h2 className="text-3xl md:text-4xl font-bold text-gray-900 tracking-tight">
+          <h2 className="text-3xl md:text-5xl font-medium text-gray-950 tracking-display leading-[1.05]">
             The pay that goes with the leave, worked out.
           </h2>
           <p className="mt-4 text-gray-600 text-lg">
@@ -527,24 +531,28 @@ function StatutoryPaySection() {
 const steps = [
   {
     step: "01",
+    chip: "bg-clay-lavender",
     title: "Leave is booked or sickness is logged",
     description:
       "Staff book holiday from their phone. When someone calls in sick, a manager logs it in a few taps. Either way, a gap shows up straight away.",
   },
   {
     step: "02",
+    chip: "bg-clay-peach",
     title: "Coverboard checks cover",
     description:
       "You see, shift by shift, whether approving leaves the team below its minimum, and who else is already off.",
   },
   {
     step: "03",
+    chip: "bg-clay-ochre",
     title: "Find cover",
     description:
       "For each short shift, you see who could cover it: not working, not on leave, and with 11 hours' rest either side.",
   },
   {
     step: "04",
+    chip: "bg-clay-mint",
     title: "Everyone stays in the loop",
     description:
       "Approve once cover is sorted. Balances and the team calendar update straight away, the employee hears back by email or Slack, and any override is recorded.",
@@ -553,11 +561,11 @@ const steps = [
 
 function HowItWorksSection() {
   return (
-    <section id="how-it-works" className="py-20 md:py-28 bg-gray-50">
+    <section id="how-it-works" className="py-20 md:py-24 bg-clay-surface-soft">
       <div className="mx-auto max-w-6xl px-6">
         <div className="text-center max-w-2xl mx-auto mb-16">
           <p className="text-sm font-semibold text-brand-600 mb-3">How it works</p>
-          <h2 className="text-3xl md:text-4xl font-bold text-gray-900 tracking-tight">
+          <h2 className="text-3xl md:text-5xl font-medium text-gray-950 tracking-display leading-[1.05]">
             From &ldquo;someone&apos;s off&rdquo; to &ldquo;you&apos;re covered.&rdquo;
           </h2>
         </div>
@@ -565,7 +573,7 @@ function HowItWorksSection() {
         <ol className="grid sm:grid-cols-2 lg:grid-cols-4 gap-8">
           {steps.map((s) => (
             <li key={s.step}>
-              <p className="text-sm font-bold text-brand-600 tracking-wide mb-3">{s.step}</p>
+              <p className={`mb-4 inline-flex h-10 w-10 items-center justify-center rounded-full text-sm font-semibold tabular-nums text-gray-950 ${s.chip}`}>{s.step}</p>
               <h3 className="text-lg font-semibold text-gray-900 mb-2">{s.title}</h3>
               <p className="text-gray-600 text-sm leading-relaxed">{s.description}</p>
             </li>
@@ -588,30 +596,25 @@ function HowItWorksSection() {
 
 function CTASection() {
   return (
-    <section className="py-20 md:py-28 bg-gradient-to-br from-brand-600 to-brand-800 relative overflow-hidden">
-      <div className="absolute inset-0 -z-0 opacity-10">
-        <div className="absolute top-10 left-10 w-72 h-72 rounded-full bg-white blur-3xl" />
-        <div className="absolute bottom-10 right-10 w-96 h-96 rounded-full bg-white blur-3xl" />
-      </div>
-
-      <div className="mx-auto max-w-3xl px-6 text-center relative z-10">
+    <section className="px-6 py-20 md:py-24">
+      <div className="mx-auto max-w-6xl rounded-xl bg-clay-teal px-6 py-16 text-center md:py-20">
         <ShieldCheck size={40} className="text-white/80 mx-auto mb-6" />
-        <h2 className="text-3xl md:text-4xl font-bold text-white tracking-tight">
+        <h2 className="mx-auto max-w-3xl text-3xl md:text-5xl font-medium text-white tracking-display leading-[1.05]">
           Stop finding out you&apos;re short-staffed at the last minute.
         </h2>
-        <p className="mt-4 text-lg text-brand-100 max-w-xl mx-auto">
+        <p className="mt-4 text-lg text-white/80 max-w-xl mx-auto">
           See who&apos;s off and where you&apos;re short, before you approve the
           next request.
         </p>
         <div className="mt-10 flex justify-center">
           <Link
             href="/signup"
-            className="inline-flex items-center gap-2 bg-white text-brand-700 font-semibold px-8 py-3.5 rounded-md text-base transition-colors hover:bg-brand-50"
+            className="inline-flex items-center gap-2 bg-clay-canvas text-gray-950 font-semibold px-8 py-3.5 rounded-md text-base transition-colors hover:bg-clay-surface-card"
           >
             Start free <ArrowRight size={18} />
           </Link>
         </div>
-        <p className="mt-4 text-sm text-brand-100/80">
+        <p className="mt-4 text-sm text-white/70">
           Free up to 5 employees. No card required. No contract.
         </p>
       </div>

@@ -4,13 +4,14 @@
 
 @layer base {
   :root {
-    --background: 0 0% 100%;
-    --foreground: 222.2 84% 4.9%;
-    --muted: 210 40% 96.1%;
-    --muted-foreground: 215.4 16.3% 46.9%;
-    --border: 214.3 31.8% 91.4%;
-    --ring: 221.2 83.2% 53.3%;
-    --radius: 0.5rem;
+    /* Clay: cream canvas #fffaf0, ink #0a0a0a, warm hairlines. */
+    --background: 40 100% 97%;
+    --foreground: 0 0% 4%;
+    --muted: 45 60% 94%;
+    --muted-foreground: 40 6% 39%;
+    --border: 45 29% 88%;
+    --ring: 180 38% 16%;
+    --radius: 0.75rem;
   }
 }
 
@@ -22,6 +23,12 @@
   body {
     @apply bg-[hsl(var(--background))] text-[hsl(var(--foreground))];
     font-feature-settings: "rlig" 1, "calt" 1;
+  }
+
+  /* Clay display type: Inter standing in for Plain Black, tight tracking. */
+  h1,
+  h2 {
+    letter-spacing: -0.025em;
   }
 
   /* iOS Safari/Chrome render <input type="date"> with native chrome that

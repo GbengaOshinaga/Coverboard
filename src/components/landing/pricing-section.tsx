@@ -67,11 +67,11 @@ export function PricingSection() {
   const tiers = PRICING.tiers.filter((t) => HOMEPAGE_TIERS.includes(t.name));
 
   return (
-    <section id="pricing" className="bg-white py-20 md:py-28">
+    <section id="pricing" className="py-20 md:py-24">
       <div className="mx-auto max-w-5xl px-6">
         <div className="mx-auto mb-12 max-w-2xl text-center">
           <p className="mb-3 text-sm font-semibold text-brand-600">Pricing</p>
-          <h2 className="text-3xl font-bold tracking-tight text-gray-900 md:text-4xl">
+          <h2 className="text-3xl font-medium tracking-display leading-[1.05] text-gray-950 md:text-5xl">
             Cover is included on every plan.
           </h2>
           <p className="mt-4 text-lg text-gray-600">
