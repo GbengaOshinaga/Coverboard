@@ -15,6 +15,8 @@ import {
   Check,
   ArrowRight,
 } from "lucide-react";
+import { BlurText } from "@/components/motion/blur-text";
+import { FadeIn } from "@/components/motion/fade-in";
 import { LandingNavbar } from "./navbar";
 import { PricingSection } from "./pricing-section";
 import { LandingFooter } from "./footer";
@@ -30,8 +32,7 @@ function HeroSection() {
         </div>
 
         <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-medium tracking-display text-gray-950 leading-[1.02]">
-          Know who's off. Know where you're short.
-          <br />
+          <BlurText text="Know who's off. Know where you're short." />
         </h1>
 
         <p className="mt-6 text-lg md:text-xl text-gray-600 max-w-2xl mx-auto leading-relaxed">
@@ -324,12 +325,12 @@ function FeaturesSection() {
         </div>
 
         <div className="grid md:grid-cols-3 gap-6">
-          {pillars.map((p) => (
-            <div key={p.title} className={`rounded-xl p-6 md:p-8 ${p.card}`}>
+          {pillars.map((p, i) => (
+            <FadeIn key={p.title} delay={i * 0.08} className={`rounded-xl p-6 md:p-8 ${p.card}`}>
               <p.preview />
               <h3 className={`mt-6 text-lg font-semibold ${p.dark ? "text-white" : "text-gray-950"}`}>{p.title}</h3>
               <p className={`mt-1 text-sm leading-relaxed ${p.dark ? "text-white/80" : "text-gray-950/75"}`}>{p.description}</p>
-            </div>
+            </FadeIn>
           ))}
         </div>
 
@@ -571,11 +572,13 @@ function HowItWorksSection() {
         </div>
 
         <ol className="grid sm:grid-cols-2 lg:grid-cols-4 gap-8">
-          {steps.map((s) => (
+          {steps.map((s, i) => (
             <li key={s.step}>
-              <p className={`mb-4 inline-flex h-10 w-10 items-center justify-center rounded-full text-sm font-semibold tabular-nums text-gray-950 ${s.chip}`}>{s.step}</p>
-              <h3 className="text-lg font-semibold text-gray-900 mb-2">{s.title}</h3>
-              <p className="text-gray-600 text-sm leading-relaxed">{s.description}</p>
+              <FadeIn delay={i * 0.08}>
+                <p className={`mb-4 inline-flex h-10 w-10 items-center justify-center rounded-full text-sm font-semibold tabular-nums text-gray-950 ${s.chip}`}>{s.step}</p>
+                <h3 className="text-lg font-semibold text-gray-900 mb-2">{s.title}</h3>
+                <p className="text-gray-600 text-sm leading-relaxed">{s.description}</p>
+              </FadeIn>
             </li>
           ))}
         </ol>

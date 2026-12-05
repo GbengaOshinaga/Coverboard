@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { AnimatedList, AnimatedListItem } from "@/components/motion/animated-list";
 import type { CoverCandidate, CoverOfferSummary, RuledOutMember } from "@/lib/shiftCover";
 
 const CONTRACT_LABELS: Record<string, string> = {
@@ -160,9 +161,9 @@ export function CoverOptions({
       <p className="pt-1 text-[11px] font-medium uppercase tracking-wide text-gray-500">
         {candidates.length > 0 ? "Could cover" : "No one free to cover"}
       </p>
-      <ul className="divide-y divide-gray-100">
+      <AnimatedList className="divide-y divide-gray-100">
         {candidates.map((c) => (
-          <li key={c.id} className="flex items-center justify-between gap-3 py-1.5">
+          <AnimatedListItem key={c.id} className="flex items-center justify-between gap-3 py-1.5">
             <div className="min-w-0">
               <p className="text-sm font-medium">{c.name}</p>
               <p className="text-xs text-gray-500">
@@ -180,10 +181,10 @@ export function CoverOptions({
               )}
             </div>
             {candidateAction(c.id)}
-          </li>
+          </AnimatedListItem>
         ))}
         {ruledOut.slice(0, MAX_RULED_OUT).map((o) => (
-          <li key={o.id} className="flex items-center justify-between gap-3 py-1.5">
+          <AnimatedListItem key={o.id} className="flex items-center justify-between gap-3 py-1.5">
             <div className="min-w-0">
               <p className="text-sm text-gray-400 line-through">{o.name}</p>
               {o.note && <p className="truncate text-xs text-gray-500">{o.note}</p>}
@@ -191,9 +192,9 @@ export function CoverOptions({
             <span className="shrink-0 rounded bg-gray-50 px-1.5 py-0.5 text-[11px] font-medium text-gray-500">
               {o.reason === "rest" ? (o.coverClash ? "Already covering" : "Needs 11h rest") : "On leave"}
             </span>
-          </li>
+          </AnimatedListItem>
         ))}
-      </ul>
+      </AnimatedList>
       {canAsk && candidates.length > 0 && (
         <p className="pb-1 text-[11px] text-gray-500">
           Ask sends them a request to accept or decline. The first to accept

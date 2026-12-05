@@ -4,6 +4,7 @@ import { useState, useMemo, useEffect } from "react";
 import { allowanceLabel } from "@/lib/leave-type-labels";
 import { useRouter } from "next/navigation";
 import { Button } from "@/components/ui/button";
+import { StepCheck } from "@/components/motion/step-check";
 import { Input } from "@/components/ui/input";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -205,9 +206,9 @@ export default function OnboardingPage() {
       <div className="flex items-center justify-between">
         {STEPS.map((s, i) => (
           <div key={s.label} className="flex flex-1 items-center">
-            <div className="flex items-center gap-2">
+            <div className="flex items-center gap-2" aria-current={i === step ? "step" : undefined}>
               <div
-                className={`flex h-8 w-8 items-center justify-center rounded-full text-sm font-medium ${
+                className={`flex h-8 w-8 items-center justify-center rounded-full text-sm font-medium transition-colors duration-200 ${
                   i < step
                     ? "bg-brand-600 text-white"
                     : i === step
@@ -215,7 +216,7 @@ export default function OnboardingPage() {
                       : "bg-gray-100 text-gray-400"
                 }`}
               >
-                {i < step ? <Check className="h-4 w-4" /> : i + 1}
+                {i < step ? <StepCheck className="h-4 w-4" /> : i + 1}
               </div>
               <span
                 className={`hidden text-sm font-medium sm:block ${
@@ -226,11 +227,15 @@ export default function OnboardingPage() {
               </span>
             </div>
             {i < STEPS.length - 1 && (
-              <div
-                className={`mx-3 h-0.5 flex-1 ${
-                  i < step ? "bg-brand-600" : "bg-gray-200"
-                }`}
-              />
+              // From React Bits' Stepper: the bar fills from the left with a
+              // slight spring when a step is finished.
+              <div className="mx-3 h-0.5 flex-1 overflow-hidden rounded-full bg-gray-200">
+                <div
+                  className={`h-full origin-left bg-brand-600 transition-transform duration-[560ms] ease-[cubic-bezier(0.34,1.4,0.64,1)] motion-reduce:transition-none ${
+                    i < step ? "scale-x-100" : "scale-x-0"
+                  }`}
+                />
+              </div>
             )}
           </div>
         ))}

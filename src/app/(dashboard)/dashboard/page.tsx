@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import CountUp from "@/components/motion/count-up";
 import { EmploymentType } from "@prisma/client";
 import { requireActiveSession } from "@/lib/require-active-session";
 import { leaveYearForOrg } from "@/lib/leave-year-server";
@@ -256,7 +257,7 @@ export default async function DashboardPage() {
           <CardContent>
             <div className="flex items-center gap-2">
               <Users className="h-5 w-5 text-brand-500" />
-              <span className="text-2xl font-bold">{teamCount}</span>
+              <CountUp to={teamCount} duration={0.8} className="text-2xl font-bold" />
             </div>
           </CardContent>
         </Card>
@@ -270,7 +271,7 @@ export default async function DashboardPage() {
           <CardContent>
             <div className="flex items-center gap-2">
               <CalendarDays className="h-5 w-5 text-green-500" />
-              <span className="text-2xl font-bold">{availableCount}</span>
+              <CountUp to={availableCount} duration={0.8} className="text-2xl font-bold" />
               <span className="text-sm text-gray-400">/ {teamCount}</span>
             </div>
           </CardContent>
@@ -285,7 +286,7 @@ export default async function DashboardPage() {
           <CardContent>
             <div className="flex items-center gap-2">
               <Clock className="h-5 w-5 text-red-400" />
-              <span className="text-2xl font-bold">{outTodayCount}</span>
+              <CountUp to={outTodayCount} duration={0.8} className="text-2xl font-bold" />
             </div>
           </CardContent>
         </Card>
@@ -299,7 +300,7 @@ export default async function DashboardPage() {
           <CardContent>
             <div className="flex items-center gap-2">
               <AlertTriangle className="h-5 w-5 text-yellow-500" />
-              <span className="text-2xl font-bold">{pendingCount}</span>
+              <CountUp to={pendingCount} duration={0.8} className="text-2xl font-bold" />
             </div>
           </CardContent>
         </Card>

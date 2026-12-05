@@ -1,5 +1,6 @@
 "use client";
 
+import HoldButton from "@/components/motion/hold-button";
 import { Button } from "@/components/ui/button";
 import { Dialog } from "@/components/ui/dialog";
 import type { CoverCandidate, CoverOfferSummary, RuledOutMember } from "@/lib/shiftCover";
@@ -106,14 +107,19 @@ export function ApproveCoverModal({
           The action is logged in your audit history.
         </p>
         <div className="flex flex-wrap items-center gap-2 sm:gap-3">
-          <Button
-            type="button"
-            onClick={onConfirm}
+          {/* Holding to confirm adds a beat of friction to a decision that
+              leaves a shift short and is logged as an override. */}
+          <HoldButton
+            onHold={onConfirm}
             disabled={loading}
-            className="bg-amber-600 hover:bg-amber-700 focus:ring-amber-500"
+            resetAfter={0}
+            backgroundColor="#e8b94a"
+            textColor="#0a0a0a"
+            doneLabel="Approving…"
+            className="font-semibold"
           >
-            {loading ? "Approving..." : "Approve and override cover"}
-          </Button>
+            Hold to approve and override
+          </HoldButton>
           <Button
             type="button"
             variant="outline"
