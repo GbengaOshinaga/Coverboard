@@ -1,5 +1,6 @@
 "use client";
 
+import { ThemeToggle } from "@/components/theme/theme-toggle";
 import Link from "next/link";
 import { useState } from "react";
 import { Menu, X } from "lucide-react";
@@ -25,6 +26,7 @@ export function LandingNavbar() {
         </div>
 
         <div className="hidden md:flex items-center gap-3">
+          <ThemeToggle />
           <Link
             href="/login"
             className="text-sm font-medium text-gray-700 hover:text-gray-900 px-4 py-2 transition-colors"

@@ -328,8 +328,8 @@ function FeaturesSection() {
           {pillars.map((p, i) => (
             <FadeIn key={p.title} delay={i * 0.08} className={`rounded-xl p-6 md:p-8 ${p.card}`}>
               <p.preview />
-              <h3 className={`mt-6 text-lg font-semibold ${p.dark ? "text-white" : "text-gray-950"}`}>{p.title}</h3>
-              <p className={`mt-1 text-sm leading-relaxed ${p.dark ? "text-white/80" : "text-gray-950/75"}`}>{p.description}</p>
+              <h3 className={`mt-6 text-lg font-semibold ${p.dark ? "text-white" : "text-clay-ink"}`}>{p.title}</h3>
+              <p className={`mt-1 text-sm leading-relaxed ${p.dark ? "text-white/80" : "text-clay-ink/75"}`}>{p.description}</p>
             </FadeIn>
           ))}
         </div>
@@ -575,7 +575,7 @@ function HowItWorksSection() {
           {steps.map((s, i) => (
             <li key={s.step}>
               <FadeIn delay={i * 0.08}>
-                <p className={`mb-4 inline-flex h-10 w-10 items-center justify-center rounded-full text-sm font-semibold tabular-nums text-gray-950 ${s.chip}`}>{s.step}</p>
+                <p className={`mb-4 inline-flex h-10 w-10 items-center justify-center rounded-full text-sm font-semibold tabular-nums text-clay-ink ${s.chip}`}>{s.step}</p>
                 <h3 className="text-lg font-semibold text-gray-900 mb-2">{s.title}</h3>
                 <p className="text-gray-600 text-sm leading-relaxed">{s.description}</p>
               </FadeIn>

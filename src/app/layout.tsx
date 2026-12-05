@@ -5,6 +5,7 @@ import { Providers } from "@/components/providers";
 import { CookieBanner } from "@/components/cookie-banner";
 import { PwaRegister } from "@/components/pwa-register";
 import { getAppBaseUrl } from "@/lib/app-url";
+import { ThemeScript } from "@/components/theme/theme-script";
 
 const inter = Inter({ subsets: ["latin"] });
 
@@ -41,7 +42,10 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#fffaf0",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#fffaf0" },
+    { media: "(prefers-color-scheme: dark)", color: "#141310" },
+  ],
   width: "device-width",
   initialScale: 1,
 };
@@ -52,7 +56,10 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
+      <head>
+        <ThemeScript />
+      </head>
       <body className={inter.className} suppressHydrationWarning>
         <Providers>{children}</Providers>
         <CookieBanner />

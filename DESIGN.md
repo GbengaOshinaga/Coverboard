@@ -24,6 +24,33 @@ Clay:
 The page background (`body`) is the cream canvas `#fffaf0`. White (`bg-white`)
 cards and inputs sit on it as a slight lift.
 
+## Dark mode
+
+Coverboard follows the device setting by default. The theme button in the top
+bar (and on the landing page) cycles through System, Light and Dark. A choice
+is saved in `localStorage` (`coverboard-theme`). An inline script in `<head>`
+sets the `dark` class on `<html>` before paint, so pages never flash.
+
+Night is Clay's palette on a warm near-black: canvas `#141310`, raised
+surfaces `#1f1d19`, cream ink `#faf6ec`, mint links `#a4d4c5` and deep-teal
+buttons `#2f6b66` with white text.
+
+Write classes as you would for light mode. Don't add `dark:` variants. Every
+palette in `theme/palette.ts` has three channels that flip differently:
+
+| Channel | Used by | At night |
+|---|---|---|
+| `bg` | `bg-*` | Light tints (50–300) become dark tints. Fills from 400 up stay, so white text on buttons keeps its contrast. |
+| `text` | `text-*` | Dark text becomes light. 600 lifts a shade so links and warnings read. |
+| `line` | `border-*`, `ring-*`, `divide-*`, gradients | Dark hairlines, lighter accents. |
+
+`bg-white` is a raised surface (white by day, `#1f1d19` at night).
+`text-white` always stays white. Text on a saturated Clay card (lavender,
+peach, ochre, mint) uses `text-clay-ink`, which never flips. Long-form `prose`
+needs `dark:prose-invert`.
+
+To add a colour that flips, add it to `theme/palette.ts`, not to the config.
+
 ## Type
 
 - Inter throughout. Plain Black is Clay's licensed display face, and Inter at

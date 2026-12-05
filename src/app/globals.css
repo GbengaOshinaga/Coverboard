@@ -13,6 +13,16 @@
     --ring: 180 38% 16%;
     --radius: 0.75rem;
   }
+
+  /* Clay at night: a warm near-black canvas #141310, cream ink #faf6ec. */
+  .dark {
+    --background: 45 11% 7%;
+    --foreground: 43 64% 95%;
+    --muted: 45 9% 12%;
+    --muted-foreground: 41 6% 60%;
+    --border: 36 12% 18%;
+    --ring: 165 34% 66%;
+  }
 }
 
 @layer base {

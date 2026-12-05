@@ -94,7 +94,7 @@ export default function IrregularHoursHolidayCalculatorPage() {
 
       <IrregularHoursCalculator />
 
-      <section className="prose prose-gray max-w-none prose-a:text-brand-600">
+      <section className="prose prose-gray dark:prose-invert max-w-none prose-a:text-brand-600">
         <h2>How the 12.07% method works</h2>
         <p>
           A full-time worker gets 5.6 weeks of statutory holiday a year. For

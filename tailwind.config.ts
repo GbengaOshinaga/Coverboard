@@ -1,49 +1,34 @@
 import type { Config } from "tailwindcss";
 import typography from "@tailwindcss/typography";
+import plugin from "tailwindcss/plugin";
+import { channel, surfaceVar, themeVariables } from "./theme/palette";
+
+const vars = themeVariables();
 
 const config: Config = {
+  // The <html> class is set before paint from the saved choice or the system
+  // setting (src/components/theme/theme-script.tsx).
+  darkMode: "class",
   content: [
     "./src/app/**/*.{js,ts,jsx,tsx,mdx}",
     "./src/components/**/*.{js,ts,jsx,tsx,mdx}",
   ],
   theme: {
     extend: {
-      // Clay design system (DESIGN.md, from getdesign.md). Remapping the
-      // existing scales restyles every page without touching class names:
-      // `brand` runs mint -> Clay deep teal -> near-black ink, and `gray` is a
-      // warm neutral ramp, as Clay never uses cool greys.
+      // Clay design system (DESIGN.md, from getdesign.md), in light and dark.
+      // Every palette is CSS variables from theme/palette.ts, with separate
+      // background, text and line channels so one class reads right in both
+      // modes. `brand` runs mint -> Clay deep teal -> near-black ink, and
+      // `gray` is a warm neutral ramp, as Clay never uses cool greys.
       colors: {
-        brand: {
-          50: "#f1f8f5",
-          100: "#e0efe9",
-          200: "#c4e2d7",
-          300: "#a4d4c5", // Clay mint
-          400: "#5f9a90",
-          500: "#2f6b66",
-          600: "#1a3a3a", // Clay teal: primary buttons and links
-          700: "#0f2828",
-          800: "#0a1a1a", // Clay surface-dark
-          900: "#081414",
-          950: "#050d0d",
-        },
-        gray: {
-          50: "#faf5e8", // surface-soft
-          100: "#f5f0e0", // surface-card
-          200: "#ebe6d6", // surface-strong, hairlines
-          300: "#d9d3c3",
-          400: "#9a958a", // muted-soft
-          500: "#6a665e", // muted
-          600: "#4a4740",
-          700: "#3a3a3a", // body
-          800: "#1f1f1f",
-          900: "#1a1a1a", // body-strong
-          950: "#0a0a0a", // ink
-        },
+        ...channel("line"),
         clay: {
-          canvas: "#fffaf0",
-          "surface-soft": "#faf5e8",
-          "surface-card": "#f5f0e0",
-          "surface-strong": "#ebe6d6",
+          canvas: surfaceVar("clay-canvas"),
+          "surface-soft": surfaceVar("clay-surface-soft"),
+          "surface-card": surfaceVar("clay-surface-card"),
+          "surface-strong": surfaceVar("clay-surface-strong"),
+          // Saturated card colours stay the same at night; text on them
+          // uses clay-ink, which doesn't flip.
           ink: "#0a0a0a",
           pink: "#ff4d8b",
           teal: "#1a3a3a",
@@ -53,6 +38,16 @@ const config: Config = {
           mint: "#a4d4c5",
           coral: "#ff6b5a",
         },
+      },
+      backgroundColor: {
+        ...channel("bg"),
+        // bg-white is a raised surface: white by day, a step above the page
+        // at night. text-white stays white.
+        white: surfaceVar("surface"),
+      },
+      textColor: channel("text"),
+      ringOffsetColor: {
+        DEFAULT: "rgb(var(--clay-canvas))",
       },
       // Clay radii: 12px buttons and inputs, 16px cards, 24px feature cards.
       borderRadius: {
@@ -78,7 +73,15 @@ const config: Config = {
       },
     },
   },
-  plugins: [typography],
+  plugins: [
+    typography,
+    plugin(({ addBase }) => {
+      addBase({
+        ":root": vars.light,
+        ".dark": { ...vars.dark, colorScheme: "dark" },
+      });
+    }),
+  ],
 };
 
 export default config;

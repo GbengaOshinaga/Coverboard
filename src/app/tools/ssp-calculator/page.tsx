@@ -99,7 +99,7 @@ export default function SspCalculatorPage() {
 
       <SspCalculator />
 
-      <section className="prose prose-gray max-w-none prose-a:text-brand-600">
+      <section className="prose prose-gray dark:prose-invert max-w-none prose-a:text-brand-600">
         <h2>What changed on 6 April 2026</h2>
         <p>
           The 2026 reform made SSP more generous in three ways. There are no

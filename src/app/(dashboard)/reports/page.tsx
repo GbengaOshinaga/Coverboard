@@ -1467,7 +1467,9 @@ export default function ReportsPage() {
                           ...analytics.monthlyTrend.map((m) => m.days)
                         );
                         return (
-                          <div className="flex h-48 items-end gap-2">
+                          // Columns stretch to the chart's height so each
+                          // bar's percentage height has something to fill.
+                          <div className="flex h-48 gap-2">
                             {analytics.monthlyTrend.map((m) => (
                               <div
                                 key={m.month}

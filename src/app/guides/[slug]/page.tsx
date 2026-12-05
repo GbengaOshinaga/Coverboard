@@ -98,7 +98,7 @@ export default async function GuidePage({
         <p className="text-base leading-relaxed text-gray-600">{guide.description}</p>
       </header>
 
-      <div className="prose prose-gray max-w-none prose-headings:scroll-mt-24 prose-a:text-brand-600 prose-th:text-left">
+      <div className="prose prose-gray dark:prose-invert max-w-none prose-headings:scroll-mt-24 prose-a:text-brand-600 prose-th:text-left">
         <ReactMarkdown remarkPlugins={[remarkGfm]}>{body}</ReactMarkdown>
       </div>
 
