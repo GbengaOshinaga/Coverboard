@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 
 export const FEATURE_DISABLED_MESSAGE =
-  "Locations aren't enabled for your account. Turn them on in Settings → Optional features.";
+  "Locations aren't enabled for your account. Turn them on in Settings → Cover.";
 
 export async function isRegionsEnabled(organizationId: string): Promise<boolean> {
   const org = await prisma.organization.findUnique({

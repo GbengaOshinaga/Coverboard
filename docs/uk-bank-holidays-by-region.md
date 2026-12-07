@@ -9,7 +9,7 @@ Coverboard handles this by storing a separate set of bank holidays per region pe
 
 ## Picking your region
 
-**Settings → UK Compliance → Bank holiday region.**
+**Settings → Holiday rules → UK bank holiday region.**
 
 Three options:
 
@@ -23,7 +23,7 @@ Pick the region your org operates from. If you have employees in more than one r
 
 ## Two related settings
 
-These sit alongside the region setting under **UK Compliance**:
+These sit alongside the region setting under **Holiday rules**:
 
 - **Bank holiday inclusive** — when **on** (default), bank holidays count towards the 28-day annual leave entitlement (so an employee gets 20 days plus 8 bank holidays, totalling 28). When **off**, bank holidays are paid time off **on top of** the 28 days. The choice must match what your employment contracts say.
 - **Carry-over** — independent of the region setting; controls whether unused annual leave can roll into the next year and how much.

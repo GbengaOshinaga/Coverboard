@@ -62,7 +62,7 @@ Coverboard provides the technical controls, but you are the data controller — 
 
 ## Data storage and security
 
-Your data residency is shown under **Settings → UK Compliance → Data residency** (UK, EU or US — defaults to **UK**). When set to UK, a "Data stored in UK servers." trust label appears on the settings page. Coverboard uses role-based access controls (admin / manager / member), encrypted data storage, and an append-only audit log of write actions. If you are asked during a CQC inspection or an employment tribunal whether your HR data is handled securely, you can point to these controls directly.
+Your data residency is shown under **Settings → Holiday pay and records → Data residency** (UK, EU or US — defaults to **UK**). Coverboard uses role-based access controls (admin / manager / member), encrypted data storage, and an append-only audit log of write actions. If you are asked during a CQC inspection or an employment tribunal whether your HR data is handled securely, you can point to these controls directly.
 
 > Today the field is read-only — Coverboard is hosted in the UK and the value reflects that. Customer-driven residency switching will return when multi-region hosting is available; until then, changes require a manual review by support.
 
@@ -70,7 +70,7 @@ Your data residency is shown under **Settings → UK Compliance → Data residen
 
 ## Account deletion
 
-Admins can request deletion of the entire organisation under **Settings → Danger zone → Delete account and all data**. Deletion is not immediate — it enters a **30-day grace period** (logged to a tamper-evident audit). During the grace period, an admin can cancel by contacting support. After 30 days, a daily cron job purges all team member, leave request, audit, and integration data; the organisation row is anonymised to a stub. See [Data deletion and trial expiry flow](data-deletion-and-trial-expiry.md) for the full lifecycle.
+Admins can request deletion of the entire organisation under **Settings → Delete organisation → Delete account**. Deletion is not immediate — it enters a **30-day grace period** (logged to a tamper-evident audit). During the grace period, an admin can cancel by contacting support. After 30 days, a daily cron job purges all team member, leave request, audit, and integration data; the organisation row is anonymised to a stub. See [Data deletion and trial expiry flow](data-deletion-and-trial-expiry.md) for the full lifecycle.
 
 ---
 
