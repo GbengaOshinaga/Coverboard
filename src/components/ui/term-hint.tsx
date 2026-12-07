@@ -50,7 +50,7 @@ export function TermHint({ term, className }: { term: GlossaryKey; className?: s
           }
           setOpen((v) => !v);
         }}
-        className="inline-flex h-5 w-5 items-center justify-center rounded-full text-gray-400 hover:text-gray-600 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500"
+        className="inline-flex h-5 w-5 items-center justify-center rounded-full text-stone hover:text-slate focus:outline-none focus-visible:ring-2 focus-visible:ring-brand"
       >
         <HelpCircle className="h-4 w-4" />
       </button>
@@ -59,16 +59,16 @@ export function TermHint({ term, className }: { term: GlossaryKey; className?: s
           id={id}
           role="note"
           style={{ left: -shift }}
-          className="absolute left-0 top-6 z-50 w-72 max-w-[calc(100vw-2rem)] rounded-md border border-gray-200 bg-white p-3 text-left text-xs font-normal leading-relaxed text-gray-700 shadow-lg"
+          className="absolute left-0 top-6 z-50 w-72 max-w-[calc(100vw-2rem)] rounded-md border border-line bg-paper p-3 text-left text-xs font-normal leading-relaxed text-slate shadow-raised"
         >
-          <span className="block font-semibold text-gray-900">{entry.term}</span>
+          <span className="block font-semibold text-ink">{entry.term}</span>
           <span className="mt-1 block">{entry.meaning}</span>
           {"link" in entry && entry.link && (
             <a
               href={entry.link}
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-1.5 inline-block font-medium text-brand-600 hover:underline"
+              className="mt-1.5 inline-block font-medium text-brand hover:underline"
             >
               {entry.link.includes("ico.org.uk") ? "More from the ICO" : "More on GOV.UK"}
             </a>

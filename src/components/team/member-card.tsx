@@ -6,7 +6,7 @@ import { rightToWorkLabel, rightToWorkStatus } from "@/lib/right-to-work";
 import Link from "next/link";
 import { Avatar } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
-import { COUNTRY_NAMES } from "@/lib/utils";
+import { COUNTRY_NAMES, enumLabel } from "@/lib/utils";
 import { formatEmploymentType } from "@/lib/employment-types";
 
 type Member = {
@@ -33,9 +33,9 @@ type Member = {
   _count?: { leaveRequests: number };
 };
 
-const roleVariant: Record<string, "default" | "warning" | "outline"> = {
+const roleVariant: Record<string, "default" | "outline"> = {
   ADMIN: "default",
-  MANAGER: "warning",
+  MANAGER: "default",
   MEMBER: "outline",
 };
 
@@ -65,30 +65,28 @@ export function MemberCard({
   const isZeroHours = member.employmentType === "ZERO_HOURS";
 
   return (
-    <div className="flex items-center gap-3 rounded-lg border border-gray-200 bg-white p-3 transition-shadow hover:shadow-sm sm:gap-4 sm:p-4">
+    <div className="flex items-center gap-3 rounded-lg border border-line bg-paper p-3 sm:gap-4 sm:p-4">
       <div className="relative">
         <Avatar name={member.name} size="lg" />
-        {isOut ? (
-          <div className="absolute -bottom-0.5 -right-0.5 h-3.5 w-3.5 rounded-full border-2 border-white bg-red-400" title="Currently out" />
-        ) : null}
       </div>
 
       <div className="flex-1 min-w-0">
         <div className="flex items-center gap-2 flex-wrap">
-          <p className="text-sm font-semibold text-gray-900">{member.name}</p>
+          <p className="text-sm font-semibold text-ink">{member.name}</p>
           <Badge variant={roleVariant[member.role] ?? "outline"}>
-            {member.role}
+            {enumLabel(member.role)}
           </Badge>
+          {isOut ? <Badge className="bg-leave-wash text-leave">Off today</Badge> : null}
           {member.memberType !== "EMPLOYEE" && (
-            <Badge variant="outline" className="text-[10px]">
-              {member.memberType}
+            <Badge variant="outline">
+              {enumLabel(member.memberType)}
             </Badge>
           )}
         </div>
-        {member.email && <p className="text-xs text-gray-500 mt-0.5">{member.email}</p>}
+        {member.email && <p className="text-xs text-stone mt-0.5">{member.email}</p>}
         {regionsEnabled &&
           (member.region ? (
-            <p className="mt-1 inline-flex items-center gap-1 text-xs text-gray-600">
+            <p className="mt-1 inline-flex items-center gap-1 text-xs text-slate">
               <span
                 className="h-2 w-2 rounded-full"
                 style={{ backgroundColor: member.region.color ?? "#9CA3AF" }}
@@ -96,16 +94,16 @@ export function MemberCard({
               {member.region.name}
             </p>
           ) : (
-            <p className="mt-1 text-xs italic text-gray-400">No location</p>
+            <p className="mt-1 text-xs italic text-stone">No location</p>
           ))}
-        <p className="text-xs text-gray-400 mt-0.5">
+        <p className="text-xs text-stone mt-0.5">
           Work country:{" "}
           {member.workCountry
             ? COUNTRY_NAMES[member.workCountry] ?? member.workCountry
             : "Not set"}
         </p>
         {member.isActive === false && (
-          <p className="text-xs font-medium text-amber-700">
+          <p className="text-xs font-medium text-rest">
             Left
             {member.leftOn
               ? ` ${new Date(member.leftOn).toLocaleDateString("en-GB", { timeZone: "UTC" })}`
@@ -114,22 +112,22 @@ export function MemberCard({
           </p>
         )}
         {member.isActive !== false && member.leftOn && (
-          <p className="text-xs font-medium text-amber-700">
+          <p className="text-xs font-medium text-rest">
             Leaving {new Date(member.leftOn).toLocaleDateString("en-GB", { timeZone: "UTC" })}
           </p>
         )}
         {member.employmentType && (
-          <p className="text-xs text-gray-400 mt-0.5">
+          <p className="text-xs text-stone mt-0.5">
             {formatEmploymentType(member.employmentType)} •{" "}
             {member.fte ? fteLabel(member.fte) : `FTE ${member.fteRatio}`}
           </p>
         )}
         {showRightToWorkAlerts && needsRightToWork && (
           <div
-            className={`mt-1 rounded border px-2 py-1 text-[10px] font-medium ${
+            className={`mt-1 rounded border px-2 py-1 text-xs font-medium ${
               isZeroHours
-                ? "border-amber-300 bg-amber-100 text-amber-800"
-                : "border-amber-200 bg-amber-50 text-amber-700"
+                ? "border-rest/25 bg-rest-wash text-rest"
+                : "border-rest/25 bg-rest-wash text-rest"
             }`}
           >
             <p>
@@ -153,7 +151,7 @@ export function MemberCard({
           {showViewLink && (
             <Link
               href={`/team/${member.id}`}
-              className="rounded-md px-3 py-1.5 text-xs font-medium text-brand-600 border border-brand-200 hover:bg-brand-50 transition-colors text-center"
+              className="rounded-md px-3 py-1.5 text-xs font-medium text-brand border border-brand/25 hover:bg-brand-wash transition-colors text-center"
             >
               View
             </Link>
@@ -161,7 +159,7 @@ export function MemberCard({
           {onEdit && (
             <button
               onClick={() => onEdit(member)}
-              className="rounded-md px-3 py-1.5 text-xs font-medium text-gray-600 border border-gray-200 hover:bg-gray-50 transition-colors"
+              className="rounded-md px-3 py-1.5 text-xs font-medium text-slate border border-line hover:bg-mist transition-colors"
             >
               Edit
             </button>
@@ -169,7 +167,7 @@ export function MemberCard({
           {onAssignRegion && (
             <button
               onClick={() => onAssignRegion(member)}
-              className="rounded-md px-3 py-1.5 text-xs font-medium text-gray-600 border border-gray-200 hover:bg-gray-50 transition-colors"
+              className="rounded-md px-3 py-1.5 text-xs font-medium text-slate border border-line hover:bg-mist transition-colors"
             >
               Location
             </button>

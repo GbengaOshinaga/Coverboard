@@ -19,7 +19,7 @@ export default function GlobalError({
       <body>
         <div style={{ padding: "2rem", fontFamily: "system-ui, sans-serif" }}>
           <h1>Something went wrong</h1>
-          <p style={{ color: "#4b5563" }}>
+          <p style={{ color: "#3F3F3A" }}>
             We&apos;ve been notified. Try again, or contact support if this
             keeps happening.
           </p>
@@ -30,7 +30,7 @@ export default function GlobalError({
               marginTop: "1rem",
               padding: "0.5rem 1rem",
               borderRadius: "6px",
-              border: "1px solid #d1d5db",
+              border: "1px solid #E6E4DC",
               background: "#fff",
               cursor: "pointer",
             }}

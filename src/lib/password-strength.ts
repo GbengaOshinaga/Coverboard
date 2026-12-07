@@ -89,7 +89,7 @@ export function evaluatePasswordStrength(
       ? warning
       : suggestion && suggestion.length > 0
       ? suggestion
-      : "Please choose a stronger password — try adding more words or making it longer.";
+      : "Please choose a stronger password: try adding more words or making it longer.";
 
   return { ok: false, score, message };
 }

@@ -1,6 +1,6 @@
 "use client";
 
-import { cn } from "@/lib/utils";
+import { cn, leaveChipStyle } from "@/lib/utils";
 
 export type CalendarEvent = {
   id: string;
@@ -59,20 +59,21 @@ export function DayCell({
   return (
     <div
       className={cn(
-        "border-b border-r border-gray-200 p-0.5 sm:p-1",
+        "border-b border-r border-line p-0.5 sm:p-1",
         expanded ? "min-h-[160px] sm:min-h-[220px]" : "min-h-[60px] sm:min-h-[100px]",
-        !isCurrentMonth && "bg-gray-50",
-        isWeekend && isCurrentMonth && "bg-gray-50/50"
+        !isCurrentMonth && "bg-mist",
+        isWeekend && isCurrentMonth && "bg-mist/50",
+        isToday && "rounded-sm ring-1 ring-inset ring-brand"
       )}
     >
       <div className="flex items-center justify-between px-0.5 sm:px-1">
         <div className="flex items-center gap-1">
           <span
             className={cn(
-              "inline-flex h-5 w-5 items-center justify-center rounded-full text-[10px] sm:h-6 sm:w-6 sm:text-xs",
-              isToday && "bg-brand-600 text-white font-bold",
-              !isToday && isCurrentMonth && "text-gray-900",
-              !isToday && !isCurrentMonth && "text-gray-400"
+              "inline-flex h-5 w-5 items-center justify-center rounded-full text-xs tabular-nums sm:h-6 sm:w-6",
+              isToday && "font-semibold text-brand-pressed",
+              !isToday && isCurrentMonth && "text-ink",
+              !isToday && !isCurrentMonth && "text-stone"
             )}
           >
             {dayNumber}
@@ -81,14 +82,14 @@ export function DayCell({
             <span
               className={cn(
                 "h-1.5 w-1.5 rounded-full sm:h-2 sm:w-2",
-                cover.ok ? "bg-emerald-500" : "bg-red-500"
+                cover.ok ? "bg-available" : "bg-short"
               )}
-              title={`${cover.available}/${cover.required} available${cover.ok ? "" : " — below minimum"}`}
+              title={`${cover.available}/${cover.required} available${cover.ok ? "" : ", below minimum"}`}
             />
           )}
         </div>
         {!expanded && events.length > 2 && (
-          <span className="text-[9px] text-gray-400 sm:text-[10px]">
+          <span className="text-[11px] text-stone sm:text-xs">
             +{events.length - 2}
           </span>
         )}
@@ -98,42 +99,58 @@ export function DayCell({
         {holidays.map((holiday) => (
           <div
             key={holiday.id}
-            className="truncate rounded px-0.5 py-px text-[8px] font-medium bg-amber-100 text-amber-800 sm:px-1 sm:py-0.5 sm:text-[10px]"
+            className="rounded bg-sand px-0.5 py-px text-[10px] font-medium leading-tight tracking-tight text-slate sm:px-1 sm:py-0.5 sm:text-xs sm:tracking-normal"
             title={`${holiday.name} (${holiday.countryCode})`}
           >
             <span className="hidden sm:inline">{holiday.name}</span>
-            <span className="sm:hidden">{holiday.countryCode}</span>
+            <span className="block truncate sm:hidden">Holiday</span>
           </div>
         ))}
         {coverShifts.map((c) => (
           <div
             key={c.id}
-            className="truncate rounded border border-emerald-400 bg-emerald-50 px-0.5 py-px text-[8px] font-medium text-emerald-800 sm:px-1 sm:py-0.5 sm:text-[10px]"
-            title={`${c.userName} — covering the ${c.shiftName} shift`}
+            className="truncate rounded bg-available-wash px-0.5 py-px text-[11px] font-medium text-available sm:px-1 sm:py-0.5 sm:text-xs"
+            title={`${c.userName}, covering the ${c.shiftName} shift`}
           >
             {c.userName} · {c.shiftName}
           </div>
         ))}
-        {shown.map((event) => (
-          <div
-            key={event.id}
-            className={cn(
-              "truncate px-0.5 py-px text-[8px] font-medium text-white sm:px-1 sm:py-0.5 sm:text-[10px]",
-              event.isStart && "rounded-l",
-              event.isEnd && "rounded-r",
-              !event.isStart && !event.isEnd && "rounded-none"
-            )}
-            // Pending: outlined in the type's colour rather than filled.
-            style={
-              event.pending
-                ? { color: event.color, boxShadow: `inset 0 0 0 1px ${event.color}`, backgroundColor: "white" }
-                : { backgroundColor: event.color }
-            }
-            title={`${event.userName} — ${event.leaveTypeName}${event.pending ? " (waiting for approval)" : ""}`}
-          >
-            {event.isStart || expanded ? `${event.userName}${event.pending ? " (pending)" : ""}` : ""}
-          </div>
-        ))}
+        {shown.map((event) => {
+          // Named where it starts and again each Monday; a thin bar in between.
+          const named = event.isStart || expanded || date.getDay() === 1;
+          return (
+            <div
+              key={event.id}
+              className={cn(
+                "truncate text-[11px] font-medium sm:text-xs",
+                named ? "px-0.5 py-px sm:px-1 sm:py-0.5" : "h-1",
+                event.isStart && "rounded-l",
+                event.isEnd && "rounded-r",
+                !event.isStart && !event.isEnd && "rounded-none"
+              )}
+              // Pending: outlined in the type's colour rather than filled.
+              style={
+                event.pending
+                  ? { ...leaveChipStyle(event.color), boxShadow: `inset 0 0 0 1px ${event.color}`, backgroundColor: "white" }
+                  : named
+                    ? leaveChipStyle(event.color)
+                    : { backgroundColor: `color-mix(in srgb, ${event.color} 45%, white)` }
+              }
+              title={`${event.userName}, ${event.leaveTypeName}${event.pending ? " (waiting for approval)" : ""}`}
+            >
+              {named && (
+                <>
+                  {/* A phone's cell fits a first name. */}
+                  <span className={expanded ? "hidden" : "sm:hidden"}>{event.userName.split(" ")[0]}</span>
+                  <span className={expanded ? undefined : "hidden sm:inline"}>
+                    {event.userName}
+                    {event.pending ? " (pending)" : ""}
+                  </span>
+                </>
+              )}
+            </div>
+          );
+        })}
       </div>
     </div>
   );

@@ -112,37 +112,39 @@ export function RightToWorkCard({ memberId }: { memberId: string }) {
       </CardHeader>
       <CardContent className="space-y-3">
         {locked ? (
-          <p className="text-sm text-gray-500">{locked}</p>
+          <p className="text-sm text-stone">{locked}</p>
         ) : checks === null ? (
-          <p className="text-sm text-gray-500">Loading…</p>
+          <p className="text-sm text-stone">Loading…</p>
         ) : (
           <>
-            <Badge
-              variant={
-                status === "checked"
-                  ? "success"
-                  : status === "recheck_due"
-                    ? "warning"
-                    : status === "not_checked"
-                      ? "outline"
-                      : "error"
-              }
-            >
-              {rightToWorkLabel(status, {
-                expiresOn: latest?.expiresOn ? utc(latest.expiresOn) : null,
-                checkedOn: latest ? utc(latest.checkedOn) : null,
-              })}
-            </Badge>
+            <div>
+              <Badge
+                variant={
+                  status === "checked"
+                    ? "success"
+                    : status === "recheck_due"
+                      ? "warning"
+                      : status === "not_checked"
+                        ? "outline"
+                        : "error"
+                }
+              >
+                {rightToWorkLabel(status, {
+                  expiresOn: latest?.expiresOn ? utc(latest.expiresOn) : null,
+                  checkedOn: latest ? utc(latest.checkedOn) : null,
+                })}
+              </Badge>
+            </div>
 
             {checks.length > 0 && (
-              <ul className="divide-y divide-gray-100 text-sm">
+              <ul className="divide-y divide-line text-sm">
                 {checks.map((c) => (
                   <li key={c.id} className="py-2">
-                    <p className="font-medium text-gray-900">
+                    <p className="font-medium text-ink">
                       {fmt(c.checkedOn)} · {RIGHT_TO_WORK_METHOD_LABEL[c.method]}
                       {c.documentType ? ` · ${c.documentType}` : ""}
                     </p>
-                    <p className="text-xs text-gray-500">
+                    <p className="text-xs text-stone">
                       {!c.hasRightToWork
                         ? "No right to work found"
                         : c.expiresOn
@@ -157,8 +159,8 @@ export function RightToWorkCard({ memberId }: { memberId: string }) {
             )}
 
             {adding ? (
-              <div className="space-y-3 rounded-md border border-gray-200 bg-gray-50 p-3">
-                {error && <p className="text-sm text-red-700">{error}</p>}
+              <div className="space-y-3 rounded-md border border-line bg-mist p-3">
+                {error && <p className="text-sm text-short">{error}</p>}
                 <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                   <Input
                     id="rtwCheckedOn"

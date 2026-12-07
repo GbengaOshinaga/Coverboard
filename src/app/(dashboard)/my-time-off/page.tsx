@@ -6,6 +6,7 @@ import { leaveYearForOrg } from "@/lib/leave-year-server";
 import { prisma } from "@/lib/prisma";
 import { getUserLeaveBalances } from "@/lib/leave-balances";
 import { LeaveBalances } from "@/components/dashboard/leave-balances";
+import { AskSuggestions } from "@/components/assistant/ask-link";
 import { MyRequests } from "@/components/leave/my-requests";
 import { MyCoverRequests } from "@/components/dashboard/my-cover-requests";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -112,24 +113,24 @@ export default async function MyTimeOffPage() {
     <div className="space-y-6">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <h1 className="text-xl font-bold text-gray-900 sm:text-2xl">
+          <h1 className="text-ink text-headline">
             My time off
           </h1>
-          <p className="text-sm text-gray-500">
+          <p className="text-sm text-stone">
             Your balance, upcoming time off, and request history.
           </p>
         </div>
         <div className="flex flex-wrap gap-2">
           <Link
             href="/my-time-off/off-sick"
-            className="inline-flex items-center gap-1.5 rounded-md border border-gray-300 bg-white px-4 py-2.5 text-sm font-semibold text-gray-800 transition-colors hover:bg-gray-50"
+            className="inline-flex items-center gap-1.5 rounded-md border border-line bg-paper px-4 py-2.5 text-sm font-semibold text-slate transition-colors hover:bg-mist"
           >
             <Thermometer className="h-4 w-4" />
             I&apos;m off sick
           </Link>
           <Link
             href="/requests/new"
-            className="inline-flex items-center gap-1.5 rounded-md bg-brand-600 px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-brand-700"
+            className="inline-flex items-center gap-1.5 rounded-md bg-brand px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-brand-pressed"
           >
             <Plus className="h-4 w-4" />
             Request time off
@@ -141,25 +142,26 @@ export default async function MyTimeOffPage() {
       <MyCoverRequests userId={userId} organizationId={orgId} />
 
       {nextOff && (
-        <div className="flex items-center gap-2 rounded-lg border border-brand-100 bg-brand-50/60 p-3 text-sm text-gray-700">
-          <CalendarHeart className="h-4 w-4 shrink-0 text-brand-500" aria-hidden />
+        <div className="flex items-center gap-2 rounded-lg border border-brand/25 bg-brand-wash/60 p-3 text-sm text-slate">
+          <CalendarHeart className="h-4 w-4 shrink-0 text-brand" aria-hidden />
           <span>
             Your next time off:{" "}
-            <span className="font-medium text-gray-900">
+            <span className="font-medium text-ink">
               {formatDateRange(
                 new Date(nextOff.startDate),
                 new Date(nextOff.endDate)
               )}
             </span>{" "}
-            — {nextOff.leaveType.name}
+            · {nextOff.leaveType.name}
           </span>
         </div>
       )}
 
       <LeaveBalances balances={balances} />
+      <AskSuggestions ids={["carry", "sick", "paternity"]} />
 
       <div>
-        <h2 className="mb-3 text-lg font-semibold text-gray-900">
+        <h2 className="mb-3 text-lg font-semibold text-ink">
           Your requests
         </h2>
         <MyRequests
@@ -172,19 +174,19 @@ export default async function MyTimeOffPage() {
         <Card>
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
-              <CalendarDays className="h-5 w-5 text-brand-500" />
+              <CalendarDays className="h-5 w-5 text-brand" />
               Upcoming public holidays
             </CardTitle>
           </CardHeader>
           <CardContent>
-            <ul className="divide-y divide-gray-100">
+            <ul className="divide-y divide-line">
               {holidays.map((h) => (
                 <li
                   key={h.id}
                   className="flex items-center justify-between py-2 text-sm"
                 >
-                  <span className="text-gray-700">{h.name}</span>
-                  <span className="text-gray-500">
+                  <span className="text-slate">{h.name}</span>
+                  <span className="text-stone">
                     {h.date.toLocaleDateString("en-GB", {
                       weekday: "short",
                       day: "numeric",

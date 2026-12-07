@@ -74,7 +74,7 @@ export async function GET() {
         teamName: integration.teamName,
         channel: integration.notificationChannel,
         connectedBy: connectedByName,
-        error: "Failed to connect to Slack — try reconnecting",
+        error: "Failed to connect to Slack. Try reconnecting",
       });
     }
   } catch (error) {

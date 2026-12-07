@@ -1,8 +1,36 @@
 import { clsx, type ClassValue } from "clsx";
-import { twMerge } from "tailwind-merge";
+import { extendTailwindMerge } from "tailwind-merge";
+
+// The type and shadow names from tailwind.config.ts. Without this, cn() reads
+// text-caption as a colour and drops the text-stone beside it.
+const twMerge = extendTailwindMerge({
+  extend: {
+    classGroups: {
+      "font-size": [
+        { text: ["display-xl", "display-lg", "display-md", "headline", "title", "title-sm", "body-lg", "caption", "eyebrow", "button"] },
+      ],
+      shadow: [{ shadow: ["quiet", "raised"] }],
+    },
+  },
+});
 
 export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs));
+}
+
+/** A stored value as a label: "ZERO_HOURS" reads "Zero hours". */
+export function enumLabel(value: string | null | undefined): string {
+  if (!value) return "";
+  const words = value.replace(/_/g, " ").toLowerCase();
+  return words.charAt(0).toUpperCase() + words.slice(1);
+}
+
+/** A leave type's own stored colour as a pill: a pale wash with dark text. */
+export function leaveChipStyle(color: string): { backgroundColor: string; color: string } {
+  return {
+    backgroundColor: `color-mix(in srgb, ${color} 16%, white)`,
+    color: `color-mix(in srgb, ${color} 50%, #1C1C19)`,
+  };
 }
 
 export function getInitials(name: string): string {

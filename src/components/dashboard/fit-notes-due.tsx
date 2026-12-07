@@ -43,7 +43,7 @@ export async function FitNotesDue({ organizationId }: { organizationId: string }
     <Card>
       <CardHeader>
         <CardTitle className="flex items-center gap-2">
-          <FileWarning className="h-5 w-5 text-amber-600" />
+          <FileWarning className="h-5 w-5 text-rest" />
           Fit notes due
         </CardTitle>
         <CardDescription>
@@ -51,11 +51,11 @@ export async function FitNotesDue({ organizationId }: { organizationId: string }
         </CardDescription>
       </CardHeader>
       <CardContent>
-        <ul className="divide-y divide-gray-100 text-sm">
+        <ul className="divide-y divide-line text-sm">
           {overdue.map((o) => (
             <li key={o.leaveId} className="flex items-center justify-between gap-3 py-2">
-              <span className="font-medium text-gray-900">{o.userName}</span>
-              <span className="text-xs text-gray-500">
+              <span className="font-medium text-ink">{o.userName}</span>
+              <span className="text-xs text-stone">
                 {fitNoteDueLabel(o)}
               </span>
             </li>
@@ -63,7 +63,7 @@ export async function FitNotesDue({ organizationId }: { organizationId: string }
         </ul>
         <Link
           href="/requests"
-          className="mt-2 inline-block text-sm font-medium text-brand-600 hover:text-brand-700"
+          className="mt-2 inline-block text-sm font-medium text-brand hover:text-brand-pressed"
         >
           Record fit notes in Requests →
         </Link>

@@ -16,10 +16,10 @@ const LAST_UPDATED = "4 November 2026";
 
 export default function TermsPage() {
   return (
-    <article className="space-y-6 text-gray-800">
+    <article className="space-y-6 text-slate">
       <header>
-        <h1 className="text-3xl font-bold text-gray-900">Terms of Service</h1>
-        <p className="mt-2 text-sm text-gray-500">
+        <h1 className="text-ink text-display-md">Terms of Service</h1>
+        <p className="mt-2 text-sm text-stone">
           Last updated: {LAST_UPDATED}
         </p>
       </header>
@@ -158,7 +158,7 @@ export default function TermsPage() {
           Personal data you and your team members submit (&ldquo;Customer
           Data&rdquo;) remains your data. You instruct us to process it on
           your behalf for the sole purpose of providing the Service. See our{" "}
-          <a href="/privacy" className="text-brand-600 hover:underline">
+          <a href="/privacy" className="text-brand-pressed hover:underline">
             Privacy Policy
           </a>{" "}
           for details on how we process personal data, our sub-processors and
@@ -275,7 +275,7 @@ export default function TermsPage() {
           Questions about these Terms? Email{" "}
           <a
             href="mailto:support@coverboard.io"
-            className="text-brand-600 hover:underline"
+            className="text-brand-pressed hover:underline"
           >
             support@coverboard.io
           </a>
@@ -295,8 +295,8 @@ function Section({
 }) {
   return (
     <section className="space-y-3">
-      <h2 className="text-lg font-semibold text-gray-900">{title}</h2>
-      <div className="space-y-2 text-sm leading-relaxed text-gray-700">
+      <h2 className="text-lg font-semibold text-ink">{title}</h2>
+      <div className="space-y-2 text-sm leading-relaxed text-slate">
         {children}
       </div>
     </section>

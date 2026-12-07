@@ -91,16 +91,16 @@ function LoginInner() {
   }
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-gray-50 p-4">
+    <div className="flex min-h-screen items-center justify-center bg-linen p-4">
       <div className="w-full max-w-md space-y-6">
         <div className="text-center">
-          <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-xl bg-brand-600 text-white font-bold text-lg">
+          <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-xl bg-brand text-white font-semibold text-lg">
             CB
           </div>
-          <h1 className="mt-4 text-2xl font-bold text-gray-900">
+          <h1 className="mt-4 text-ink text-headline">
             Welcome back
           </h1>
-          <p className="mt-1 text-sm text-gray-500">
+          <p className="mt-1 text-sm text-stone">
             See who&apos;s out, plan coverage, manage leave.
           </p>
         </div>
@@ -120,14 +120,14 @@ function LoginInner() {
                 disabled={loading}
               />
               <div className="flex items-center gap-3">
-                <div className="h-px flex-1 bg-gray-200" />
-                <span className="text-xs text-gray-400">or</span>
-                <div className="h-px flex-1 bg-gray-200" />
+                <div className="h-px flex-1 bg-sand" />
+                <span className="text-xs text-stone">or</span>
+                <div className="h-px flex-1 bg-sand" />
               </div>
             </div>
             <form onSubmit={handleSubmit} className="space-y-4">
               {error && (
-                <div className="rounded-md bg-red-50 p-3 text-sm text-red-700">
+                <div className="rounded-md bg-short-wash p-3 text-sm text-short">
                   {error}
                 </div>
               )}
@@ -154,7 +154,7 @@ function LoginInner() {
               <div className="flex justify-end">
                 <Link
                   href="/forgot-password"
-                  className="text-sm text-brand-600 hover:text-brand-500"
+                  className="text-sm text-brand-pressed hover:underline"
                 >
                   Forgot password?
                 </Link>
@@ -167,11 +167,11 @@ function LoginInner() {
                 {loading ? "Signing in..." : "Sign in"}
               </Button>
             </form>
-            <div className="mt-4 text-center text-sm text-gray-500">
+            <div className="mt-4 text-center text-sm text-stone">
               Don&apos;t have a team yet?{" "}
               <Link
                 href="/signup"
-                className="font-medium text-brand-600 hover:text-brand-500"
+                className="font-medium text-brand-pressed hover:underline"
               >
                 Create one for free
               </Link>

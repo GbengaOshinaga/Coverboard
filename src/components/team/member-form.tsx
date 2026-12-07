@@ -148,7 +148,7 @@ export function MemberForm({
   return (
     <form onSubmit={handleSubmit} className="space-y-4">
       {error && (
-        <div className="rounded-md bg-red-50 p-3 text-sm text-red-700">
+        <div className="rounded-md bg-short-wash p-3 text-sm text-short">
           {error}
         </div>
       )}
@@ -181,9 +181,9 @@ export function MemberForm({
             onChange={(e) => setRole(e.target.value)}
             disabled={isEdit && (!canSetRoles || isOnlyAdmin)}
           />
-          {ROLE_HELP[role] && <p className="mt-1 text-xs text-gray-500">{ROLE_HELP[role]}</p>}
+          {ROLE_HELP[role] && <p className="mt-1 text-xs text-stone">{ROLE_HELP[role]}</p>}
           {isEdit && isOnlyAdmin && (
-            <p className="mt-1 text-xs text-gray-500">
+            <p className="mt-1 text-xs text-stone">
               This is the team&apos;s only admin. Make someone else an admin first.
             </p>
           )}
@@ -238,10 +238,10 @@ export function MemberForm({
       </div>
       {/* Working patterns are set per person, for people in a location with shifts. */}
       {isEdit && locations && locations.length > 0 && (
-        <p className="-mt-2 text-xs text-gray-500">
+        <p className="-mt-2 text-xs text-stone">
           In a location with shifts, the days and shifts they work come from their working pattern, which cover and
           sick pay use.{" "}
-          <Link href={`/team/${initialData!.id}#working-pattern`} className="font-medium text-brand-600 hover:underline">
+          <Link href={`/team/${initialData!.id}#working-pattern`} className="font-medium text-brand hover:underline">
             Set working pattern
           </Link>
         </p>
@@ -249,7 +249,7 @@ export function MemberForm({
 
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         {isHoursAveragedEmploymentType(employmentType) ? (
-          <p className="self-end pb-2 text-xs text-gray-500">
+          <p className="self-end pb-2 text-xs text-stone">
             FTE is worked out from their logged weekly hours. <TermHint term="fte" />
           </p>
         ) : (
@@ -264,7 +264,7 @@ export function MemberForm({
               value={fteRatio}
               onChange={(e) => setFteRatio(e.target.value)}
             />
-            <p className="text-xs text-gray-500">
+            <p className="text-xs text-stone">
               1 is full time; 0.6 is 3 days of a 5-day week. <TermHint term="fte" />
             </p>
           </div>
@@ -300,7 +300,7 @@ export function MemberForm({
       )}
 
       {workCountry === "GB" && (
-        <p className="text-xs text-gray-500">
+        <p className="text-xs text-stone">
           Right to work: record checks on their profile, with the date and when
           any time-limited permission ends.
         </p>

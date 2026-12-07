@@ -69,11 +69,11 @@ const DAY_MONTH = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "sho
 /**
  * One wording for an overdue fit note, used by the dashboard, the leave
  * operations report and the Monday email: "Off since 14 Sept · day 22", or
- * for an absence that's over, "Off 14–25 Sept (12 days) · ended".
+ * for an absence that's over, "Off 14–25 Sept (12 calendar days) · ended".
  */
 export function fitNoteDueLabel(o: Pick<OverdueFitNote, "startDate" | "endDate" | "daysOff" | "ended">): string {
   if (!o.ended) return `Off since ${DAY_MONTH.format(o.startDate)} · day ${o.daysOff}`;
-  return `Off ${DAY_MONTH.format(o.startDate)}–${DAY_MONTH.format(o.endDate)} (${o.daysOff} days) · ended`;
+  return `Off ${DAY_MONTH.format(o.startDate)}–${DAY_MONTH.format(o.endDate)} (${o.daysOff} calendar days) · ended`;
 }
 
 /** Statutory sickness leaves — SSP, Sick leave variants, etc. */

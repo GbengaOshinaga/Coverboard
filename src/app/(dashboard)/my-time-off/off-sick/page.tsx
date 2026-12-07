@@ -28,10 +28,10 @@ export default async function OffSickPage() {
   const sicknessType = sicknessTypes.find((t) => t.name.includes("SSP")) ?? sicknessTypes[0] ?? null;
 
   return (
-    <div className="mx-auto max-w-2xl space-y-6">
+    <div className="max-w-2xl space-y-6">
       <div>
-        <h1 className="text-2xl font-bold text-gray-900">I&apos;m off sick</h1>
-        <p className="text-sm text-gray-500">Let your team know, so they can arrange cover.</p>
+        <h1 className="text-ink text-headline">I&apos;m off sick</h1>
+        <p className="text-sm text-stone">Let your team know, so they can arrange cover.</p>
       </div>
       <Card>
         <CardHeader>

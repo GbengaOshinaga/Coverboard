@@ -76,7 +76,7 @@ export default async function AddPaymentPage({
   const publishableKey = process.env.NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY ?? "";
 
   return (
-    <div className="mx-auto max-w-lg py-4">
+    <div className="max-w-lg">
       <AddPaymentForm
         publishableKey={publishableKey}
         planName={planName}

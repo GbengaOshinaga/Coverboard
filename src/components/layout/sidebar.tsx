@@ -99,17 +99,17 @@ export function Sidebar({
 
   const sidebarContent = (
     <>
-      <div className="flex h-16 items-center justify-between border-b border-gray-200 px-6">
+      <div className="flex h-16 items-center justify-between border-b border-line px-6">
         <Link href="/dashboard" className="flex items-center gap-2">
-          <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-brand-600 text-white font-bold text-sm">
+          <div className="flex h-8 w-8 items-center justify-center rounded-md bg-brand text-white font-semibold text-sm">
             CB
           </div>
-          <span className="text-lg font-bold text-gray-900">Coverboard</span>
+          <span className="text-lg font-semibold text-ink">Coverboard</span>
         </Link>
         {onMobileClose && (
           <button
             onClick={onMobileClose}
-            className="rounded-md p-2.5 text-gray-400 hover:bg-gray-100 hover:text-gray-600 md:hidden"
+            className="rounded-md p-2.5 text-stone hover:bg-mist hover:text-slate md:hidden"
             aria-label="Close menu"
           >
             <X className="h-5 w-5" />
@@ -126,22 +126,22 @@ export function Sidebar({
               key={item.name}
               href={item.href}
               className={cn(
-                "flex items-center gap-3 rounded-md px-3 py-2 text-sm font-medium transition-colors",
+                "flex items-center min-h-11 gap-3 rounded-md px-3 text-sm font-medium transition-colors",
                 isActive
-                  ? "bg-brand-50 text-brand-700"
-                  : "text-gray-600 hover:bg-gray-50 hover:text-gray-900"
+                  ? "bg-brand-wash text-brand-pressed"
+                  : "text-slate hover:bg-mist hover:text-ink"
               )}
             >
               <item.icon className="h-5 w-5" />
               {item.name}
               {item.href === "/cover-requests" && pendingCover > 0 && (
-                <span className="ml-auto rounded bg-amber-100 px-1.5 py-0.5 text-[11px] font-semibold text-amber-800">
+                <span className="ml-auto rounded-full bg-pending-wash px-2 py-0.5 text-caption tabular-nums text-pending">
                   {pendingCover}
                 </span>
               )}
               {item.href === "/requests" && pendingApprovals > 0 && (
                 <span
-                  className="ml-auto rounded bg-amber-100 px-1.5 py-0.5 text-[11px] font-semibold text-amber-800"
+                  className="ml-auto rounded-full bg-pending-wash px-2 py-0.5 text-caption tabular-nums text-pending"
                   aria-label={`${pendingApprovals} waiting for approval`}
                 >
                   {pendingApprovals}
@@ -152,8 +152,8 @@ export function Sidebar({
         })}
       </nav>
 
-      <div className="border-t border-gray-200 p-4">
-        <p className="text-xs text-gray-400">Coverboard v0.1.0</p>
+      <div className="border-t border-line p-4">
+        <p className="text-xs text-stone">Coverboard v0.1.0</p>
       </div>
     </>
   );
@@ -161,7 +161,7 @@ export function Sidebar({
   return (
     <>
       {/* Desktop sidebar */}
-      <aside className="hidden md:flex h-full w-64 flex-col border-r border-gray-200 bg-white">
+      <aside className="hidden md:flex h-full w-60 shrink-0 flex-col border-r border-line bg-paper">
         {sidebarContent}
       </aside>
 
@@ -169,11 +169,11 @@ export function Sidebar({
       {mobileOpen && (
         <div className="fixed inset-0 z-40 md:hidden">
           <div
-            className="fixed inset-0 bg-black/50"
+            className="fixed inset-0 bg-ink/50"
             onClick={onMobileClose}
             aria-hidden="true"
           />
-          <aside className="relative z-50 flex h-full w-72 max-w-[85vw] flex-col bg-white shadow-xl">
+          <aside className="relative z-50 flex h-full w-72 max-w-[85vw] flex-col bg-paper shadow-raised">
             {sidebarContent}
           </aside>
         </div>

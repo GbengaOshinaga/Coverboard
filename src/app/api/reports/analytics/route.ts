@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { leaveTypeColor } from "@/lib/leave-colors";
 import { getServerSession } from "next-auth";
 import { authOptions } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
@@ -94,7 +95,7 @@ export async function GET(request: Request) {
     } else {
       leaveTypeTotals.set(ltKey, {
         name: req.leaveType.name,
-        color: req.leaveType.color,
+        color: leaveTypeColor(req.leaveType),
         days,
       });
     }

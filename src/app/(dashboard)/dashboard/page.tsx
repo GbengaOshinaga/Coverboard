@@ -7,6 +7,7 @@ import { rightToWorkAtRiskWhere } from "@/lib/right-to-work";
 import { sessionHasFeature } from "@/lib/plan-gate";
 import { leaveTypeSeenBy } from "@/lib/leave-privacy";
 import { prisma } from "@/lib/prisma";
+import { countWorkingDays, resolveWorkingWeek, weekdaysFromPatterns } from "@/lib/working-week";
 import { getUserLeaveBalances } from "@/lib/leave-balances";
 import { WhoIsOut } from "@/components/dashboard/who-is-out";
 import { UpcomingAbsences } from "@/components/dashboard/upcoming-absences";
@@ -77,7 +78,14 @@ export default async function DashboardPage() {
         startDate: { gt: endOfToday, lte: nextWeek },
       },
       include: {
-        user: { select: { name: true, memberType: true } },
+        user: {
+          select: {
+            name: true,
+            memberType: true,
+            daysWorkedPerWeek: true,
+            workPatterns: { select: { weekday: true, effectiveFrom: true, effectiveTo: true } },
+          },
+        },
         leaveType: { select: { name: true, color: true } },
       },
       orderBy: { startDate: "asc" },
@@ -158,6 +166,11 @@ export default async function DashboardPage() {
           startDate: r.startDate.toISOString(),
           endDate: r.endDate.toISOString(),
           status: r.status,
+          workingDays: countWorkingDays(
+            r.startDate,
+            r.endDate,
+            resolveWorkingWeek(weekdaysFromPatterns(r.user.workPatterns, r.startDate), r.user.daysWorkedPerWeek).weekdays
+          ),
         }))}
       />
     </div>
@@ -167,10 +180,10 @@ export default async function DashboardPage() {
     <div className="space-y-6">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <h1 className="text-xl font-bold text-gray-900 sm:text-2xl">Dashboard</h1>
-          <p className="text-sm text-gray-500">
+          <h1 className="text-ink text-headline">Dashboard</h1>
+          <p className="text-sm text-stone">
             Team overview for{" "}
-            {today.toLocaleDateString("en-US", {
+            {today.toLocaleDateString("en-GB", {
               weekday: "long",
               month: "long",
               day: "numeric",
@@ -181,7 +194,7 @@ export default async function DashboardPage() {
         <div className="flex flex-wrap gap-2">
           <Link
             href="/my-time-off/off-sick"
-            className="inline-flex items-center gap-1.5 rounded-md border border-gray-300 bg-white px-4 py-2.5 text-sm font-semibold text-gray-800 transition-colors hover:bg-gray-50"
+            className="inline-flex items-center gap-1.5 rounded-md border border-line bg-paper px-4 py-2.5 text-sm font-semibold text-slate transition-colors hover:bg-mist"
           >
             <Thermometer className="h-4 w-4" />
             I&apos;m off sick
@@ -189,7 +202,7 @@ export default async function DashboardPage() {
           {canSeeCoverCandidates(userRole) && (
             <Link
               href="/requests/log-sickness"
-              className="inline-flex items-center gap-1.5 rounded-md border border-gray-300 bg-white px-4 py-2.5 text-sm font-semibold text-gray-800 transition-colors hover:bg-gray-50"
+              className="inline-flex items-center gap-1.5 rounded-md border border-line bg-paper px-4 py-2.5 text-sm font-semibold text-slate transition-colors hover:bg-mist"
             >
               <Thermometer className="h-4 w-4" />
               Log someone&apos;s sickness
@@ -197,7 +210,7 @@ export default async function DashboardPage() {
           )}
           <Link
             href="/requests/new"
-            className="inline-flex items-center gap-1.5 rounded-md bg-brand-600 px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-brand-700"
+            className="inline-flex items-center gap-1.5 rounded-md bg-brand px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-brand-pressed"
           >
             <Plus className="h-4 w-4" />
             Request time off
@@ -249,57 +262,57 @@ export default async function DashboardPage() {
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <Card>
           <CardHeader className="pb-2">
-            <CardTitle className="text-sm font-medium text-gray-500">
+            <CardTitle className="text-sm font-medium text-stone">
               Team size
             </CardTitle>
           </CardHeader>
           <CardContent>
             <div className="flex items-center gap-2">
-              <Users className="h-5 w-5 text-brand-500" />
-              <span className="text-2xl font-bold">{teamCount}</span>
+              <Users className="h-5 w-5 text-stone" />
+              <span className="text-headline tabular-nums">{teamCount}</span>
             </div>
           </CardContent>
         </Card>
 
         <Card>
           <CardHeader className="pb-2">
-            <CardTitle className="text-sm font-medium text-gray-500">
+            <CardTitle className="text-sm font-medium text-stone">
               Available today
             </CardTitle>
           </CardHeader>
           <CardContent>
             <div className="flex items-center gap-2">
-              <CalendarDays className="h-5 w-5 text-green-500" />
-              <span className="text-2xl font-bold">{availableCount}</span>
-              <span className="text-sm text-gray-400">/ {teamCount}</span>
+              <CalendarDays className="h-5 w-5 text-available" />
+              <span className="text-headline tabular-nums">{availableCount}</span>
+              <span className="text-sm text-stone">/ {teamCount}</span>
             </div>
           </CardContent>
         </Card>
 
         <Card>
           <CardHeader className="pb-2">
-            <CardTitle className="text-sm font-medium text-gray-500">
+            <CardTitle className="text-sm font-medium text-stone">
               Out today
             </CardTitle>
           </CardHeader>
           <CardContent>
             <div className="flex items-center gap-2">
-              <Clock className="h-5 w-5 text-red-400" />
-              <span className="text-2xl font-bold">{outTodayCount}</span>
+              <Clock className="h-5 w-5 text-leave" />
+              <span className="text-headline tabular-nums">{outTodayCount}</span>
             </div>
           </CardContent>
         </Card>
 
         <Card>
           <CardHeader className="pb-2">
-            <CardTitle className="text-sm font-medium text-gray-500">
+            <CardTitle className="text-sm font-medium text-stone">
               Pending requests
             </CardTitle>
           </CardHeader>
           <CardContent>
             <div className="flex items-center gap-2">
-              <AlertTriangle className="h-5 w-5 text-yellow-500" />
-              <span className="text-2xl font-bold">{pendingCount}</span>
+              <Clock className="h-5 w-5 text-pending" />
+              <span className="text-headline tabular-nums">{pendingCount}</span>
             </div>
           </CardContent>
         </Card>
@@ -307,11 +320,11 @@ export default async function DashboardPage() {
 
       {/* Personal leave lives on "My time off" now — nudge through to it. */}
       <Link href="/my-time-off" className="block">
-        <Card className="transition-colors hover:border-brand-200">
+        <Card className="transition-colors hover:border-brand/25">
           <CardContent className="flex items-center justify-between gap-3 py-4">
             <div className="flex items-center gap-3">
-              <Wallet className="h-5 w-5 shrink-0 text-brand-500" />
-              <p className="text-sm text-gray-700">
+              <Wallet className="h-5 w-5 shrink-0 text-brand" />
+              <p className="text-sm text-slate">
                 {(() => {
                   const annual = myBalances.find((b) =>
                     /annual/i.test(b.leaveTypeName)
@@ -319,7 +332,7 @@ export default async function DashboardPage() {
                   return typeof annual?.remaining === "number" ? (
                     <>
                       You have{" "}
-                      <span className="font-semibold text-gray-900">
+                      <span className="font-semibold text-ink">
                         {annual.remaining} day
                         {annual.remaining === 1 ? "" : "s"}
                       </span>{" "}
@@ -331,7 +344,7 @@ export default async function DashboardPage() {
                 })()}
               </p>
             </div>
-            <span className="shrink-0 text-sm font-medium text-brand-600">
+            <span className="shrink-0 text-sm font-medium text-brand">
               My time off →
             </span>
           </CardContent>
@@ -339,8 +352,8 @@ export default async function DashboardPage() {
       </Link>
 
       {canSeeRightToWork && rightToWorkRiskCount > 0 && (
-        <Card className="border-amber-200 bg-amber-50">
-          <CardContent className="space-y-1 py-3 text-sm text-amber-800">
+        <Card className="border-rest/25 bg-rest-wash">
+          <CardContent className="space-y-1 py-3 text-sm text-rest">
             <p>
               UK compliance warning: {rightToWorkRiskCount} team member(s)
               have no valid right-to-work check on record (not checked, or

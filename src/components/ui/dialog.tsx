@@ -43,7 +43,7 @@ export function Dialog({
         if (e.target === overlayRef.current) onClose();
       }}
     >
-      <div className="fixed inset-0 bg-black/50" />
+      <div className="fixed inset-0 bg-ink/50" />
       <div
         role="dialog"
         aria-modal="true"
@@ -51,17 +51,17 @@ export function Dialog({
         className={cn(
           // Cap height to viewport and let the body scroll so tall dialogs
           // (e.g. the member form) don't overflow off-screen on phones.
-          "relative z-50 mx-4 flex max-h-[90vh] w-full max-w-lg flex-col overflow-y-auto rounded-lg bg-white p-4 shadow-xl sm:mx-auto sm:p-6",
+          "relative z-50 mx-4 flex max-h-[90vh] w-full max-w-lg flex-col overflow-y-auto rounded-lg bg-paper p-4 shadow-raised sm:mx-auto sm:p-6",
           className
         )}
       >
         {title && (
           <div className="mb-4 flex items-center justify-between">
-            <h2 className="text-lg font-semibold">{title}</h2>
+            <h2 className="text-title text-ink">{title}</h2>
             <button
               onClick={onClose}
               aria-label="Close"
-              className="rounded-md p-1 text-gray-400 hover:bg-gray-100 hover:text-gray-600"
+              className="-mr-2 rounded-md p-3 text-stone hover:bg-mist hover:text-slate"
             >
               <X className="h-5 w-5" />
             </button>

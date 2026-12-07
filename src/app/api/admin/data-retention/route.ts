@@ -32,7 +32,7 @@ export async function POST(request: Request) {
 
   const sessionUser = session.user as Record<string, unknown>;
   if (sessionUser.role !== "ADMIN") {
-    return NextResponse.json({ error: "Forbidden — ADMIN only" }, { status: 403 });
+    return NextResponse.json({ error: "Only admins can do this." }, { status: 403 });
   }
 
   const orgId = sessionUser.organizationId as string;

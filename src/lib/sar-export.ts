@@ -295,7 +295,7 @@ export async function buildSarExport(params: {
       expiresAt: t.expiresAt.toISOString(),
       usedAt: isoOrNull(t.usedAt),
       createdAt: t.createdAt.toISOString(),
-      note: "Token value redacted — security-sensitive credential.",
+      note: "Token value removed: it's a security credential.",
     })),
     weeklyHours,
     carryOverBalances,

@@ -19,7 +19,9 @@ import { Download, ShieldCheck, Lock } from "lucide-react";
 import { CardSkeleton } from "@/components/ui/skeleton";
 import { toCsv, downloadCsv } from "@/lib/csv-export";
 import { AUDIT_ACTIONS } from "@/lib/audit";
+import { auditActionLabel, auditDetails, auditResourceLabel } from "@/lib/audit-labels";
 import { hasAuditTrail, type AnyPlan } from "@/lib/plans";
+import { enumLabel } from "@/lib/utils";
 
 type AuditLog = {
   id: string;
@@ -55,8 +57,8 @@ function AuditPageSkeleton() {
   return (
     <div className="space-y-6">
       <div className="space-y-1">
-        <div className="h-8 w-40 animate-pulse rounded-md bg-gray-200/70" />
-        <div className="h-4 w-72 max-w-full animate-pulse rounded-md bg-gray-200/70" />
+        <div className="h-8 w-40 animate-pulse rounded-md bg-sand/70" />
+        <div className="h-4 w-72 max-w-full animate-pulse rounded-md bg-sand/70" />
       </div>
       <CardSkeleton />
       <CardSkeleton />
@@ -203,7 +205,7 @@ export default function AuditPage() {
   const actionOptions = useMemo(
     () => [
       { value: "", label: "All actions" },
-      ...AUDIT_ACTIONS.map((a) => ({ value: a, label: a })),
+      ...AUDIT_ACTIONS.map((a) => ({ value: a, label: auditActionLabel(a) })).sort((a, b) => a.label.localeCompare(b.label)),
     ],
     []
   );
@@ -215,10 +217,10 @@ export default function AuditPage() {
   if (!isAdmin) {
     return (
       <div className="space-y-6">
-        <h1 className="text-xl font-bold text-gray-900 sm:text-2xl">
+        <h1 className="text-ink text-headline">
           Audit trail
         </h1>
-        <p className="text-sm text-gray-500">
+        <p className="text-sm text-stone">
           The audit trail is available to admins only.
         </p>
       </div>
@@ -232,11 +234,11 @@ export default function AuditPage() {
     <div className="space-y-6">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <h1 className="text-xl font-bold text-gray-900 sm:text-2xl">
+          <h1 className="text-ink text-headline">
             Audit trail
           </h1>
-          <p className="text-sm text-gray-500">
-            Immutable record of admin and user actions across your organization.
+          <p className="text-sm text-stone">
+            A permanent record of what admins and staff have done. The CSV export has the full detail of each entry.
           </p>
         </div>
         {!planBlocked && (
@@ -248,10 +250,10 @@ export default function AuditPage() {
       </div>
 
       {planBlocked ? (
-        <Card className="border-amber-200 bg-amber-50/40">
+        <Card className="border-rest/25 bg-rest-wash/40">
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
-              <Lock className="h-5 w-5 text-amber-600" />
+              <Lock className="h-5 w-5 text-rest" />
               {upgradeBlocked ? "Pro plan required" : "Access unavailable"}
             </CardTitle>
             <CardDescription>
@@ -264,14 +266,14 @@ export default function AuditPage() {
             {upgradeBlocked ? (
               <Link
                 href="/settings/billing/change-plan"
-                className="inline-flex rounded-md bg-brand-600 px-3 py-2 text-sm font-medium text-white hover:bg-brand-700"
+                className="inline-flex rounded-md bg-brand px-5 py-3 text-sm font-semibold text-white hover:bg-brand-pressed"
               >
                 Upgrade plan
               </Link>
             ) : (
               <a
                 href="mailto:support@coverboard.io"
-                className="text-sm font-medium text-brand-600 hover:text-brand-700"
+                className="text-sm font-medium text-brand hover:text-brand-pressed"
               >
                 support@coverboard.io
               </a>
@@ -283,7 +285,7 @@ export default function AuditPage() {
           <Card>
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
-                <ShieldCheck className="h-5 w-5 text-brand-500" />
+                <ShieldCheck className="h-5 w-5 text-brand" />
                 Filter
               </CardTitle>
             </CardHeader>
@@ -298,10 +300,10 @@ export default function AuditPage() {
                 />
                 <Select
                   id="filterResource"
-                  label="Resource"
+                  label="About"
                   options={[
-                    { value: "", label: "All resources" },
-                    ...RESOURCES.map((r) => ({ value: r, label: r })),
+                    { value: "", label: "Everything" },
+                    ...RESOURCES.map((r) => ({ value: r, label: auditResourceLabel(r) })),
                   ]}
                   value={filterResource}
                   onChange={(e) => setFilterResource(e.target.value)}
@@ -345,22 +347,22 @@ export default function AuditPage() {
           <Card>
             <CardContent className="pt-6">
               {loading ? (
-                <p className="py-4 text-center text-sm text-gray-400">
+                <p className="py-4 text-center text-sm text-stone">
                   Loading...
                 </p>
               ) : logs.length === 0 ? (
-                <p className="py-4 text-center text-sm text-gray-400">
+                <p className="py-4 text-center text-sm text-stone">
                   No audit entries match your filters.
                 </p>
               ) : (
                 <div className="overflow-x-auto">
                   <table className="w-full text-sm">
                     <thead>
-                      <tr className="border-b border-gray-100 text-left text-xs font-medium uppercase text-gray-500">
+                      <tr className="border-b border-line text-left text-xs font-medium text-stone">
                         <th className="pb-2 pr-4">Time</th>
-                        <th className="pb-2 pr-4">Actor</th>
+                        <th className="pb-2 pr-4">Who</th>
                         <th className="pb-2 pr-4">Action</th>
-                        <th className="pb-2 pr-4">Resource</th>
+                        <th className="pb-2 pr-4">About</th>
                         <th className="pb-2">Details</th>
                       </tr>
                     </thead>
@@ -368,45 +370,41 @@ export default function AuditPage() {
                       {logs.map((log) => (
                         <tr
                           key={log.id}
-                          className="border-b border-gray-50 align-top"
+                          className="border-b border-line align-top"
                         >
-                          <td className="py-2.5 pr-4 whitespace-nowrap text-xs text-gray-600">
+                          <td className="py-2.5 pr-4 whitespace-nowrap text-xs text-slate">
                             {new Date(log.createdAt).toLocaleString("en-GB", {
                               dateStyle: "short",
                               timeStyle: "medium",
                             })}
                           </td>
                           <td className="py-2.5 pr-4">
-                            <div className="text-sm font-medium text-gray-900">
+                            <div className="text-sm font-medium text-ink">
                               {log.actorEmail ?? "System"}
                             </div>
                             {log.actorRole && (
-                              <div className="text-[10px] uppercase text-gray-500">
-                                {log.actorRole}
+                              <div className="text-xs text-stone">
+                                {enumLabel(log.actorRole)}
                               </div>
                             )}
                           </td>
                           <td className="py-2.5 pr-4">
-                            <Badge variant="outline" className="font-mono text-[10px]">
-                              {log.action}
+                            <Badge variant="outline">
+                              {auditActionLabel(log.action)}
                             </Badge>
                           </td>
-                          <td className="py-2.5 pr-4 text-xs text-gray-600">
-                            <div>{log.resource}</div>
-                            {log.resourceId && (
-                              <div className="mt-0.5 font-mono text-[10px] text-gray-400">
-                                {log.resourceId.slice(0, 12)}...
-                              </div>
-                            )}
+                          <td className="py-2.5 pr-4 text-xs text-slate">
+                            {auditResourceLabel(log.resource)}
                           </td>
-                          <td className="py-2.5 max-w-sm break-words text-xs text-gray-600">
-                            {log.metadata ? (
-                              <code className="text-[11px]">
-                                {JSON.stringify(log.metadata)}
-                              </code>
-                            ) : (
-                              <span className="text-gray-400">—</span>
-                            )}
+                          <td className="min-w-56 py-2.5 text-xs text-slate [overflow-wrap:anywhere]">
+                            <dl className="space-y-0.5">
+                              {auditDetails(log.metadata).map((d, i) => (
+                                <div key={i}>
+                                  <dt className="inline text-stone">{d.label}: </dt>
+                                  <dd className="inline">{d.value}</dd>
+                                </div>
+                              ))}
+                            </dl>
                           </td>
                         </tr>
                       ))}

@@ -34,7 +34,7 @@ const DATE_FMT = new Intl.DateTimeFormat("en-GB", {
 
 type HowTo = { question: string; answer: React.ReactNode };
 
-const linkCls = "font-medium text-brand-600 hover:text-brand-700";
+const linkCls = "font-medium text-brand hover:text-brand-pressed";
 
 /** For admins and managers: the jobs a new manager looks for first. */
 const MANAGER_HOW_TOS: HowTo[] = [
@@ -212,8 +212,8 @@ export default async function HelpPage() {
   const howTos = canManage ? MANAGER_HOW_TOS : STAFF_HOW_TOS;
 
   return (
-    <div className="mx-auto max-w-3xl space-y-6">
-      <h1 className="text-xl font-bold text-gray-900 sm:text-2xl">
+    <div className="max-w-3xl space-y-6">
+      <h1 className="text-ink text-headline">
         Help &amp; contact
       </h1>
 
@@ -225,8 +225,8 @@ export default async function HelpPage() {
           <dl className="space-y-4 text-sm">
             {howTos.map((h) => (
               <div key={h.question}>
-                <dt className="font-medium text-gray-900">{h.question}</dt>
-                <dd className="mt-0.5 text-gray-600">{h.answer}</dd>
+                <dt className="font-medium text-ink">{h.question}</dt>
+                <dd className="mt-0.5 text-slate">{h.answer}</dd>
               </div>
             ))}
           </dl>
@@ -236,11 +236,11 @@ export default async function HelpPage() {
       <Card id="contact">
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
-            <Mail className="h-5 w-5 text-brand-600" />
+            <Mail className="h-5 w-5 text-brand" />
             Contact us
           </CardTitle>
         </CardHeader>
-        <CardContent className="space-y-2 text-sm text-gray-700">
+        <CardContent className="space-y-2 text-sm text-slate">
           <p>
             Email{" "}
             <a href={`mailto:${support.email}`} className={`break-all ${linkCls}`}>
@@ -249,7 +249,7 @@ export default async function HelpPage() {
             and we&apos;ll aim to reply {support.reply}.
           </p>
           {support.planNote && (
-            <p className="text-xs text-gray-500">{support.planNote}</p>
+            <p className="text-xs text-stone">{support.planNote}</p>
           )}
         </CardContent>
       </Card>
@@ -264,15 +264,15 @@ export default async function HelpPage() {
           <dl className="space-y-3 text-sm">
             {Object.values(GLOSSARY).map((entry) => (
               <div key={entry.term}>
-                <dt className="font-medium text-gray-900">{entry.term}</dt>
-                <dd className="mt-0.5 text-gray-600">
+                <dt className="font-medium text-ink">{entry.term}</dt>
+                <dd className="mt-0.5 text-slate">
                   {entry.meaning}{" "}
                   {"link" in entry && entry.link && (
                     <a
                       href={entry.link}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 whitespace-nowrap text-brand-600 hover:text-brand-700"
+                      className="inline-flex items-center gap-1 whitespace-nowrap text-brand hover:text-brand-pressed"
                     >
                       {entry.link.includes("ico.org.uk") ? "More from the ICO" : "More on GOV.UK"}
                       <ExternalLink className="h-3 w-3" />
@@ -302,7 +302,7 @@ export default async function HelpPage() {
                   href={href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center gap-1.5 text-brand-600 hover:text-brand-700"
+                  className="flex items-center gap-1.5 text-brand hover:text-brand-pressed"
                 >
                   {label}
                   <ExternalLink className="h-3 w-3" />

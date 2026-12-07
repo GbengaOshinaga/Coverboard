@@ -51,7 +51,7 @@ export function FitNoteSection({
 
   if (!status.required && fitNotes.length === 0) {
     return (
-      <p className="mt-2 flex items-center gap-1 text-xs text-gray-500">
+      <p className="mt-2 flex items-center gap-1 text-xs text-stone">
         <FileCheck2 className="h-3.5 w-3.5" />
         Self-certified: no fit note needed for 7 days or fewer.
       </p>
@@ -104,22 +104,22 @@ export function FitNoteSection({
   const badge = !status.required
     ? null
     : status.fullyCovered
-      ? <span className="rounded bg-emerald-50 px-1.5 py-0.5 text-[11px] font-medium text-emerald-700">Covered</span>
-      : <span className="rounded bg-amber-50 px-1.5 py-0.5 text-[11px] font-medium text-amber-800">
+      ? <span className="rounded-full bg-available-wash px-2 py-0.5 text-xs font-medium text-available">Covered</span>
+      : <span className="rounded-full bg-rest-wash px-2 py-0.5 text-xs font-medium text-rest">
           Needed from {fmt(status.neededFrom!)}
         </span>;
 
   return (
-    <div className="mt-2 rounded-md border border-gray-200 px-3 py-2 text-xs">
+    <div className="mt-2 rounded-md border border-line px-3 py-2 text-xs">
       <div className="flex flex-wrap items-center gap-2">
-        <FileCheck2 className="h-3.5 w-3.5 text-gray-500" />
-        <span className="font-medium text-gray-700">Fit note</span>
+        <FileCheck2 className="h-3.5 w-3.5 text-stone" />
+        <span className="font-medium text-slate">Fit note</span>
         {badge}
         {!adding && (
           <button
             type="button"
             onClick={openForm}
-            className="ml-auto font-medium text-brand-600 hover:text-brand-700"
+            className="ml-auto font-medium text-brand hover:text-brand-pressed"
           >
             Record fit note
           </button>
@@ -129,14 +129,14 @@ export function FitNoteSection({
       {fitNotes.length > 0 && (
         <ul className="mt-1.5 space-y-1">
           {fitNotes.map((n) => (
-            <li key={n.id} className="flex items-center justify-between gap-2 text-gray-600">
+            <li key={n.id} className="flex items-center justify-between gap-2 text-slate">
               <span>
                 Covers {fmt(n.coversFrom)} – {fmt(n.coversTo)} · received {fmt(n.receivedOn)}
               </span>
               <button
                 type="button"
                 onClick={() => remove(n.id)}
-                className="text-gray-400 hover:text-red-600"
+                className="text-stone hover:text-short"
                 aria-label="Remove fit note"
                 title="Remove"
               >
@@ -155,13 +155,13 @@ export function FitNoteSection({
               { id: "to", label: "Covers to", value: to, set: setTo },
               { id: "received", label: "Received", value: received, set: setReceived },
             ].map((f) => (
-              <label key={f.id} className="block text-gray-700">
-                <span className="block text-[11px] font-medium">{f.label}</span>
+              <label key={f.id} className="block text-slate">
+                <span className="block text-xs font-medium">{f.label}</span>
                 <input
                   type="date"
                   value={f.value}
                   onChange={(e) => f.set(e.target.value)}
-                  className="mt-0.5 rounded-md border border-gray-300 px-2 py-1 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500"
+                  className="mt-0.5 rounded-md border border-line px-2 py-1 text-sm focus:outline-none focus:ring-2 focus:ring-brand"
                 />
               </label>
             ))}
@@ -172,12 +172,12 @@ export function FitNoteSection({
               Cancel
             </Button>
           </div>
-          <p className="text-gray-500">
+          <p className="text-stone">
             Record the dates only. Don&apos;t add the diagnosis or upload the note.
           </p>
         </div>
       )}
-      {error && <p className="mt-1.5 text-red-700">{error}</p>}
+      {error && <p className="mt-1.5 text-short">{error}</p>}
     </div>
   );
 }

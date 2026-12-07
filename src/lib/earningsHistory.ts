@@ -93,11 +93,11 @@ export function parseEarningsCsv(csvText: string): CsvParseResult {
     const isZeroPayWeek = zeroStr === "true" || zeroStr === "1" || zeroStr === "yes";
 
     if (!ISO_DATE_RE.test(dateStr)) {
-      errors.push({ rowIndex, raw, error: `Invalid date format "${dateStr}" — expected YYYY-MM-DD` });
+      errors.push({ rowIndex, raw, error: `Invalid date format "${dateStr}", expected YYYY-MM-DD` });
       continue;
     }
     if (!isMonday(dateStr)) {
-      errors.push({ rowIndex, raw, error: `${dateStr} is not a Monday — week_starting must be a Monday` });
+      errors.push({ rowIndex, raw, error: `${dateStr} is not a Monday: week_starting must be a Monday` });
       continue;
     }
 
@@ -151,7 +151,7 @@ export function findIntraFileDuplicates(rows: ParsedEarningsRow[]): RowParseErro
       dupes.push({
         rowIndex: i + 1,
         raw: `${row.weekStartDate},${row.grossEarnings},${row.hoursWorked},${row.isZeroPayWeek}`,
-        error: `Duplicate week_starting ${row.weekStartDate} — already appears at row ${existing}`,
+        error: `Duplicate week_starting ${row.weekStartDate}: already appears at row ${existing}`,
       });
     } else {
       seen.set(row.weekStartDate, i + 1);
@@ -176,7 +176,7 @@ export function findDuplicatesAgainstExisting(
         return {
           rowIndex: i + 1,
           raw: `${row.weekStartDate},${row.grossEarnings},${row.hoursWorked},${row.isZeroPayWeek}`,
-          error: `Earnings for ${row.weekStartDate} already exist — edit the existing record instead`,
+          error: `Earnings for ${row.weekStartDate} already exist: edit the existing record instead`,
         };
       }
       return null;

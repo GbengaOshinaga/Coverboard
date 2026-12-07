@@ -57,7 +57,7 @@ export function WorkingTimeSection() {
           </div>
           <a
             href="/api/reports/working-time?format=csv"
-            className="inline-flex shrink-0 items-center whitespace-nowrap rounded-md border border-gray-300 px-2.5 py-1 text-sm font-medium text-gray-700 hover:bg-gray-50"
+            className="inline-flex shrink-0 items-center whitespace-nowrap rounded-md border border-line px-2.5 py-1 text-sm font-medium text-slate hover:bg-mist"
           >
             <Download className="mr-1.5 h-3.5 w-3.5" />
             CSV
@@ -65,16 +65,16 @@ export function WorkingTimeSection() {
         </div>
       </CardHeader>
       <CardContent>
-        {error && <p className="text-sm text-red-700">Couldn&apos;t load working time.</p>}
-        {!error && !data && <p className="text-sm text-gray-500">Loading…</p>}
+        {error && <p className="text-sm text-short">Couldn&apos;t load working time.</p>}
+        {!error && !data && <p className="text-sm text-stone">Loading…</p>}
         {data && data.rows.length === 0 && (
-          <p className="py-4 text-center text-sm text-gray-400">No UK employees found.</p>
+          <p className="py-4 text-center text-sm text-stone">No UK employees found.</p>
         )}
         {data && data.rows.length > 0 && (
           <div className="overflow-x-auto">
             <table className="w-full text-sm">
               <thead>
-                <tr className="border-b border-gray-100 text-left text-xs font-medium uppercase text-gray-500">
+                <tr className="border-b border-line text-left text-xs font-medium text-stone">
                   <th className="pb-2 pr-4">Employee</th>
                   <th className="pb-2 pr-4 text-right">Average a week</th>
                   <th className="pb-2 pr-4 text-right">Highest week</th>
@@ -85,32 +85,32 @@ export function WorkingTimeSection() {
               </thead>
               <tbody>
                 {rows.map((row) => (
-                  <tr key={row.userId} className="border-b border-gray-50 align-top">
-                    <td className="py-2.5 pr-4 font-medium text-gray-900">{row.name}</td>
-                    <td className="py-2.5 pr-4 text-right font-mono">
+                  <tr key={row.userId} className="border-b border-line align-top">
+                    <td className="py-2.5 pr-4 font-medium text-ink">{row.name}</td>
+                    <td className="py-2.5 pr-4 text-right tabular-nums">
                       {row.averageHours}h
                       {row.weeksCounted < 17 && (
-                        <span className="block text-[11px] font-sans text-gray-500">
+                        <span className="block text-xs font-sans text-stone">
                           over {row.weeksCounted} week{row.weeksCounted === 1 ? "" : "s"}{" "}
                           {row.averagedFrom === "start_date" ? "since starting" : "since first recorded work"}
                         </span>
                       )}
                     </td>
-                    <td className="py-2.5 pr-4 text-right font-mono text-gray-600">
+                    <td className="py-2.5 pr-4 text-right tabular-nums text-slate">
                       {row.highestWeek}h
                       {row.weeksOver48 > 0 && (
-                        <span className="block text-[11px] font-sans text-gray-500">
+                        <span className="block text-xs font-sans text-stone">
                           {row.weeksOver48} week{row.weeksOver48 === 1 ? "" : "s"} over 48
                         </span>
                       )}
                     </td>
-                    <td className="py-2.5 pr-4 text-right font-mono">
-                      <span className={row.thisWeekHours > 48 ? "text-amber-700" : ""}>{row.thisWeekHours}h</span>
-                      <span className="block text-[11px] font-sans text-gray-500">next week {row.nextWeekHours}h</span>
+                    <td className="py-2.5 pr-4 text-right tabular-nums">
+                      <span className={row.thisWeekHours > 48 ? "text-rest" : ""}>{row.thisWeekHours}h</span>
+                      <span className="block text-xs font-sans text-stone">next week {row.nextWeekHours}h</span>
                     </td>
-                    <td className="py-2.5 pr-4 text-xs text-gray-600">
+                    <td className="py-2.5 pr-4 text-xs text-slate">
                       {row.upcomingRestGaps.length > 0 && (
-                        <span className="block text-amber-700">
+                        <span className="block text-rest">
                           Coming up: {row.upcomingRestGaps[0].gapHours}h on {fmt(row.upcomingRestGaps[0].date)}
                           {row.upcomingRestGaps.length > 1 ? ` (+${row.upcomingRestGaps.length - 1} more)` : ""}
                         </span>
@@ -118,7 +118,7 @@ export function WorkingTimeSection() {
                       {row.restGapCount > 0
                         ? `${row.restGapCount} time${row.restGapCount === 1 ? "" : "s"}, latest ${row.latestRestGap!.gapHours}h on ${fmt(row.latestRestGap!.date)}`
                         : row.upcomingRestGaps.length === 0
-                          ? "—"
+                          ? "None"
                           : null}
                     </td>
                     <td className="py-2.5">

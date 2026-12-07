@@ -124,6 +124,29 @@ export function maxEmployeesForPlan(plan: AnyPlan | null | undefined): number {
 }
 
 /**
+ * Ask Coverboard questions per team per calendar month. 0 = not on the plan.
+ * Each question is a paid model call, so every plan has a limit.
+ * PLACEHOLDER figures (29 Nov 2026): set them once the real cost per
+ * question is known.
+ */
+export const PLAN_ASSISTANT_QUESTIONS: Record<SubscriptionPlan, number> = {
+  FREE: 0,
+  STARTER: 100,
+  GROWTH: 300,
+  SCALE: 800,
+  PRO: 2000,
+};
+
+/** A trial gets enough to try it, not Pro's full allowance. */
+export const TRIAL_ASSISTANT_QUESTIONS = 100;
+
+export function assistantQuestionsForPlan(plan: AnyPlan | null | undefined): number {
+  if (!plan || plan === "LOCKED") return 0;
+  if (plan === "TRIAL") return TRIAL_ASSISTANT_QUESTIONS;
+  return PLAN_ASSISTANT_QUESTIONS[plan];
+}
+
+/**
  * The email reply we aim for on each support level: Pro (hasSlaSupport),
  * Scale (hasPrioritySupport) and every other plan. Read by the pricing cards
  * and the Help page. Targets, not guarantees.

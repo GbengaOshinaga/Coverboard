@@ -8,7 +8,7 @@ export const dynamic = "force-static";
 
 const TITLE = "Statutory Sick Pay (SSP) Calculator 2026 (UK)";
 const DESCRIPTION =
-  "Work out UK Statutory Sick Pay under the new 6 April 2026 rules — no waiting days, no Lower Earnings Limit, and the rate capped at 80% of average weekly earnings. Free, no sign-up.";
+  "Work out UK Statutory Sick Pay under the new 6 April 2026 rules: no waiting days, no Lower Earnings Limit, and the rate capped at 80% of average weekly earnings. Free, no sign-up.";
 const PATH = "/tools/ssp-calculator";
 
 export const metadata: Metadata = {
@@ -33,7 +33,7 @@ const FAQ: { q: string; a: string }[] = [
   },
   {
     q: "Are there still 3 waiting days before SSP is paid?",
-    a: "No. From 6 April 2026 waiting days were abolished — SSP is payable from the first qualifying day of sickness. (Sickness that started before that date still has 3 unpaid waiting days.)",
+    a: "No. From 6 April 2026 waiting days were abolished. SSP is payable from the first qualifying day of sickness. (Sickness that started before that date still has 3 unpaid waiting days.)",
   },
   {
     q: "Is there a minimum earnings level to get SSP?",
@@ -81,16 +81,16 @@ export default function SspCalculatorPage() {
       />
 
       <nav className="text-sm">
-        <Link href="/tools" className="text-brand-600 hover:underline">
+        <Link href="/tools" className="text-brand-pressed hover:underline">
           &larr; All tools
         </Link>
       </nav>
 
-      <header className="space-y-3 border-b border-gray-200 pb-6">
-        <h1 className="text-3xl font-bold leading-tight text-gray-900">
+      <header className="space-y-3 border-b border-flax pb-6">
+        <h1 className="text-ink text-display-md">
           Statutory Sick Pay (SSP) calculator
         </h1>
-        <p className="text-base leading-relaxed text-gray-600">
+        <p className="text-base leading-relaxed text-slate">
           Work out UK Statutory Sick Pay under the rules in force from{" "}
           <strong>6 April 2026</strong>: paid from day one, no Lower Earnings
           Limit, and capped at the lower of the flat rate or 80% of earnings.
@@ -99,11 +99,11 @@ export default function SspCalculatorPage() {
 
       <SspCalculator />
 
-      <section className="prose prose-gray max-w-none prose-a:text-brand-600">
+      <section className="prose prose-gray max-w-none prose-a:text-brand-pressed">
         <h2>What changed on 6 April 2026</h2>
         <p>
           The 2026 reform made SSP more generous in three ways. There are no
-          longer any <strong>waiting days</strong> — SSP is paid from the first
+          longer any <strong>waiting days</strong>: SSP is paid from the first
           qualifying day, not the fourth. The <strong>Lower Earnings Limit</strong>{" "}
           eligibility test was removed, so low earners qualify too (though
           someone who earned nothing in the 8 weeks before gets nothing). And the rate is now the <strong>lower of £123.25 a week or
@@ -119,7 +119,7 @@ export default function SspCalculatorPage() {
           </li>
           <li>
             <strong>Daily rate</strong> = weekly rate ÷ the employee&apos;s
-            qualifying (working) days per week — so a 3-day-a-week worker has a
+            qualifying (working) days per week, so a 3-day-a-week worker has a
             higher daily rate than a 5-day worker.
           </li>
           <li>
@@ -140,7 +140,7 @@ export default function SspCalculatorPage() {
         <ul>
           <li>
             <Link href="/guides/ssp-changes-2026">
-              SSP changes April 2026 — what employers need to do
+              SSP changes April 2026: what employers need to do
             </Link>
           </li>
           <li>
@@ -151,13 +151,13 @@ export default function SspCalculatorPage() {
         </ul>
       </section>
 
-      <aside className="rounded-lg border border-brand-100 bg-brand-50 p-6">
-        <h2 className="text-lg font-semibold text-gray-900">
+      <aside className="rounded-lg border border-brand/25 bg-brand-wash p-6">
+        <h2 className="text-lg font-semibold text-ink">
           Track sick pay automatically
         </h2>
-        <p className="mt-1 text-sm leading-relaxed text-gray-700">
+        <p className="mt-1 text-sm leading-relaxed text-slate">
           Coverboard calculates SSP on the new 2026 rules for every UK
-          employee — daily rate, the 28-week cap and linked spells — using the
+          employee (daily rate, the 28-week cap and linked spells) using the
           exact method behind this calculator.
         </p>
         <StatutoryPayTrialButton className="mt-4" />

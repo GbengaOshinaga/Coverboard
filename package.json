@@ -7,6 +7,7 @@
     "build": "prisma generate && next build",
     "start": "next start",
     "lint": "next lint",
+    "format": "prettier --write .",
     "test": "tsx --test 'src/lib/**/*.test.ts'",
     "db:generate": "prisma generate",
     "db:push": "prisma db push",
@@ -20,6 +21,7 @@
     "seed:qa": "tsx scripts/seed-qa-team.ts"
   },
   "dependencies": {
+    "@ai-sdk/react": "^4.0.189",
     "@prisma/client": "^6.3.0",
     "@sentry/nextjs": "^10.54.0",
     "@slack/web-api": "^7.14.1",
@@ -31,6 +33,7 @@
     "@zxcvbn-ts/core": "^3.0.4",
     "@zxcvbn-ts/language-common": "^3.0.4",
     "@zxcvbn-ts/language-en": "^3.0.2",
+    "ai": "^7.0.184",
     "bcryptjs": "^3.0.3",
     "clsx": "^2.1.1",
     "date-fns": "^4.1.0",
@@ -59,6 +62,7 @@
     "eslint": "9.39.4",
     "eslint-config-next": "16.2.6",
     "postcss": "^8.5.0",
+    "prettier": "^3.10.1",
     "prisma": "^6.3.0",
     "tailwindcss": "^3.4.17",
     "tsx": "^4.19.0",

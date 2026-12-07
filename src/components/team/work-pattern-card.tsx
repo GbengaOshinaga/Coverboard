@@ -110,7 +110,7 @@ export function WorkPatternCard({
         <div className="overflow-x-auto">
           <table className="w-full min-w-[420px] text-sm">
             <thead>
-              <tr className="text-xs text-gray-500">
+              <tr className="text-xs text-stone">
                 <th className="py-1 pr-3 text-left font-medium">Shift</th>
                 {WEEKDAY_LABELS.map((d) => (
                   <th key={d} className="px-1 py-1 text-center font-medium">
@@ -121,10 +121,10 @@ export function WorkPatternCard({
             </thead>
             <tbody>
               {data.shifts.map((s) => (
-                <tr key={s.id} className="border-t border-gray-100">
+                <tr key={s.id} className="border-t border-line">
                   <td className="py-2 pr-3">
-                    <p className="font-medium text-gray-900">{s.name}</p>
-                    <p className="text-xs text-gray-500">
+                    <p className="font-medium text-ink">{s.name}</p>
+                    <p className="text-xs text-stone">
                       {s.startTime}–{s.endTime}
                     </p>
                   </td>
@@ -136,7 +136,7 @@ export function WorkPatternCard({
                         disabled={!canManage}
                         onChange={() => toggle(s.id, weekday)}
                         aria-label={`${s.name} on ${d}`}
-                        className="h-4 w-4 rounded border-gray-300 text-brand-600 focus:ring-brand-500 disabled:opacity-60"
+                        className="h-4 w-4 rounded border-line text-brand focus:ring-brand disabled:opacity-60"
                       />
                     </td>
                   ))}
@@ -147,7 +147,7 @@ export function WorkPatternCard({
         </div>
 
         {selected.size === 0 && (
-          <p className="text-xs text-amber-700">
+          <p className="text-xs text-rest">
             No shifts selected. This person&apos;s leave won&apos;t count against
             cover until they have a pattern.
           </p>
@@ -160,13 +160,13 @@ export function WorkPatternCard({
             </Button>
             <Link
               href="/settings/regions"
-              className="text-xs text-gray-500 hover:text-gray-900"
+              className="text-xs text-stone hover:text-ink"
             >
               Edit shifts
             </Link>
           </div>
         ) : (
-          <p className="text-xs text-gray-500">Ask a manager to change your pattern.</p>
+          <p className="text-xs text-stone">Ask a manager to change your pattern.</p>
         )}
       </CardContent>
     </Card>

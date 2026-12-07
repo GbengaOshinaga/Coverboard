@@ -102,20 +102,20 @@ function KpiCard({
 }) {
   const toneCls =
     tone === "danger"
-      ? "bg-red-50 text-red-700"
+      ? "text-short"
       : tone === "warn"
-      ? "bg-amber-50 text-amber-700"
+      ? "text-rest"
       : tone === "good"
-      ? "bg-emerald-50 text-emerald-700"
-      : "bg-brand-50 text-brand-700";
+      ? "text-available"
+      : "text-stone";
   return (
-    <div className={`rounded-lg p-4 ${toneCls}`}>
-      <div className="flex items-center justify-between">
-        <p className="text-sm font-medium opacity-80">{label}</p>
-        <Icon className="h-4 w-4 opacity-60" />
+    <div className="rounded-lg border border-line bg-paper p-4">
+      <div className="flex items-start justify-between gap-2">
+        <p className="text-sm font-medium text-stone">{label}</p>
+        <Icon className={`mt-0.5 h-4 w-4 shrink-0 ${toneCls}`} />
       </div>
-      <p className="mt-2 text-3xl font-bold">{value}</p>
-      {sub && <p className="mt-1 text-xs opacity-70">{sub}</p>}
+      <p className={`mt-2 text-headline tabular-nums ${tone === "danger" || tone === "warn" ? toneCls : "text-ink"}`}>{value}</p>
+      {sub && <p className="mt-1 text-xs text-stone">{sub}</p>}
     </div>
   );
 }
@@ -159,7 +159,7 @@ export function LeaveOperationsSection() {
   if (loading) {
     return (
       <Card>
-        <CardContent className="py-6 text-sm text-gray-500">
+        <CardContent className="py-6 text-sm text-stone">
           Loading operations dashboard…
         </CardContent>
       </Card>
@@ -169,7 +169,7 @@ export function LeaveOperationsSection() {
   if (error) {
     return (
       <Card>
-        <CardContent className="py-6 text-sm text-red-700">{error}</CardContent>
+        <CardContent className="py-6 text-sm text-short">{error}</CardContent>
       </Card>
     );
   }
@@ -232,7 +232,7 @@ export function LeaveOperationsSection() {
         <Card>
           <CardHeader>
             <CardTitle className="flex items-center gap-2 text-base">
-              <CalendarOff className="h-4 w-4 text-brand-600" />
+              <CalendarOff className="h-4 w-4 text-brand" />
               Out today
             </CardTitle>
             <CardDescription>
@@ -243,25 +243,25 @@ export function LeaveOperationsSection() {
           </CardHeader>
           <CardContent>
             {data.outToday.length === 0 ? (
-              <p className="text-sm text-gray-500">All present.</p>
+              <p className="text-sm text-stone">All present.</p>
             ) : (
-              <ul className="divide-y divide-gray-100">
+              <ul className="divide-y divide-line">
                 {data.outToday.map((l) => (
                   <li
                     key={l.leaveId}
                     className="flex items-center justify-between py-2 text-sm"
                   >
-                    <span className="font-medium text-gray-900">
+                    <span className="font-medium text-ink">
                       {l.userName}
                     </span>
-                    <span className="flex items-center gap-2 text-xs text-gray-500">
+                    <span className="flex items-center gap-2 text-xs text-stone">
                       <span
                         className="inline-block h-2 w-2 rounded-full"
                         style={{ backgroundColor: l.leaveColor ?? "#9ca3af" }}
                       />
                       {l.leaveTypeName}
                       {l.endDate && (
-                        <span className="text-gray-400">
+                        <span className="text-stone">
                           · back {DATE_FMT.format(new Date(l.endDate))}
                         </span>
                       )}
@@ -276,30 +276,30 @@ export function LeaveOperationsSection() {
         <Card>
           <CardHeader>
             <CardTitle className="flex items-center gap-2 text-base">
-              <CalendarCheck2 className="h-4 w-4 text-brand-600" />
+              <CalendarCheck2 className="h-4 w-4 text-brand" />
               Returning this week
             </CardTitle>
             <CardDescription>
-              Next 7 days &mdash; useful for handover planning.
+              Next 7 days, useful for handover planning.
             </CardDescription>
           </CardHeader>
           <CardContent>
             {data.returningSoon.length === 0 ? (
-              <p className="text-sm text-gray-500">No returns expected.</p>
+              <p className="text-sm text-stone">No returns expected.</p>
             ) : (
-              <ul className="divide-y divide-gray-100">
+              <ul className="divide-y divide-line">
                 {data.returningSoon.map((l) => (
                   <li
                     key={l.leaveId}
                     className="flex items-center justify-between py-2 text-sm"
                   >
-                    <span className="font-medium text-gray-900">
+                    <span className="font-medium text-ink">
                       {l.userName}
                     </span>
-                    <span className="text-xs text-gray-500">
+                    <span className="text-xs text-stone">
                       {l.leaveTypeName}
                       {l.endDate && (
-                        <span className="ml-2 text-gray-400">
+                        <span className="ml-2 text-stone">
                           {DATE_FMT.format(new Date(l.endDate))}
                         </span>
                       )}
@@ -319,7 +319,7 @@ export function LeaveOperationsSection() {
         <Card>
           <CardHeader>
             <CardTitle className="flex items-center gap-2 text-base">
-              <AlertTriangle className="h-4 w-4 text-amber-500" />
+              <AlertTriangle className="h-4 w-4 text-rest" />
               Action needed
             </CardTitle>
             <CardDescription>
@@ -329,21 +329,21 @@ export function LeaveOperationsSection() {
           <CardContent className="space-y-4">
             {data.pendingSamples.length > 0 && (
               <div>
-                <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-gray-500">
+                <p className="mb-2 text-xs font-semibold text-stone">
                   Pending approvals
                 </p>
-                <ul className="divide-y divide-gray-100">
+                <ul className="divide-y divide-line">
                   {data.pendingSamples.map((p) => (
                     <li
                       key={p.leaveId}
                       className="flex items-center justify-between py-2 text-sm"
                     >
                       <span>
-                        <span className="font-medium text-gray-900">
+                        <span className="font-medium text-ink">
                           {p.userName}
                         </span>{" "}
-                        <span className="text-gray-500">
-                          — {p.leaveTypeName} from{" "}
+                        <span className="text-stone">
+                          · {p.leaveTypeName} from{" "}
                           {DATE_FMT.format(new Date(p.startDate))}
                         </span>
                       </span>
@@ -359,7 +359,7 @@ export function LeaveOperationsSection() {
                 </ul>
                 <Link
                   href="/requests"
-                  className="mt-2 inline-block text-sm font-medium text-brand-600 hover:text-brand-700"
+                  className="mt-2 inline-block text-sm font-medium text-brand hover:text-brand-pressed"
                 >
                   Review all requests &rarr;
                 </Link>
@@ -368,19 +368,19 @@ export function LeaveOperationsSection() {
 
             {data.overdueFitNotes.length > 0 && (
               <div>
-                <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-gray-500">
+                <p className="mb-2 text-xs font-semibold text-stone">
                   Overdue fit notes
                 </p>
-                <ul className="divide-y divide-gray-100">
+                <ul className="divide-y divide-line">
                   {data.overdueFitNotes.map((f) => (
                     <li
                       key={f.leaveId}
                       className="flex items-center justify-between py-2 text-sm"
                     >
-                      <span className="font-medium text-gray-900">
+                      <span className="font-medium text-ink">
                         {f.userName}
                       </span>
-                      <span className="text-xs text-red-700">{f.label}</span>
+                      <span className="text-xs text-short">{f.label}</span>
                     </li>
                   ))}
                 </ul>
@@ -389,16 +389,16 @@ export function LeaveOperationsSection() {
 
             {data.regionsUnderCoverThisWeek.length > 0 && (
               <div>
-                <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-gray-500">
+                <p className="mb-2 text-xs font-semibold text-stone">
                   Locations under cover this week
                 </p>
-                <ul className="divide-y divide-gray-100">
+                <ul className="divide-y divide-line">
                   {data.regionsUnderCoverThisWeek.map((r) => (
                     <li
                       key={r.regionId}
                       className="flex items-center justify-between py-2 text-sm"
                     >
-                      <span className="font-medium text-gray-900">
+                      <span className="font-medium text-ink">
                         {r.name}
                       </span>
                       <Badge variant="warning">

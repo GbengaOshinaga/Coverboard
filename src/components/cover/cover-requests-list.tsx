@@ -18,13 +18,13 @@ const DAY = new Intl.DateTimeFormat("en-GB", { weekday: "long", day: "numeric", 
 const fmtDay = (iso: string) => DAY.format(new Date(`${iso}T00:00:00Z`));
 
 const STATUS: Record<Offer["status"], { label: string; cls: string }> = {
-  PENDING: { label: "Waiting for you", cls: "bg-amber-50 text-amber-800" },
-  ACCEPTED: { label: "You're covering", cls: "bg-emerald-50 text-emerald-700" },
-  DECLINED: { label: "Declined", cls: "bg-gray-100 text-gray-600" },
-  CANCELLED: { label: "Withdrawn by your manager", cls: "bg-gray-100 text-gray-600" },
+  PENDING: { label: "Waiting for you", cls: "bg-rest-wash text-rest" },
+  ACCEPTED: { label: "You're covering", cls: "bg-available-wash text-available" },
+  DECLINED: { label: "Declined", cls: "bg-mist text-slate" },
+  CANCELLED: { label: "Withdrawn by your manager", cls: "bg-mist text-slate" },
   // Someone else took it, or the gap closed another way: either way it isn't needed.
-  FILLED: { label: "No longer needed", cls: "bg-gray-100 text-gray-600" },
-  WITHDRAWN: { label: "You dropped out", cls: "bg-gray-100 text-gray-600" },
+  FILLED: { label: "No longer needed", cls: "bg-mist text-slate" },
+  WITHDRAWN: { label: "You dropped out", cls: "bg-mist text-slate" },
 };
 
 const todayIso = () => {
@@ -60,9 +60,9 @@ export function CoverRequestsList() {
       if (!res.ok) {
         setMessage({ id, text: data.error || "Something went wrong", tone: "error" });
       } else if (data.status === "FILLED") {
-        setMessage({ id, text: "Thanks — this shift doesn't need cover any more.", tone: "ok" });
+        setMessage({ id, text: "Thanks. This shift doesn't need cover any more.", tone: "ok" });
       } else if (data.status === "ACCEPTED") {
-        setMessage({ id, text: "Thanks — you're on the shift. Your manager has been told.", tone: "ok" });
+        setMessage({ id, text: "Thanks, you're on the shift. Your manager has been told.", tone: "ok" });
       }
       await load();
     } finally {
@@ -89,11 +89,11 @@ export function CoverRequestsList() {
   }
 
   if (offers === null) {
-    return <p className="text-sm text-gray-500">Loading…</p>;
+    return <p className="text-sm text-stone">Loading…</p>;
   }
   if (offers.length === 0) {
     return (
-      <div className="rounded-lg border border-gray-200 bg-white p-6 text-sm text-gray-500">
+      <div className="rounded-lg border border-line bg-paper p-6 text-sm text-stone">
         No cover requests right now. When a manager asks you to cover a shift,
         it&apos;ll appear here and you&apos;ll get an email.
       </div>
@@ -103,18 +103,18 @@ export function CoverRequestsList() {
   return (
     <ul className="space-y-3">
       {offers.map((o) => (
-        <li key={o.id} className="rounded-lg border border-gray-200 bg-white p-4">
+        <li key={o.id} className="rounded-lg border border-line bg-paper p-4">
           <div className="flex flex-wrap items-start justify-between gap-2">
             <div>
-              <p className="font-semibold text-gray-900">
+              <p className="font-semibold text-ink">
                 {o.shiftName} shift · {fmtDay(o.date)}
               </p>
-              <p className="text-sm text-gray-500">
+              <p className="text-sm text-stone">
                 {o.startTime}–{o.endTime} · {o.locationName}
                 {o.offeredBy ? ` · asked by ${o.offeredBy}` : ""}
               </p>
             </div>
-            <span className={`rounded px-2 py-0.5 text-xs font-medium ${STATUS[o.status].cls}`}>
+            <span className={`rounded-full px-2 py-0.5 text-xs font-medium ${STATUS[o.status].cls}`}>
               {STATUS[o.status].label}
             </span>
           </div>
@@ -132,7 +132,7 @@ export function CoverRequestsList() {
             <div className="mt-3 flex flex-wrap items-center gap-2 text-sm">
               {confirmDrop === o.id ? (
                 <>
-                  <span className="text-gray-700">Drop out? Your manager will be told the shift is short again.</span>
+                  <span className="text-slate">Drop out? Your manager will be told the shift is short again.</span>
                   <Button size="sm" variant="destructive" onClick={() => dropOut(o.id)} disabled={busy === o.id}>
                     Yes, drop out
                   </Button>
@@ -144,7 +144,7 @@ export function CoverRequestsList() {
                 <button
                   type="button"
                   onClick={() => setConfirmDrop(o.id)}
-                  className="font-medium text-gray-600 underline underline-offset-2 hover:text-gray-900"
+                  className="font-medium text-slate underline underline-offset-2 hover:text-ink"
                 >
                   Can&apos;t make it any more?
                 </button>
@@ -152,7 +152,7 @@ export function CoverRequestsList() {
             </div>
           )}
           {message?.id === o.id && (
-            <p className={`mt-2 text-sm ${message.tone === "ok" ? "text-emerald-700" : "text-red-700"}`}>
+            <p className={`mt-2 text-sm ${message.tone === "ok" ? "text-available" : "text-short"}`}>
               {message.text}
             </p>
           )}

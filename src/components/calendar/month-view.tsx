@@ -14,6 +14,7 @@ import {
 } from "date-fns";
 import { DayCell, type CalendarEvent, type HolidayEvent, type CoverIndicator, type CoverShiftEvent } from "./day-cell";
 import { ChevronLeft, ChevronRight } from "lucide-react";
+import { leaveTypeColor } from "@/lib/leave-colors";
 
 type LeaveData = {
   id: string;
@@ -91,7 +92,7 @@ export function MonthView({
         id: `${leave.id}-${day.toISOString()}`,
         userName: leave.user.name,
         leaveTypeName: leave.leaveType.name,
-        color: leave.leaveType.color,
+        color: leaveTypeColor(leave.leaveType),
         isStart: isSameDay(day, new Date(leave.startDate)),
         isEnd: isSameDay(day, new Date(leave.endDate)),
         pending: leave.pending,
@@ -128,11 +129,14 @@ export function MonthView({
     };
   }
 
+  // A phone's day cells only fit "Holiday", so the names are listed below.
+  const holidaysOnScreen = days.flatMap((day) => getHolidaysForDay(day).map((h) => ({ ...h, day })));
+
   return (
     <div>
       {/* Header */}
       <div className="mb-4 flex items-center justify-between">
-        <h2 className="text-base font-semibold text-gray-900 sm:text-lg">
+        <h2 className="text-base font-semibold text-ink sm:text-lg">
           {view === "week"
             ? `${format(days[0], "d MMM")} – ${format(days[6], "d MMM yyyy")}`
             : format(currentDate, "MMMM yyyy")}
@@ -140,7 +144,7 @@ export function MonthView({
         <div className="flex items-center gap-1 sm:gap-2">
           <button
             onClick={onPrevMonth}
-            className="rounded-md border border-gray-300 p-1.5 text-gray-700 hover:bg-gray-50 sm:px-3 sm:py-1.5"
+            className="rounded-md border border-line p-1.5 text-slate hover:bg-mist sm:px-3 sm:py-1.5"
             aria-label={`Previous ${unit}`}
           >
             <ChevronLeft className="h-4 w-4 sm:hidden" />
@@ -148,7 +152,7 @@ export function MonthView({
           </button>
           <button
             onClick={onNextMonth}
-            className="rounded-md border border-gray-300 p-1.5 text-gray-700 hover:bg-gray-50 sm:px-3 sm:py-1.5"
+            className="rounded-md border border-line p-1.5 text-slate hover:bg-mist sm:px-3 sm:py-1.5"
             aria-label={`Next ${unit}`}
           >
             <ChevronRight className="h-4 w-4 sm:hidden" />
@@ -159,13 +163,13 @@ export function MonthView({
 
       {/* Grid — horizontal scroll on very small screens */}
       <div className="overflow-x-auto -mx-4 px-4 sm:mx-0 sm:px-0">
-        <div className="min-w-[480px] overflow-hidden rounded-lg border border-gray-200 bg-white">
+        <div className={`overflow-hidden rounded-lg border border-line bg-paper ${view === "week" ? "min-w-[480px]" : ""}`}>
           {/* Weekday headers */}
-          <div className="grid grid-cols-7 border-b border-gray-200">
+          <div className="grid grid-cols-7 border-b border-line">
             {WEEKDAYS_FULL.map((day, i) => (
               <div
                 key={day}
-                className="px-1 py-1.5 text-center text-[10px] font-medium text-gray-500 uppercase sm:px-2 sm:py-2 sm:text-xs"
+                className="px-1 py-1.5 text-center text-xs font-medium text-stone sm:px-2 sm:py-2"
               >
                 <span className="sm:hidden">{WEEKDAYS_SHORT[i]}</span>
                 <span className="hidden sm:inline">{day}</span>
@@ -191,6 +195,16 @@ export function MonthView({
           </div>
         </div>
       </div>
+
+      {holidaysOnScreen.length > 0 && (
+        <ul className="mt-3 space-y-1 text-sm text-slate sm:hidden" aria-label="Public holidays">
+          {holidaysOnScreen.map((h) => (
+            <li key={h.id}>
+              <span className="font-medium text-ink">{format(h.day, "EEE d MMM")}</span> {h.name}
+            </li>
+          ))}
+        </ul>
+      )}
     </div>
   );
 }

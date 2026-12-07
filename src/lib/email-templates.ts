@@ -2,7 +2,7 @@ import { formatDateRange, countWeekdays, getInitials } from "@/lib/utils";
 import { SSP1_FORM_URL, ssp1DueAfterSspEnds } from "@/lib/ssp1";
 import { COMPANY_DISCLOSURE } from "@/config/company";
 
-const BRAND_COLOR = "#2563eb";
+const BRAND_COLOR = "#0E7C74";
 
 function layout(content: string): string {
   return `<!DOCTYPE html>
@@ -11,14 +11,14 @@ function layout(content: string): string {
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 </head>
-<body style="margin:0;padding:0;background-color:#f9fafb;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;">
-  <table width="100%" cellpadding="0" cellspacing="0" style="background-color:#f9fafb;padding:40px 20px;">
+<body style="margin:0;padding:0;background-color:#F7F6F2;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;">
+  <table width="100%" cellpadding="0" cellspacing="0" style="background-color:#F7F6F2;padding:40px 20px;">
     <tr>
       <td align="center">
-        <table width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;background-color:#ffffff;border-radius:8px;border:1px solid #e5e7eb;">
+        <table width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;background-color:#ffffff;border-radius:8px;border:1px solid #E6E4DC;">
           <tr>
             <td style="padding:32px 32px 0;">
-              <div style="display:inline-block;background-color:${BRAND_COLOR};color:#ffffff;font-weight:bold;font-size:14px;padding:6px 10px;border-radius:6px;margin-bottom:24px;">CB</div>
+              <div style="display:inline-block;background-color:${BRAND_COLOR};color:#ffffff;font-weight:600;font-size:14px;padding:6px 10px;border-radius:6px;margin-bottom:24px;">CB</div>
             </td>
           </tr>
           <tr>
@@ -27,9 +27,9 @@ function layout(content: string): string {
             </td>
           </tr>
           <tr>
-            <td style="padding:16px 32px;border-top:1px solid #f3f4f6;">
-              <p style="margin:0;font-size:12px;color:#9ca3af;">Sent by Coverboard &middot; Staff cover for shift-based teams</p>
-              <p style="margin:6px 0 0;font-size:11px;color:#9ca3af;">${esc(COMPANY_DISCLOSURE)}</p>
+            <td style="padding:16px 32px;border-top:1px solid #E6E4DC;">
+              <p style="margin:0;font-size:12px;color:#6A6A64;">Sent by Coverboard &middot; Staff cover for shift-based teams</p>
+              <p style="margin:6px 0 0;font-size:11px;color:#6A6A64;">${esc(COMPANY_DISCLOSURE)}</p>
             </td>
           </tr>
         </table>
@@ -59,11 +59,11 @@ function absenceRow(a: DigestAbsence): string {
   return `
     <tr>
       <td style="padding:8px 0;vertical-align:middle;">
-        <div style="display:inline-block;width:32px;height:32px;border-radius:50%;background-color:#e5e7eb;text-align:center;line-height:32px;font-size:12px;font-weight:600;color:#4b5563;">${esc(initials)}</div>
+        <div style="display:inline-block;width:32px;height:32px;border-radius:50%;background-color:#E6E4DC;text-align:center;line-height:32px;font-size:12px;font-weight:600;color:#3F3F3A;">${esc(initials)}</div>
       </td>
       <td style="padding:8px 8px;vertical-align:middle;">
-        <div style="font-size:14px;font-weight:600;color:#111827;">${esc(a.name)}</div>
-        <div style="font-size:12px;color:#6b7280;">${formatDateRange(a.startDate, a.endDate)}</div>
+        <div style="font-size:14px;font-weight:600;color:#1C1C19;">${esc(a.name)}</div>
+        <div style="font-size:12px;color:#6A6A64;">${formatDateRange(a.startDate, a.endDate)}</div>
       </td>
       <td style="padding:8px 0;vertical-align:middle;text-align:right;">
         <span style="display:inline-block;background-color:${safeColor(a.leaveColor)}20;color:${safeColor(a.leaveColor)};font-size:12px;font-weight:600;padding:2px 8px;border-radius:4px;">${esc(a.leaveType)}</span>
@@ -73,7 +73,7 @@ function absenceRow(a: DigestAbsence): string {
 
 function absenceTable(absences: DigestAbsence[]): string {
   if (absences.length === 0) {
-    return `<p style="margin:0;font-size:14px;color:#9ca3af;padding:12px 0;">No one is off during this period.</p>`;
+    return `<p style="margin:0;font-size:14px;color:#6A6A64;padding:12px 0;">No one is off during this period.</p>`;
   }
   return `<table cellpadding="0" cellspacing="0" style="width:100%;">${absences.map(absenceRow).join("")}</table>`;
 }
@@ -92,41 +92,41 @@ export function weeklyDigestEmail(data: {
   preferencesUrl?: string;
 }): { subject: string; html: string } {
   const pendingNote = data.pendingCount > 0
-    ? `<div style="background-color:#fef3c7;border-radius:6px;padding:12px 16px;margin-bottom:20px;">
-        <p style="margin:0;font-size:13px;color:#92400e;font-weight:600;">${data.pendingCount} pending request${data.pendingCount !== 1 ? "s" : ""} awaiting review</p>
+    ? `<div style="background-color:#F8F0D8;border-radius:6px;padding:12px 16px;margin-bottom:20px;">
+        <p style="margin:0;font-size:13px;color:#8A5A10;font-weight:600;">${data.pendingCount} pending request${data.pendingCount !== 1 ? "s" : ""} awaiting review</p>
       </div>`
     : "";
 
   const preferencesLink = data.preferencesUrl
-    ? ` · <a href="${data.preferencesUrl}" style="color:#9ca3af;text-decoration:underline;">manage email preferences</a>`
+    ? ` · <a href="${data.preferencesUrl}" style="color:#6A6A64;text-decoration:underline;">manage email preferences</a>`
     : "";
 
   return {
-    subject: `Weekly leave digest — ${data.weekLabel}`,
+    subject: `Weekly leave digest: ${data.weekLabel}`,
     html: layout(`
-      <h1 style="margin:0 0 4px;font-size:20px;color:#111827;">Weekly leave digest</h1>
-      <p style="margin:0 0 20px;font-size:14px;color:#6b7280;">
+      <h1 style="margin:0 0 4px;font-size:20px;color:#1C1C19;">Weekly leave digest</h1>
+      <p style="margin:0 0 20px;font-size:14px;color:#6A6A64;">
         Hi ${esc(data.recipientName)}, here&rsquo;s the leave overview for ${esc(data.orgName)}.
       </p>
 
       ${pendingNote}
 
-      <h2 style="margin:0 0 8px;font-size:16px;color:#111827;">Out this week</h2>
-      <div style="background-color:#f9fafb;border-radius:6px;padding:8px 16px;margin-bottom:20px;">
+      <h2 style="margin:0 0 8px;font-size:16px;color:#1C1C19;">Out this week</h2>
+      <div style="background-color:#F7F6F2;border-radius:6px;padding:8px 16px;margin-bottom:20px;">
         ${absenceTable(data.outThisWeek)}
       </div>
 
-      <h2 style="margin:0 0 8px;font-size:16px;color:#111827;">Out next week</h2>
-      <div style="background-color:#f9fafb;border-radius:6px;padding:8px 16px;margin-bottom:16px;">
+      <h2 style="margin:0 0 8px;font-size:16px;color:#1C1C19;">Out next week</h2>
+      <div style="background-color:#F7F6F2;border-radius:6px;padding:8px 16px;margin-bottom:16px;">
         ${absenceTable(data.outNextWeek)}
       </div>
 
       ${button("Open dashboard", data.dashboardUrl)}
 
-      <p style="margin:24px 0 0;padding-top:16px;border-top:1px solid #e5e7eb;font-size:12px;color:#9ca3af;line-height:1.5;">
+      <p style="margin:24px 0 0;padding-top:16px;border-top:1px solid #E6E4DC;font-size:12px;color:#6A6A64;line-height:1.5;">
         You&rsquo;re receiving this because you&rsquo;re an admin or manager
         at ${esc(data.orgName)}.
-        <a href="${data.unsubscribeUrl}" style="color:#9ca3af;text-decoration:underline;">Unsubscribe from the weekly digest</a>${preferencesLink}.
+        <a href="${data.unsubscribeUrl}" style="color:#6A6A64;text-decoration:underline;">Unsubscribe from the weekly digest</a>${preferencesLink}.
       </p>
     `),
   };
@@ -166,8 +166,8 @@ export function monthlyComplianceReportEmail(
 
   sections.push(`
     <div style="margin-bottom:16px;">
-      <p style="margin:0 0 4px;font-size:13px;color:#6b7280;text-transform:uppercase;letter-spacing:0.05em;">Workforce</p>
-      <p style="margin:0;font-size:14px;color:#111827;">
+      <p style="margin:0 0 4px;font-size:13px;color:#6A6A64;font-weight:600;">Workforce</p>
+      <p style="margin:0;font-size:14px;color:#1C1C19;">
         <strong>${data.activeUkEmployees}</strong> active UK
         ${data.activeUkEmployees === 1 ? "employee" : "employees"} ·
         <strong>${data.leavesThisMonth.total}</strong> leave${data.leavesThisMonth.total === 1 ? "" : "s"} this month
@@ -180,12 +180,12 @@ export function monthlyComplianceReportEmail(
     const rows = data.bradfordAlerts
       .map(
         (b) =>
-          `<li style="margin:0 0 4px;font-size:13px;color:#374151;"><strong>${b.name}</strong> &mdash; score ${b.score}</li>`
+          `<li style="margin:0 0 4px;font-size:13px;color:#3F3F3A;"><strong>${b.name}</strong>: score ${b.score}</li>`
       )
       .join("");
     sections.push(`
       <div style="margin-bottom:16px;">
-        <p style="margin:0 0 4px;font-size:13px;color:#b91c1c;text-transform:uppercase;letter-spacing:0.05em;">Bradford Factor alerts</p>
+        <p style="margin:0 0 4px;font-size:13px;color:#B42318;font-weight:600;">Bradford Factor alerts</p>
         <ul style="margin:0;padding-left:20px;">${rows}</ul>
       </div>
     `);
@@ -197,17 +197,17 @@ export function monthlyComplianceReportEmail(
         ? `<ul style="margin:4px 0 0;padding-left:20px;">${data.parentalReturningSoon
             .map(
               (p) =>
-                `<li style="margin:0 0 2px;font-size:13px;color:#374151;"><strong>${esc(p.name)}</strong> &mdash; ${esc(p.leaveTypeName)}, returning ${fmt.format(p.endDate)}</li>`
+                `<li style="margin:0 0 2px;font-size:13px;color:#3F3F3A;"><strong>${esc(p.name)}</strong>: ${esc(p.leaveTypeName)}, returning ${fmt.format(p.endDate)}</li>`
             )
             .join("")}</ul>`
         : "";
     sections.push(`
       <div style="margin-bottom:16px;">
-        <p style="margin:0 0 4px;font-size:13px;color:#6b7280;text-transform:uppercase;letter-spacing:0.05em;">Parental leave</p>
-        <p style="margin:0;font-size:14px;color:#111827;">
+        <p style="margin:0 0 4px;font-size:13px;color:#6A6A64;font-weight:600;">Parental leave</p>
+        <p style="margin:0;font-size:14px;color:#1C1C19;">
           <strong>${data.parentalActive}</strong> active${
             data.parentalReturningSoon.length > 0
-              ? ` &mdash; ${data.parentalReturningSoon.length} returning in the next 30 days`
+              ? `, ${data.parentalReturningSoon.length} returning in the next 30 days`
               : ""
           }
         </p>
@@ -224,11 +224,11 @@ export function monthlyComplianceReportEmail(
       data.rightToWorkUnverifiedCount - data.rightToWorkUnverifiedSample.length;
     sections.push(`
       <div style="margin-bottom:16px;">
-        <p style="margin:0 0 4px;font-size:13px;color:#b45309;text-transform:uppercase;letter-spacing:0.05em;">Right to work</p>
-        <p style="margin:0;font-size:14px;color:#111827;">
+        <p style="margin:0 0 4px;font-size:13px;color:#8A5A10;font-weight:600;">Right to work</p>
+        <p style="margin:0;font-size:14px;color:#1C1C19;">
           <strong>${data.rightToWorkUnverifiedCount}</strong>
           ${data.rightToWorkUnverifiedCount === 1 ? "employee" : "employees"} unverified
-          ${sampleNames ? `&mdash; ${esc(sampleNames)}` : ""}${overflow > 0 ? ` (+${overflow} more)` : ""}
+          ${sampleNames ? `: ${esc(sampleNames)}` : ""}${overflow > 0 ? ` (+${overflow} more)` : ""}
         </p>
       </div>
     `);
@@ -236,9 +236,9 @@ export function monthlyComplianceReportEmail(
 
   if (data.isAllClear) {
     sections.push(`
-      <div style="margin-bottom:16px;background-color:#ecfdf5;border-radius:6px;padding:12px;">
-        <p style="margin:0;font-size:14px;color:#065f46;">
-          Nothing flagged this month &mdash; no Bradford alerts, no unverified
+      <div style="margin-bottom:16px;background-color:#E8F7EB;border-radius:6px;padding:12px;">
+        <p style="margin:0;font-size:14px;color:#1B7A33;">
+          Nothing flagged this month: no Bradford alerts, no unverified
           right-to-work, no active parental leave. Quiet is good.
         </p>
       </div>
@@ -246,17 +246,17 @@ export function monthlyComplianceReportEmail(
   }
 
   return {
-    subject: `${data.monthLabel} compliance snapshot — ${data.orgName}`,
+    subject: `${data.monthLabel} compliance snapshot: ${data.orgName}`,
     html: layout(`
-      <h1 style="margin:0 0 8px;font-size:20px;color:#111827;">${data.monthLabel} compliance snapshot</h1>
-      <p style="margin:0 0 20px;font-size:14px;color:#6b7280;line-height:1.6;">
+      <h1 style="margin:0 0 8px;font-size:20px;color:#1C1C19;">${data.monthLabel} compliance snapshot</h1>
+      <p style="margin:0 0 20px;font-size:14px;color:#6A6A64;line-height:1.6;">
         Hi ${esc(data.recipientName)}, here&rsquo;s your monthly view of
         ${esc(data.orgName)}&rsquo;s UK compliance position. Click through for the
         full breakdown.
       </p>
       ${sections.join("\n")}
       ${button("Open compliance report", data.reportUrl)}
-      <p style="margin:16px 0 0;font-size:12px;color:#9ca3af;line-height:1.5;">
+      <p style="margin:16px 0 0;font-size:12px;color:#6A6A64;line-height:1.5;">
         Sent on the 1st of each month to admins and managers. You can adjust
         notification preferences in your profile settings.
       </p>
@@ -291,11 +291,11 @@ export function fitNoteAlertEmail(data: {
   const rows = data.items
     .map(
       (i) => `
-      <tr style="border-bottom:1px solid #e5e7eb;">
-        <td style="padding:8px 0;font-size:14px;color:#111827;">${esc(i.userName)}</td>
-        <td style="padding:8px 0;font-size:13px;color:#6b7280;">${esc(i.leaveTypeName)}</td>
-        <td style="padding:8px 0;font-size:13px;color:#6b7280;">${fmt.format(i.startDate)} – ${fmt.format(i.endDate)}</td>
-        <td style="padding:8px 0;font-size:13px;color:#b91c1c;font-weight:500;">${i.ended ? `Ended (${i.daysOff} days)` : `Day ${i.daysOff}`}</td>
+      <tr style="border-bottom:1px solid #E6E4DC;">
+        <td style="padding:8px 0;font-size:14px;color:#1C1C19;">${esc(i.userName)}</td>
+        <td style="padding:8px 0;font-size:13px;color:#6A6A64;">${esc(i.leaveTypeName)}</td>
+        <td style="padding:8px 0;font-size:13px;color:#6A6A64;">${fmt.format(i.startDate)} – ${fmt.format(i.endDate)}</td>
+        <td style="padding:8px 0;font-size:13px;color:#B42318;font-weight:500;">${i.ended ? `Ended (${i.daysOff} days)` : `Day ${i.daysOff}`}</td>
       </tr>`
     )
     .join("");
@@ -307,10 +307,10 @@ export function fitNoteAlertEmail(data: {
       : `${count} employees owe you fit notes`;
 
   return {
-    subject: `${headline} — ${data.orgName}`,
+    subject: `${headline}: ${data.orgName}`,
     html: layout(`
-      <h1 style="margin:0 0 8px;font-size:20px;color:#111827;">${headline}</h1>
-      <p style="margin:0 0 20px;font-size:14px;color:#6b7280;line-height:1.6;">
+      <h1 style="margin:0 0 8px;font-size:20px;color:#1C1C19;">${headline}</h1>
+      <p style="margin:0 0 20px;font-size:14px;color:#6A6A64;line-height:1.6;">
         Hi ${esc(data.recipientName)}, the following approved sickness absences
         have run past 7 calendar days without a fit note recorded in
         Coverboard. UK SSP rules require a Statement of Fitness for Work
@@ -319,17 +319,17 @@ export function fitNoteAlertEmail(data: {
       </p>
       <table cellpadding="0" cellspacing="0" style="width:100%;border-collapse:collapse;margin-bottom:20px;">
         <thead>
-          <tr style="border-bottom:2px solid #e5e7eb;">
-            <th align="left" style="padding:8px 0;font-size:12px;color:#6b7280;text-transform:uppercase;letter-spacing:0.05em;">Employee</th>
-            <th align="left" style="padding:8px 0;font-size:12px;color:#6b7280;text-transform:uppercase;letter-spacing:0.05em;">Leave</th>
-            <th align="left" style="padding:8px 0;font-size:12px;color:#6b7280;text-transform:uppercase;letter-spacing:0.05em;">Dates</th>
-            <th align="left" style="padding:8px 0;font-size:12px;color:#6b7280;text-transform:uppercase;letter-spacing:0.05em;">Overdue</th>
+          <tr style="border-bottom:2px solid #E6E4DC;">
+            <th align="left" style="padding:8px 0;font-size:12px;color:#6A6A64;font-weight:600;">Employee</th>
+            <th align="left" style="padding:8px 0;font-size:12px;color:#6A6A64;font-weight:600;">Leave</th>
+            <th align="left" style="padding:8px 0;font-size:12px;color:#6A6A64;font-weight:600;">Dates</th>
+            <th align="left" style="padding:8px 0;font-size:12px;color:#6A6A64;font-weight:600;">Overdue</th>
           </tr>
         </thead>
         <tbody>${rows}</tbody>
       </table>
       ${button("Open dashboard", data.dashboardUrl)}
-      <p style="margin:16px 0 0;font-size:13px;color:#9ca3af;line-height:1.5;">
+      <p style="margin:16px 0 0;font-size:13px;color:#6A6A64;line-height:1.5;">
         Once you receive a fit note, mark <strong>Evidence provided</strong>
         on the relevant leave request to clear the alert. You&rsquo;ll get a
         fresh summary next Monday if any are still outstanding.
@@ -348,15 +348,15 @@ export function emailVerificationEmail(data: {
   return {
     subject: "Verify your email for Coverboard",
     html: layout(`
-      <h1 style="margin:0 0 8px;font-size:20px;color:#111827;">Confirm your email</h1>
-      <p style="margin:0 0 20px;font-size:14px;color:#6b7280;line-height:1.6;">
+      <h1 style="margin:0 0 8px;font-size:20px;color:#1C1C19;">Confirm your email</h1>
+      <p style="margin:0 0 20px;font-size:14px;color:#6A6A64;line-height:1.6;">
         Hi ${esc(data.userName)}, please confirm that this email belongs to you so
         we can finish setting up your Coverboard account.
       </p>
       ${button("Verify email", data.verifyUrl)}
-      <p style="margin:16px 0 0;font-size:13px;color:#9ca3af;line-height:1.5;">
+      <p style="margin:16px 0 0;font-size:13px;color:#6A6A64;line-height:1.5;">
         This link expires in ${data.expiresInHours} hours. If you didn&rsquo;t
-        create a Coverboard account, you can safely ignore this email — no
+        create a Coverboard account, you can safely ignore this email. No
         account will be created without confirmation.
       </p>
     `),
@@ -372,13 +372,13 @@ export function passwordResetEmail(data: {
   return {
     subject: "Reset your Coverboard password",
     html: layout(`
-      <h1 style="margin:0 0 8px;font-size:20px;color:#111827;">Reset your password</h1>
-      <p style="margin:0 0 20px;font-size:14px;color:#6b7280;line-height:1.6;">
+      <h1 style="margin:0 0 8px;font-size:20px;color:#1C1C19;">Reset your password</h1>
+      <p style="margin:0 0 20px;font-size:14px;color:#6A6A64;line-height:1.6;">
         Hi ${esc(data.userName)}, we received a request to reset the password for your Coverboard account.
         Click the button below to choose a new password.
       </p>
       ${button("Reset password", data.resetUrl)}
-      <p style="margin:16px 0 0;font-size:13px;color:#9ca3af;line-height:1.5;">
+      <p style="margin:16px 0 0;font-size:13px;color:#6A6A64;line-height:1.5;">
         This link expires in 1 hour. If you didn&rsquo;t request a password reset, you can safely ignore this email.
       </p>
     `),
@@ -395,23 +395,23 @@ export function signupWelcomeEmail(data: {
   dashboardUrl: string;
 }): { subject: string; html: string } {
   return {
-    subject: `Welcome to Coverboard — ${data.orgName} is ready`,
+    subject: `Welcome to Coverboard: ${data.orgName} is ready`,
     html: layout(`
-      <h1 style="margin:0 0 8px;font-size:20px;color:#111827;">Welcome to Coverboard</h1>
-      <p style="margin:0 0 20px;font-size:14px;color:#6b7280;line-height:1.6;">
+      <h1 style="margin:0 0 8px;font-size:20px;color:#1C1C19;">Welcome to Coverboard</h1>
+      <p style="margin:0 0 20px;font-size:14px;color:#6A6A64;line-height:1.6;">
         Hi ${esc(data.userName)}, your team <strong>${esc(data.orgName)}</strong> is set up and you&rsquo;re the admin.
-        You&rsquo;re on a ${data.trialDays}-day free trial of the <strong>${data.planName}</strong> plan &mdash; no card required.
+        You&rsquo;re on a ${data.trialDays}-day free trial of the <strong>${data.planName}</strong> plan, no card required.
       </p>
-      <div style="background-color:#f9fafb;border-radius:6px;padding:16px;margin-bottom:16px;">
-        <p style="margin:0 0 8px;font-size:13px;font-weight:600;color:#111827;">Get started</p>
-        <ul style="margin:0;padding-left:20px;font-size:14px;color:#6b7280;line-height:1.7;">
+      <div style="background-color:#F7F6F2;border-radius:6px;padding:16px;margin-bottom:16px;">
+        <p style="margin:0 0 8px;font-size:13px;font-weight:600;color:#1C1C19;">Get started</p>
+        <ul style="margin:0;padding-left:20px;font-size:14px;color:#6A6A64;line-height:1.7;">
           <li>Complete onboarding to configure leave types</li>
           <li>Invite your team from the Team page</li>
           <li>See who&rsquo;s out on your dashboard calendar</li>
         </ul>
       </div>
       ${button("Open dashboard", data.dashboardUrl)}
-      <p style="margin:16px 0 0;font-size:13px;color:#9ca3af;line-height:1.5;">
+      <p style="margin:16px 0 0;font-size:13px;color:#6A6A64;line-height:1.5;">
         If you didn&rsquo;t create this account, you can ignore this email.
       </p>
     `),
@@ -432,15 +432,15 @@ export function teamInviteEmail(data: {
   return {
     subject: `${data.inviterName} invited you to ${data.orgName} on Coverboard`,
     html: layout(`
-      <h1 style="margin:0 0 8px;font-size:20px;color:#111827;">You've been invited to ${esc(data.orgName)}</h1>
-      <p style="margin:0 0 20px;font-size:14px;color:#6b7280;line-height:1.6;">
+      <h1 style="margin:0 0 8px;font-size:20px;color:#1C1C19;">You've been invited to ${esc(data.orgName)}</h1>
+      <p style="margin:0 0 20px;font-size:14px;color:#6A6A64;line-height:1.6;">
         Hi ${esc(data.inviteeName)}, ${esc(data.inviterName)} has added you to their team on Coverboard, where you can book time off, report sickness and see cover requests.
       </p>
-      <p style="margin:0 0 4px;font-size:14px;color:#111827;">
+      <p style="margin:0 0 4px;font-size:14px;color:#1C1C19;">
         Choose a password to get started. You'll sign in with <strong>${esc(data.email)}</strong>.
       </p>
       ${button("Set your password", data.setPasswordUrl)}
-      <p style="margin:0;font-size:13px;color:#9ca3af;line-height:1.6;">
+      <p style="margin:0;font-size:13px;color:#6A6A64;line-height:1.6;">
         This link works once and expires in ${data.linkDays} days. If it has expired, ask ${esc(data.inviterName)} to resend your invite.
       </p>
     `),
@@ -459,27 +459,27 @@ export function leaveRequestSubmittedEmail(data: {
   dashboardUrl: string;
 }): { subject: string; html: string } {
   return {
-    subject: `New leave request from ${data.requesterName} — ${data.leaveTypeName}`,
+    subject: `New leave request from ${data.requesterName}: ${data.leaveTypeName}`,
     html: layout(`
-      <h1 style="margin:0 0 8px;font-size:20px;color:#111827;">New leave request</h1>
-      <p style="margin:0 0 20px;font-size:14px;color:#6b7280;line-height:1.6;">
+      <h1 style="margin:0 0 8px;font-size:20px;color:#1C1C19;">New leave request</h1>
+      <p style="margin:0 0 20px;font-size:14px;color:#6A6A64;line-height:1.6;">
         ${esc(data.requesterName)} has submitted a leave request that needs your review.
       </p>
-      <div style="background-color:#f9fafb;border-radius:6px;padding:16px;margin-bottom:16px;">
+      <div style="background-color:#F7F6F2;border-radius:6px;padding:16px;margin-bottom:16px;">
         <table cellpadding="0" cellspacing="0" style="width:100%;font-size:14px;">
           <tr>
-            <td style="padding:4px 0;color:#6b7280;width:100px;">Type</td>
-            <td style="padding:4px 0;color:#111827;font-weight:600;">${esc(data.leaveTypeName)}</td>
+            <td style="padding:4px 0;color:#6A6A64;width:100px;">Type</td>
+            <td style="padding:4px 0;color:#1C1C19;font-weight:600;">${esc(data.leaveTypeName)}</td>
           </tr>
           <tr>
-            <td style="padding:4px 0;color:#6b7280;">Dates</td>
-            <td style="padding:4px 0;color:#111827;">${formatDateRange(data.startDate, data.endDate)}</td>
+            <td style="padding:4px 0;color:#6A6A64;">Dates</td>
+            <td style="padding:4px 0;color:#1C1C19;">${formatDateRange(data.startDate, data.endDate)}</td>
           </tr>
           <tr>
-            <td style="padding:4px 0;color:#6b7280;">Duration</td>
-            <td style="padding:4px 0;color:#111827;">${data.daysRequested} weekday${data.daysRequested !== 1 ? "s" : ""}</td>
+            <td style="padding:4px 0;color:#6A6A64;">Duration</td>
+            <td style="padding:4px 0;color:#1C1C19;">${data.daysRequested} weekday${data.daysRequested !== 1 ? "s" : ""}</td>
           </tr>
-          ${data.note ? `<tr><td style="padding:4px 0;color:#6b7280;">Note</td><td style="padding:4px 0;color:#111827;">${esc(data.note)}</td></tr>` : ""}
+          ${data.note ? `<tr><td style="padding:4px 0;color:#6A6A64;">Note</td><td style="padding:4px 0;color:#1C1C19;">${esc(data.note)}</td></tr>` : ""}
         </table>
       </div>
       ${button("Review request", data.dashboardUrl)}
@@ -498,16 +498,16 @@ export function sicknessReportedEmail(data: {
   return {
     subject: `${data.employeeName} is off sick`,
     html: layout(`
-      <h1 style="margin:0 0 8px;font-size:20px;color:#111827;">${esc(data.employeeName)} is off sick</h1>
-      <p style="margin:0 0 20px;font-size:14px;color:#6b7280;line-height:1.6;">
+      <h1 style="margin:0 0 8px;font-size:20px;color:#1C1C19;">${esc(data.employeeName)} is off sick</h1>
+      <p style="margin:0 0 20px;font-size:14px;color:#6A6A64;line-height:1.6;">
         They've reported it themselves, and it's recorded: there's nothing to approve.
         Check whether you need cover.
       </p>
-      <div style="background-color:#f9fafb;border-radius:6px;padding:16px;margin-bottom:16px;">
+      <div style="background-color:#F7F6F2;border-radius:6px;padding:16px;margin-bottom:16px;">
         <table cellpadding="0" cellspacing="0" style="width:100%;font-size:14px;">
           <tr>
-            <td style="padding:4px 0;color:#6b7280;width:100px;">Expected</td>
-            <td style="padding:4px 0;color:#111827;">${formatDateRange(data.startDate, data.endDate)}</td>
+            <td style="padding:4px 0;color:#6A6A64;width:100px;">Expected</td>
+            <td style="padding:4px 0;color:#1C1C19;">${formatDateRange(data.startDate, data.endDate)}</td>
           </tr>
         </table>
       </div>
@@ -534,15 +534,15 @@ export function leaveRequestStatusEmail(data: {
 }): { subject: string; html: string } {
   const isApproved = data.status === "APPROVED";
   const statusText = isApproved ? "approved" : "rejected";
-  const statusColor = isApproved ? "#059669" : "#dc2626";
+  const statusColor = isApproved ? "#1B7A33" : "#B42318";
 
   return {
     subject: data.recorded
       ? `Your ${data.leaveTypeName} has been recorded`
       : `Your ${data.leaveTypeName} request was ${statusText}`,
     html: layout(`
-      <h1 style="margin:0 0 8px;font-size:20px;color:#111827;">${data.recorded ? "Leave recorded" : `Leave request ${statusText}`}</h1>
-      <p style="margin:0 0 20px;font-size:14px;color:#6b7280;line-height:1.6;">
+      <h1 style="margin:0 0 8px;font-size:20px;color:#1C1C19;">${data.recorded ? "Leave recorded" : `Leave request ${statusText}`}</h1>
+      <p style="margin:0 0 20px;font-size:14px;color:#6A6A64;line-height:1.6;">
         ${
           data.recorded
             ? `Hi ${esc(data.requesterName)}, ${esc(data.reviewerName)} has recorded this leave for you. It&rsquo;s approved.`
@@ -551,25 +551,25 @@ export function leaveRequestStatusEmail(data: {
         by ${esc(data.reviewerName)}.`
         }
       </p>
-      <div style="background-color:#f9fafb;border-radius:6px;padding:16px;margin-bottom:16px;">
+      <div style="background-color:#F7F6F2;border-radius:6px;padding:16px;margin-bottom:16px;">
         <table cellpadding="0" cellspacing="0" style="width:100%;font-size:14px;">
           <tr>
-            <td style="padding:4px 0;color:#6b7280;width:100px;">Type</td>
-            <td style="padding:4px 0;color:#111827;font-weight:600;">${esc(data.leaveTypeName)}</td>
+            <td style="padding:4px 0;color:#6A6A64;width:100px;">Type</td>
+            <td style="padding:4px 0;color:#1C1C19;font-weight:600;">${esc(data.leaveTypeName)}</td>
           </tr>
           <tr>
-            <td style="padding:4px 0;color:#6b7280;">Dates</td>
-            <td style="padding:4px 0;color:#111827;">${formatDateRange(data.startDate, data.endDate)}</td>
+            <td style="padding:4px 0;color:#6A6A64;">Dates</td>
+            <td style="padding:4px 0;color:#1C1C19;">${formatDateRange(data.startDate, data.endDate)}</td>
           </tr>
           <tr>
-            <td style="padding:4px 0;color:#6b7280;">Duration</td>
-            <td style="padding:4px 0;color:#111827;">${data.daysRequested} weekday${data.daysRequested !== 1 ? "s" : ""}</td>
+            <td style="padding:4px 0;color:#6A6A64;">Duration</td>
+            <td style="padding:4px 0;color:#1C1C19;">${data.daysRequested} weekday${data.daysRequested !== 1 ? "s" : ""}</td>
           </tr>
           <tr>
-            <td style="padding:4px 0;color:#6b7280;">Status</td>
+            <td style="padding:4px 0;color:#6A6A64;">Status</td>
             <td style="padding:4px 0;color:${statusColor};font-weight:600;">${data.status}</td>
           </tr>
-          ${data.reviewNote ? `<tr><td style="padding:4px 0;color:#6b7280;vertical-align:top;">Reason</td><td style="padding:4px 0;color:#111827;">${esc(data.reviewNote)}</td></tr>` : ""}
+          ${data.reviewNote ? `<tr><td style="padding:4px 0;color:#6A6A64;vertical-align:top;">Reason</td><td style="padding:4px 0;color:#1C1C19;">${esc(data.reviewNote)}</td></tr>` : ""}
         </table>
       </div>
       ${button("View in Coverboard", data.dashboardUrl)}
@@ -590,20 +590,20 @@ export function leaveCancelledForYouEmail(data: {
   return {
     subject: `Your ${data.leaveTypeName} has been cancelled`,
     html: layout(`
-      <h1 style="margin:0 0 8px;font-size:20px;color:#111827;">Leave cancelled</h1>
-      <p style="margin:0 0 20px;font-size:14px;color:#6b7280;line-height:1.6;">
+      <h1 style="margin:0 0 8px;font-size:20px;color:#1C1C19;">Leave cancelled</h1>
+      <p style="margin:0 0 20px;font-size:14px;color:#6A6A64;line-height:1.6;">
         Hi ${esc(data.name)}, ${esc(data.cancellerName)} has cancelled this leave for you.
         If you didn&rsquo;t expect this, talk to them.
       </p>
-      <div style="background-color:#f9fafb;border-radius:6px;padding:16px;margin-bottom:16px;">
+      <div style="background-color:#F7F6F2;border-radius:6px;padding:16px;margin-bottom:16px;">
         <table cellpadding="0" cellspacing="0" style="width:100%;font-size:14px;">
           <tr>
-            <td style="padding:4px 0;color:#6b7280;width:100px;">Type</td>
-            <td style="padding:4px 0;color:#111827;font-weight:600;">${esc(data.leaveTypeName)}</td>
+            <td style="padding:4px 0;color:#6A6A64;width:100px;">Type</td>
+            <td style="padding:4px 0;color:#1C1C19;font-weight:600;">${esc(data.leaveTypeName)}</td>
           </tr>
           <tr>
-            <td style="padding:4px 0;color:#6b7280;">Dates</td>
-            <td style="padding:4px 0;color:#111827;">${formatDateRange(data.startDate, data.endDate)}</td>
+            <td style="padding:4px 0;color:#6A6A64;">Dates</td>
+            <td style="padding:4px 0;color:#1C1C19;">${formatDateRange(data.startDate, data.endDate)}</td>
           </tr>
         </table>
       </div>
@@ -618,13 +618,13 @@ const ukDate = (d: Date) => d.toLocaleDateString("en-GB", { day: "numeric", mont
 
 function ssp1Note(html: string): string {
   return `
-      <div style="background-color:#fef3c7;border-radius:6px;padding:12px 16px;margin-bottom:16px;">
-        <p style="margin:0;font-size:13px;color:#92400e;line-height:1.6;">${html}</p>
+      <div style="background-color:#F8F0D8;border-radius:6px;padding:12px 16px;margin-bottom:16px;">
+        <p style="margin:0;font-size:13px;color:#8A5A10;line-height:1.6;">${html}</p>
       </div>`;
 }
 
 const ssp1Link = () =>
-  `<a href="${SSP1_FORM_URL}" style="color:#92400e;text-decoration:underline;">form SSP1</a>`;
+  `<a href="${SSP1_FORM_URL}" style="color:#8A5A10;text-decoration:underline;">form SSP1</a>`;
 
 export function sspCapReachedEmail(data: {
   employeeName: string;
@@ -635,10 +635,10 @@ export function sspCapReachedEmail(data: {
   return {
     subject: `${data.employeeName} has reached the 28-week SSP limit`,
     html: layout(`
-      <h1 style="margin:0 0 8px;font-size:20px;color:#111827;">SSP 28-week limit reached</h1>
-      <p style="margin:0 0 16px;font-size:14px;color:#6b7280;line-height:1.6;">
+      <h1 style="margin:0 0 8px;font-size:20px;color:#1C1C19;">SSP 28-week limit reached</h1>
+      <p style="margin:0 0 16px;font-size:14px;color:#6A6A64;line-height:1.6;">
         ${esc(data.employeeName)} has reached the 28-week Statutory Sick Pay limit.
-        SSP ends <strong style="color:#111827;">${ukDate(data.sspEndDate)}</strong>.
+        SSP ends <strong style="color:#1C1C19;">${ukDate(data.sspEndDate)}</strong>.
       </p>
       ${ssp1Note(
         `If they're still off sick then, give them ${ssp1Link()} by ${ukDate(ssp1DueAfterSspEnds(data.sspEndDate))}
@@ -663,9 +663,9 @@ export function sspNotEntitledEmail(data: {
   return {
     subject: `${data.employeeName} isn't due Statutory Sick Pay: give them form SSP1`,
     html: layout(`
-      <h1 style="margin:0 0 8px;font-size:20px;color:#111827;">No Statutory Sick Pay</h1>
-      <p style="margin:0 0 16px;font-size:14px;color:#6b7280;line-height:1.6;">
-        ${esc(data.employeeName)} is off sick from <strong style="color:#111827;">${ukDate(data.firstDayOff)}</strong>
+      <h1 style="margin:0 0 8px;font-size:20px;color:#1C1C19;">No Statutory Sick Pay</h1>
+      <p style="margin:0 0 16px;font-size:14px;color:#6A6A64;line-height:1.6;">
+        ${esc(data.employeeName)} is off sick from <strong style="color:#1C1C19;">${ukDate(data.firstDayOff)}</strong>
         and isn't due SSP: their earnings in the 8 weeks before were £0.
       </p>
       ${ssp1Note(
@@ -694,7 +694,7 @@ export function founderOutreachEmail(data: {
   const body = `
     <p>Hi ${esc(safeName)},</p>
     <p>I&rsquo;m ${esc(data.founderName)}, the founder of Coverboard. Your signup
-    came through and I wanted to reach out personally — thank you for
+    came through and I wanted to reach out personally. Thank you for
     trying us out.</p>
     <p>A couple of things that tend to help people get going:</p>
     <ul>
@@ -702,14 +702,14 @@ export function founderOutreachEmail(data: {
       <li>If you&rsquo;re managing UK statutory leave, the settings page
       has a one-click toggle to seed SSP, SMP, paternity and the rest.</li>
       <li>Anything not working the way you&rsquo;d expect? Just reply to
-      this email — it comes straight to me, not a support queue.</li>
+      this email. It comes straight to me, not a support queue.</li>
     </ul>
     <p>What brought you to Coverboard? I read every reply.</p>
     <p>Thanks again,<br/>${esc(data.founderName)}</p>
   `;
   return {
-    subject: `Welcome to Coverboard — quick note from ${data.founderName}`,
-    html: `<!DOCTYPE html><html><body style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;font-size:15px;line-height:1.55;color:#111827;max-width:560px;margin:32px auto;padding:0 16px;">${body}<p style="margin-top:24px;font-size:12px;color:#9ca3af;">Replies go to ${esc(data.replyAddress)}.</p><p style="font-size:11px;color:#9ca3af;">${esc(COMPANY_DISCLOSURE)}</p></body></html>`,
+    subject: `Welcome to Coverboard: a quick note from ${data.founderName}`,
+    html: `<!DOCTYPE html><html><body style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;font-size:15px;line-height:1.55;color:#1C1C19;max-width:560px;margin:32px auto;padding:0 16px;">${body}<p style="margin-top:24px;font-size:12px;color:#6A6A64;">Replies go to ${esc(data.replyAddress)}.</p><p style="font-size:11px;color:#6A6A64;">${esc(COMPANY_DISCLOSURE)}</p></body></html>`,
   };
 }
 
@@ -727,14 +727,14 @@ export function esc(s: string): string {
 
 /** Leave type colours go into a style attribute: only plain hex colours. */
 function safeColor(color: string): string {
-  return /^#[0-9a-fA-F]{3,8}$/.test(color) ? color : "#6b7280";
+  return /^#[0-9a-fA-F]{3,8}$/.test(color) ? color : "#6A6A64";
 }
 
 function shiftLine(data: { shiftName: string; date: Date; startTime: string; endTime: string; locationName: string }) {
   const day = new Intl.DateTimeFormat("en-GB", { weekday: "long", day: "numeric", month: "long", timeZone: "UTC" }).format(data.date);
-  return `<div style="background-color:#f9fafb;border-radius:6px;padding:16px;margin-bottom:16px;font-size:14px;color:#111827;">
+  return `<div style="background-color:#F7F6F2;border-radius:6px;padding:16px;margin-bottom:16px;font-size:14px;color:#1C1C19;">
         <strong>${esc(data.shiftName)} shift</strong>, ${day}<br>
-        <span style="color:#6b7280;">${data.startTime}–${data.endTime} · ${esc(data.locationName)}</span>
+        <span style="color:#6A6A64;">${data.startTime}–${data.endTime} · ${esc(data.locationName)}</span>
       </div>`;
 }
 
@@ -754,12 +754,12 @@ export function coverOfferEmail(data: {
       ? `Can you cover ${data.shifts.length} shifts?`
       : `Can you cover the ${data.shifts[0].shiftName} shift?`,
     html: layout(`
-      <h1 style="margin:0 0 8px;font-size:20px;color:#111827;">Can you cover ${many ? "some shifts" : "a shift"}?</h1>
-      <p style="margin:0 0 20px;font-size:14px;color:#6b7280;line-height:1.6;">
+      <h1 style="margin:0 0 8px;font-size:20px;color:#1C1C19;">Can you cover ${many ? "some shifts" : "a shift"}?</h1>
+      <p style="margin:0 0 20px;font-size:14px;color:#6A6A64;line-height:1.6;">
         Hi ${esc(data.recipientName)}, ${esc(data.managerName)} has asked if you can cover:
       </p>
       ${data.shifts.map(shiftLine).join("")}
-      <p style="margin:0;font-size:14px;color:#6b7280;line-height:1.6;">
+      <p style="margin:0;font-size:14px;color:#6A6A64;line-height:1.6;">
         Please accept or decline ${many ? "each one" : ""} in Coverboard. If a shift is covered first, it'll show as no longer needed there.
       </p>
       ${button("Accept or decline", data.url)}
@@ -783,10 +783,10 @@ export function coverOfferAnsweredEmail(data: {
   return {
     subject: `${data.responderName} ${verb} the ${data.shiftName} shift`,
     html: layout(`
-      <h1 style="margin:0 0 8px;font-size:20px;color:#111827;">${esc(data.responderName)} ${verb} the shift</h1>
-      <p style="margin:0 0 20px;font-size:14px;color:#6b7280;line-height:1.6;">
+      <h1 style="margin:0 0 8px;font-size:20px;color:#1C1C19;">${esc(data.responderName)} ${verb} the shift</h1>
+      <p style="margin:0 0 20px;font-size:14px;color:#6A6A64;line-height:1.6;">
         Hi ${esc(data.managerName)}, ${esc(data.responderName)} has
-        <strong style="color:${data.accepted ? "#059669" : "#dc2626"};">${data.accepted ? "accepted" : "declined"}</strong>
+        <strong style="color:${data.accepted ? "#1B7A33" : "#B42318"};">${data.accepted ? "accepted" : "declined"}</strong>
         your request to cover:
       </p>
       ${shiftLine(data)}
@@ -801,8 +801,8 @@ function factRows(rows: Array<[string, string]>): string {
   return `<table cellpadding="0" cellspacing="0" style="width:100%;font-size:14px;">${rows
     .map(
       ([k, v]) => `<tr>
-        <td style="padding:4px 0;color:#6b7280;width:140px;vertical-align:top;">${esc(k)}</td>
-        <td style="padding:4px 0;color:#111827;">${esc(v)}</td>
+        <td style="padding:4px 0;color:#6A6A64;width:140px;vertical-align:top;">${esc(k)}</td>
+        <td style="padding:4px 0;color:#1C1C19;">${esc(v)}</td>
       </tr>`
     )
     .join("")}</table>`;
@@ -821,7 +821,7 @@ export function signupAlertEmail(data: {
   return {
     subject: `New signup: ${data.orgName}`,
     html: layout(`
-      <h1 style="margin:0 0 16px;font-size:20px;color:#111827;">New signup: ${esc(data.orgName)}</h1>
+      <h1 style="margin:0 0 16px;font-size:20px;color:#1C1C19;">New signup: ${esc(data.orgName)}</h1>
       ${factRows([
         ["Admin", `${data.adminName} <${data.adminEmail}>`],
         ["Plan", data.plan],
@@ -829,7 +829,7 @@ export function signupAlertEmail(data: {
         ["Signed up with", data.method === "google" ? "Google" : "Email and password"],
         ["When", data.at.toUTCString()],
       ])}
-      <p style="margin:16px 0 0;font-size:14px;color:#6b7280;line-height:1.6;">
+      <p style="margin:16px 0 0;font-size:14px;color:#6A6A64;line-height:1.6;">
         You'll get another email if they finish setting up. Reply to them from your own inbox if you want to say hello.
       </p>
     `),
@@ -848,9 +848,9 @@ export function setupCompletedAlertEmail(data: {
   return {
     subject: `${data.orgName} finished setting up`,
     html: layout(`
-      <h1 style="margin:0 0 16px;font-size:20px;color:#111827;">${esc(data.orgName)} finished setting up</h1>
+      <h1 style="margin:0 0 16px;font-size:20px;color:#1C1C19;">${esc(data.orgName)} finished setting up</h1>
       ${factRows([
-        ["Admin", data.adminEmail ?? "—"],
+        ["Admin", data.adminEmail ?? "Not known"],
         ["Countries", data.countries.join(", ")],
         ["Industry", data.industry ?? "Not given"],
         ["Locations & cover", data.locationsEnabled ? "Turned on" : "Off"],
@@ -876,8 +876,8 @@ export function coverChangedEmail(data: {
   return {
     subject: data.headline,
     html: layout(`
-      <h1 style="margin:0 0 8px;font-size:20px;color:#111827;">${esc(data.headline)}</h1>
-      <p style="margin:0 0 20px;font-size:14px;color:#6b7280;line-height:1.6;">
+      <h1 style="margin:0 0 8px;font-size:20px;color:#1C1C19;">${esc(data.headline)}</h1>
+      <p style="margin:0 0 20px;font-size:14px;color:#6A6A64;line-height:1.6;">
         Hi ${esc(data.recipientName)}, ${esc(data.message)}
       </p>
       ${shiftLine(data)}
@@ -900,9 +900,9 @@ export function rightToWorkRecheckEmail(data: {
   const rows = data.items
     .map(
       (i) => `
-      <tr style="border-bottom:1px solid #e5e7eb;">
-        <td style="padding:8px 0;font-size:14px;color:#111827;">${esc(i.name)}</td>
-        <td style="padding:8px 0;font-size:13px;color:${i.expired ? "#b91c1c" : "#b45309"};font-weight:500;">
+      <tr style="border-bottom:1px solid #E6E4DC;">
+        <td style="padding:8px 0;font-size:14px;color:#1C1C19;">${esc(i.name)}</td>
+        <td style="padding:8px 0;font-size:13px;color:${i.expired ? "#B42318" : "#8A5A10"};font-weight:500;">
           ${i.expired ? `Permission expired ${fmt(i.expiresOn)}: recheck now` : `Recheck before ${fmt(i.expiresOn)}`}
         </td>
       </tr>`
@@ -911,17 +911,51 @@ export function rightToWorkRecheckEmail(data: {
   return {
     subject:
       expired > 0
-        ? `${expired} right-to-work check${expired === 1 ? "" : "s"} expired — ${data.orgName}`
-        : `Right-to-work rechecks due soon — ${data.orgName}`,
+        ? `${expired} right-to-work check${expired === 1 ? "" : "s"} expired: ${data.orgName}`
+        : `Right-to-work rechecks due soon: ${data.orgName}`,
     html: layout(`
-      <h1 style="margin:0 0 8px;font-size:20px;color:#111827;">Right-to-work rechecks</h1>
-      <p style="margin:0 0 16px;font-size:14px;color:#6b7280;line-height:1.6;">
+      <h1 style="margin:0 0 8px;font-size:20px;color:#1C1C19;">Right-to-work rechecks</h1>
+      <p style="margin:0 0 16px;font-size:14px;color:#6A6A64;line-height:1.6;">
         Hi ${esc(data.recipientName)}, these people at ${esc(data.orgName)} have
         time-limited permission to work. It has to be checked again before it
         ends; record the new check on their profile.
       </p>
       <table cellpadding="0" cellspacing="0" style="width:100%;margin-bottom:16px;">${rows}</table>
       ${button("Open right-to-work report", data.reportUrl)}
+    `),
+  };
+}
+
+// ─── Ask Coverboard: a question passed to HR ─────────────────────────
+
+export function assistantAskHrEmail(data: {
+  askerName: string;
+  askerEmail: string;
+  orgName: string;
+  question: string;
+  answer: string;
+}): { subject: string; html: string } {
+  const para = (t: string) =>
+    esc(t)
+      .split(/\n{2,}/)
+      .map((p) => `<p style="margin:0 0 10px;font-size:14px;color:#1C1C19;line-height:1.6;">${p.replace(/\n/g, "<br>")}</p>`)
+      .join("");
+  return {
+    subject: `${data.askerName} has a leave question`,
+    html: layout(`
+      <h1 style="margin:0 0 8px;font-size:20px;color:#1C1C19;">${esc(data.askerName)} has a leave question</h1>
+      <p style="margin:0 0 20px;font-size:14px;color:#6A6A64;line-height:1.6;">
+        They asked Ask Coverboard and chose to send it to HR at ${esc(data.orgName)}. Reply to this email to answer them at ${esc(data.askerEmail)}.
+      </p>
+      <p style="margin:0 0 4px;font-size:12px;font-weight:600;color:#6A6A64;">Their question</p>
+      ${para(data.question)}
+      ${
+        data.answer
+          ? `<p style="margin:16px 0 4px;font-size:12px;font-weight:600;color:#6A6A64;">What Ask Coverboard told them</p>
+      <div style="border-left:3px solid #E6E4DC;padding-left:12px;">${para(data.answer)}</div>`
+          : ""
+      }
+      <p style="margin:16px 0 0;font-size:13px;color:#6A6A64;line-height:1.6;">Ask Coverboard gives guidance only. Please check the answer before relying on it.</p>
     `),
   };
 }

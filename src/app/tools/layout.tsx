@@ -7,36 +7,36 @@ import { CompanyNotice } from "@/components/legal/company-notice";
 export default async function ToolsLayout({ children }: { children: ReactNode }) {
   const session = await getServerSession(authOptions);
   return (
-    <div className="min-h-screen bg-gray-50">
-      <header className="border-b border-gray-200 bg-white">
-        <div className="mx-auto flex max-w-3xl items-center justify-between px-6 py-4">
+    <div className="min-h-screen bg-linen">
+      <header className="sticky top-0 z-40 border-b border-flax bg-linen">
+        <div className="mx-auto flex h-16 max-w-3xl items-center justify-between px-4 sm:px-6">
           <Link
             href="/"
-            className="flex items-center gap-2 text-gray-900 hover:text-gray-700"
+            className="flex items-center gap-2 text-ink hover:text-slate"
           >
-            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-brand-600 text-sm font-bold text-white">
+            <div className="flex h-8 w-8 items-center justify-center rounded-md bg-brand text-sm font-semibold text-white">
               CB
             </div>
             <span className="font-semibold">Coverboard</span>
           </Link>
-          <nav className="flex items-center gap-4 text-sm text-gray-600">
-            <Link href="/tools" className="hover:text-gray-900">
+          <nav className="flex items-center gap-4 text-sm text-slate">
+            <Link href="/tools" className="hover:text-ink">
               Tools
             </Link>
-            <Link href="/guides" className="hover:text-gray-900">
+            <Link href="/guides" className="hover:text-ink">
               Guides
             </Link>
             {session ? (
               <Link
                 href="/dashboard"
-                className="rounded-md px-3 py-1.5 font-medium text-brand-600 hover:bg-brand-50"
+                className="rounded-md px-3 py-1.5 font-medium text-brand-pressed hover:bg-brand-wash"
               >
                 Dashboard
               </Link>
             ) : (
               <Link
                 href="/login"
-                className="rounded-md px-3 py-1.5 font-medium text-brand-600 hover:bg-brand-50"
+                className="rounded-md px-3 py-1.5 font-medium text-brand-pressed hover:bg-brand-wash"
               >
                 Log in
               </Link>
@@ -44,9 +44,9 @@ export default async function ToolsLayout({ children }: { children: ReactNode })
           </nav>
         </div>
       </header>
-      <main className="mx-auto max-w-3xl px-6 py-12">{children}</main>
-      <footer className="border-t border-gray-200 bg-white">
-        <CompanyNotice className="mx-auto max-w-3xl px-6 py-6 text-center text-xs text-gray-500" />
+      <main className="mx-auto max-w-3xl px-4 py-12 sm:px-6">{children}</main>
+      <footer className="bg-harbour">
+        <CompanyNotice className="mx-auto max-w-3xl px-6 py-12 text-center text-xs text-white/80" />
       </footer>
     </div>
   );

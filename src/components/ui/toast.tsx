@@ -42,17 +42,17 @@ const icons: Record<ToastVariant, typeof CheckCircle> = {
 };
 
 const styles: Record<ToastVariant, string> = {
-  success: "border-emerald-200 bg-emerald-50 text-emerald-800",
-  error: "border-red-200 bg-red-50 text-red-800",
-  warning: "border-amber-200 bg-amber-50 text-amber-800",
-  info: "border-blue-200 bg-blue-50 text-blue-800",
+  success: "border-available/25 bg-available-wash text-available",
+  error: "border-short/25 bg-short-wash text-short",
+  warning: "border-rest/25 bg-rest-wash text-rest",
+  info: "border-brand/25 bg-brand-wash text-brand-pressed",
 };
 
 const iconStyles: Record<ToastVariant, string> = {
-  success: "text-emerald-500",
-  error: "text-red-500",
-  warning: "text-amber-500",
-  info: "text-blue-500",
+  success: "text-available",
+  error: "text-short",
+  warning: "text-rest",
+  info: "text-brand-pressed",
 };
 
 let toastCounter = 0;
@@ -86,7 +86,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
             <div
               key={t.id}
               className={cn(
-                "pointer-events-auto flex items-start gap-2.5 rounded-lg border px-4 py-3 shadow-lg animate-in slide-in-from-bottom-2 fade-in duration-200",
+                "pointer-events-auto flex items-start gap-2.5 rounded-lg border px-4 py-3 shadow-raised animate-in slide-in-from-bottom-2 fade-in duration-200",
                 styles[t.variant]
               )}
               role="alert"

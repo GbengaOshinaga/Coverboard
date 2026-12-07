@@ -34,11 +34,11 @@ type CoverageData = {
 };
 
 const priorityColors: Record<string, string> = {
-  Highest: "text-red-600",
-  High: "text-orange-600",
-  Medium: "text-yellow-600",
-  Low: "text-blue-600",
-  Lowest: "text-gray-400",
+  Highest: "text-short",
+  High: "text-rest",
+  Medium: "text-rest",
+  Low: "text-brand-pressed",
+  Lowest: "text-stone",
 };
 
 export function CoverageWarning({
@@ -110,42 +110,42 @@ export function CoverageWarning({
 
   if (data.issues.length === 0) {
     return (
-      <div className="rounded-lg border border-emerald-200 bg-emerald-50 p-3">
-        <div className="flex items-center gap-2 text-xs text-emerald-700">
+      <div className="rounded-lg border border-available/25 bg-available-wash p-3">
+        <div className="flex items-center gap-2 text-xs text-available">
           <CheckCircle size={14} />
-          No open Jira issues — coverage looks good
+          No open Jira issues, so coverage looks good
         </div>
       </div>
     );
   }
 
   return (
-    <div className="rounded-lg border border-amber-200 bg-amber-50">
+    <div className="rounded-lg border border-rest/25 bg-rest-wash">
       <button
         type="button"
         className="flex w-full items-center justify-between px-3 py-2.5"
         onClick={() => setExpanded(!expanded)}
       >
-        <div className="flex items-center gap-2 text-xs font-medium text-amber-800">
+        <div className="flex items-center gap-2 text-xs font-medium text-rest">
           <AlertTriangle size={14} />
           {openIssues.length} open Jira issue{openIssues.length !== 1 ? "s" : ""} assigned
           {reassigned.size > 0 && (
-            <Badge variant="success" className="text-[10px]">
+            <Badge variant="success">
               {reassigned.size} reassigned
             </Badge>
           )}
         </div>
-        {expanded ? <ChevronUp size={14} className="text-amber-600" /> : <ChevronDown size={14} className="text-amber-600" />}
+        {expanded ? <ChevronUp size={14} className="text-rest" /> : <ChevronDown size={14} className="text-rest" />}
       </button>
 
       {expanded && (
-        <div className="border-t border-amber-200 px-3 py-2 space-y-2">
+        <div className="border-t border-rest/25 px-3 py-2 space-y-2">
           {data.issues.map((issue) => {
             const isReassigned = reassigned.has(issue.key);
             return (
               <div
                 key={issue.key}
-                className={`rounded border bg-white p-2.5 text-xs ${isReassigned ? "border-emerald-200 opacity-60" : "border-gray-100"}`}
+                className={`rounded border bg-paper p-2.5 text-xs ${isReassigned ? "border-available/25 opacity-60" : "border-line"}`}
               >
                 <div className="flex items-start justify-between gap-2">
                   <div className="min-w-0 flex-1">
@@ -154,28 +154,28 @@ export function CoverageWarning({
                         href={issue.url}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="font-mono font-medium text-brand-600 hover:text-brand-500 flex items-center gap-0.5"
+                        className="font-mono font-medium text-brand hover:text-brand flex items-center gap-0.5"
                       >
                         {issue.key}
                         <ExternalLink size={10} />
                       </a>
-                      <span className={`font-medium ${priorityColors[issue.priority] ?? "text-gray-500"}`}>
+                      <span className={`font-medium ${priorityColors[issue.priority] ?? "text-stone"}`}>
                         {issue.priority}
                       </span>
-                      <Badge variant="outline" className="text-[9px]">{issue.status}</Badge>
+                      <Badge variant="outline">{issue.status}</Badge>
                     </div>
-                    <p className="mt-0.5 text-gray-700 truncate">{issue.summary}</p>
+                    <p className="mt-0.5 text-slate truncate">{issue.summary}</p>
                   </div>
                   {isReassigned && (
-                    <Badge variant="success" className="text-[9px] shrink-0">Reassigned</Badge>
+                    <Badge variant="success" className=" shrink-0">Reassigned</Badge>
                   )}
                 </div>
 
                 {canReassign && !isReassigned && data.availableTeammates.length > 0 && (
                   <div className="mt-2 flex items-center gap-2">
-                    <UserRoundPlus size={12} className="text-gray-400 shrink-0" />
+                    <UserRoundPlus size={12} className="text-stone shrink-0" />
                     <select
-                      className="flex-1 rounded border border-gray-200 px-2 py-1 text-xs text-gray-700 focus:outline-none focus:ring-1 focus:ring-brand-500"
+                      className="flex-1 rounded border border-line px-2 py-1 text-xs text-slate focus:outline-none focus:ring-1 focus:ring-brand"
                       value={selectedAssignee[issue.key] ?? ""}
                       onChange={(e) =>
                         setSelectedAssignee((prev) => ({

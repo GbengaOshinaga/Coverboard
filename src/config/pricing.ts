@@ -81,6 +81,7 @@ export const PRICING: PricingConfig = {
       headcount: "Up to 75 employees",
       cta: "Start free trial",
       highlighted: true,
+      badge: "Recommended",
       features: [
         "Everything in Starter",
         "Family leave pay worked out: SMP, SAP, SPP, ShPP, neonatal",
@@ -119,7 +120,7 @@ export const PRICING: PricingConfig = {
       highlighted: false,
       features: [
         "Everything in Scale",
-        "Activity log — see who viewed each profile, sickness note, and report",
+        "Activity log: see who viewed each profile, sickness note, and report",
         "Audit log",
         `Priority email support, with a reply ${SUPPORT_REPLY.pro}`,
         "Unlimited admin users",

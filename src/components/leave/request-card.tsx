@@ -14,7 +14,8 @@ import { FitNoteSection, type FitNoteRow } from "./fit-note-section";
 import { NeonatalSummary, ShppSummary, SmpSummary, SppSummary } from "./smp-summary";
 import { birthPayKind } from "@/lib/smp-dates";
 import type { PayWeek } from "@/lib/smp-request";
-import { formatDateRange, countWeekdays } from "@/lib/utils";
+import { formatDateRange, countWeekdays, enumLabel } from "@/lib/utils";
+import { leaveTypeColor } from "@/lib/leave-colors";
 import { Check, X, ChevronDown, ChevronRight, CalendarClock } from "lucide-react";
 import { isSicknessLeaveTypeName } from "@/lib/leave-requests/rules";
 
@@ -168,59 +169,59 @@ export function RequestCard({
       (request.status === "APPROVED" && isUpcoming));
 
   return (
-    <div className="rounded-lg border border-gray-200 bg-white p-3 sm:p-4">
+    <div className="rounded-lg border border-line bg-paper p-3 sm:p-4">
       <div className="flex items-start gap-3 sm:gap-4">
         <Avatar name={request.user.name} />
         <div className="flex-1 min-w-0">
           <div className="flex items-center gap-1.5 flex-wrap sm:gap-2">
-            <p className="text-sm font-medium text-gray-900">
+            <p className="text-sm font-medium text-ink">
               {request.user.name}
             </p>
             {request.user.memberType !== "EMPLOYEE" && (
-              <Badge variant="outline" className="text-[10px]">
-                {request.user.memberType}
+              <Badge variant="outline">
+                {enumLabel(request.user.memberType)}
               </Badge>
             )}
             <Badge variant={statusVariant[request.status] ?? "default"}>
-              {request.status}
+              {enumLabel(request.status)}
             </Badge>
           </div>
 
           <div className="mt-1 flex items-center gap-1.5 flex-wrap sm:gap-2">
             <div
               className="h-2.5 w-2.5 rounded-full shrink-0"
-              style={{ backgroundColor: request.leaveType.color }}
+              style={{ backgroundColor: leaveTypeColor(request.leaveType) }}
             />
-            <span className="text-xs text-gray-600">
+            <span className="text-xs text-slate">
               {request.leaveType.name}
             </span>
-            <span className="text-xs text-gray-400">&middot;</span>
-            <span className="text-xs text-gray-600">
+            <span className="text-xs text-stone">&middot;</span>
+            <span className="text-xs text-slate">
               {formatDateRange(
                 new Date(request.startDate),
                 new Date(request.endDate)
               )}
             </span>
-            <span className="text-xs text-gray-400">&middot;</span>
-            <span className="text-xs text-gray-600">
+            <span className="text-xs text-stone">&middot;</span>
+            <span className="text-xs text-slate">
               {request.hoursBooked != null
                 ? `${request.hoursBooked.toFixed(1)} hours`
-                : `${days} day${days !== 1 ? "s" : ""}`}
+                : `${days} working day${days !== 1 ? "s" : ""}`}
             </span>
           </div>
 
         {request.note && (
-          <p className="mt-1.5 text-xs text-gray-500">{request.note}</p>
+          <p className="mt-1.5 text-xs text-stone">{request.note}</p>
         )}
 
         {request.status === "REJECTED" && request.reviewNote && (
-          <p className="mt-1 text-xs text-gray-600">
+          <p className="mt-1 text-xs text-slate">
             <span className="font-medium">Reason:</span> {request.reviewNote}
           </p>
         )}
 
         {request.reviewedBy && (
-          <p className="mt-1 text-[10px] text-gray-400">
+          <p className="mt-1 text-xs text-stone">
             {request.reviewedBy.id && request.reviewedBy.id === request.user.id
               ? // Only possible when they're the team's sole approver (see create.ts).
                 "Auto-approved: only approver on the team"
@@ -229,19 +230,19 @@ export function RequestCard({
         )}
 
           {balance && balance.allowance > 0 && canReview && request.status === "PENDING" && (
-            <div className="mt-2 flex flex-wrap items-center gap-1 rounded bg-gray-50 px-2 py-1 sm:gap-2">
+            <div className="mt-2 flex flex-wrap items-center gap-1 rounded bg-mist px-2 py-1 sm:gap-2">
               {/* `remaining` already takes off every pending request, this
                   one included, so it's shown next to "pending" to add up, and
                   approving this one only exceeds the allowance on top of
                   what's already used. */}
-              <span className="text-[11px] text-gray-500">
+              <span className="text-xs text-stone">
                 Balance: {balance.used} used &middot; {balance.pending} pending / {balance.allowance} allowed
               </span>
-              <span className="text-[11px] font-medium text-gray-600">
+              <span className="text-xs font-medium text-slate">
                 &middot; {balance.remaining} left after pending
               </span>
               {balance.used + days > balance.allowance && (
-                <span className="text-[11px] font-medium text-red-600">
+                <span className="text-xs font-medium text-short">
                   (exceeds by {balance.used + days - balance.allowance})
                 </span>
               )}
@@ -331,7 +332,7 @@ export function RequestCard({
             setEndError("");
             setEditingEnd(true);
           }}
-          className="mt-2 inline-flex items-center gap-1 text-xs font-medium text-gray-600 hover:text-gray-900"
+          className="mt-2 inline-flex items-center gap-1 text-xs font-medium text-slate hover:text-ink"
         >
           <CalendarClock className="h-3.5 w-3.5" />
           Change end date
@@ -339,8 +340,8 @@ export function RequestCard({
       )}
 
       {editingEnd && (
-        <div className="mt-2 rounded-md border border-gray-200 bg-gray-50 p-3">
-          <label htmlFor={`end-${request.id}`} className="block text-xs font-medium text-gray-700">
+        <div className="mt-2 rounded-md border border-line bg-mist p-3">
+          <label htmlFor={`end-${request.id}`} className="block text-xs font-medium text-slate">
             Last day off
           </label>
           <div className="mt-1 flex flex-wrap items-center gap-2">
@@ -350,7 +351,7 @@ export function RequestCard({
               value={endDraft}
               min={request.startDate.slice(0, 10)}
               onChange={(e) => setEndDraft(e.target.value)}
-              className="rounded-md border border-gray-300 px-2 py-1 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500"
+              className="rounded-md border border-line px-2 py-1 text-sm focus:outline-none focus:ring-2 focus:ring-brand"
             />
             <Button size="sm" onClick={saveEndDate} disabled={savingEnd || !endDraft}>
               {savingEnd ? "Saving..." : "Save"}
@@ -359,11 +360,11 @@ export function RequestCard({
               Cancel
             </Button>
           </div>
-          <p className="mt-1.5 text-xs text-gray-500">
+          <p className="mt-1.5 text-xs text-stone">
             Off longer, or back early? This keeps it as one absence
             {isSicknessLeaveTypeName(request.leaveType.name) ? ", and SSP is recalculated" : ""}.
           </p>
-          {endError && <p className="mt-1.5 text-xs text-red-700">{endError}</p>}
+          {endError && <p className="mt-1.5 text-xs text-short">{endError}</p>}
         </div>
       )}
 
@@ -392,7 +393,7 @@ export function RequestCard({
 
       {changedRange && (
         <div className="mt-2 space-y-2">
-          <p className="text-xs text-emerald-700">End date updated.</p>
+          <p className="text-xs text-available">End date updated.</p>
           {regionsEnabled && request.user.regionId && (
             <RegionalCoverWarning
               startDate={changedRange.start}
@@ -421,7 +422,7 @@ export function RequestCard({
           <button
             type="button"
             onClick={() => setShowCover((v) => !v)}
-            className="inline-flex items-center gap-1 text-xs font-medium text-gray-600 hover:text-gray-900"
+            className="inline-flex items-center gap-1 text-xs font-medium text-slate hover:text-ink"
           >
             {showCover ? (
               <ChevronDown className="h-3.5 w-3.5" />
@@ -430,7 +431,7 @@ export function RequestCard({
             )}
             Cover by location
             {request.coverOverride && (
-              <span className="ml-1 rounded bg-amber-100 px-1.5 py-0.5 text-[10px] font-medium text-amber-800">
+              <span className="ml-1 rounded-full bg-rest-wash px-2 py-0.5 text-xs font-medium text-rest">
                 Override
               </span>
             )}

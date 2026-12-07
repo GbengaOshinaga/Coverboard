@@ -3,6 +3,8 @@
 import { AlertTriangle, Users } from "lucide-react";
 import { Avatar } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
+import { leaveChipStyle } from "@/lib/utils";
+import { leaveTypeColor } from "@/lib/leave-colors";
 
 type OverlapData = {
   overlapping: {
@@ -28,20 +30,20 @@ export function OverlapWarning({
 }) {
   if (loading) {
     return (
-      <div className="rounded-lg border border-gray-200 p-4">
-        <p className="text-sm text-gray-400">Checking for overlaps...</p>
+      <div className="rounded-lg border border-line p-4">
+        <p className="text-sm text-stone">Checking for overlaps...</p>
       </div>
     );
   }
 
   if (!data || data.overlapping.length === 0) {
     return (
-      <div className="rounded-lg border border-green-200 bg-green-50 p-4">
-        <div className="flex items-center gap-2 text-green-700">
+      <div className="rounded-lg border border-available/25 bg-available-wash p-4">
+        <div className="flex items-center gap-2 text-available">
           <Users className="h-4 w-4" />
           <p className="text-sm font-medium">No overlaps found</p>
         </div>
-        <p className="mt-1 text-xs text-green-600">
+        <p className="mt-1 text-xs text-available">
           No one else is scheduled off during these dates.
         </p>
       </div>
@@ -54,19 +56,19 @@ export function OverlapWarning({
     <div
       className={`rounded-lg border p-4 ${
         data.isHighOverlap
-          ? "border-red-200 bg-red-50"
-          : "border-yellow-200 bg-yellow-50"
+          ? "border-short/25 bg-short-wash"
+          : "border-rest/25 bg-rest-wash"
       }`}
     >
       <div className="flex items-center gap-2">
         <AlertTriangle
           className={`h-4 w-4 ${
-            data.isHighOverlap ? "text-red-500" : "text-yellow-500"
+            data.isHighOverlap ? "text-short" : "text-rest"
           }`}
         />
         <p
           className={`text-sm font-medium ${
-            data.isHighOverlap ? "text-red-700" : "text-yellow-700"
+            data.isHighOverlap ? "text-short" : "text-rest"
           }`}
         >
           {data.uniqueUsersOut} team member{data.uniqueUsersOut !== 1 ? "s" : ""}{" "}
@@ -78,7 +80,7 @@ export function OverlapWarning({
       </div>
 
       {data.isHighOverlap && (
-        <p className="mt-1 text-xs text-red-600">
+        <p className="mt-1 text-xs text-short">
           Warning: Team coverage will drop below 50% during these dates.
         </p>
       )}
@@ -87,17 +89,17 @@ export function OverlapWarning({
         {data.overlapping.map((overlap) => (
           <div key={overlap.id} className="flex items-center gap-2">
             <Avatar name={overlap.user.name} size="sm" />
-            <span className="text-xs text-gray-700">
+            <span className="text-xs text-slate">
               {overlap.user.name}
             </span>
             <div
-              className="rounded px-2 py-0.5 text-[10px] font-medium text-white"
-              style={{ backgroundColor: overlap.leaveType.color }}
+              className="rounded-full px-2 py-0.5 text-caption"
+              style={leaveChipStyle(leaveTypeColor(overlap.leaveType))}
             >
               {overlap.leaveType.name.replace(" Leave", "")}
             </div>
             {overlap.status === "PENDING" && (
-              <Badge variant="warning" className="text-[10px]">
+              <Badge variant="warning">
                 Pending
               </Badge>
             )}

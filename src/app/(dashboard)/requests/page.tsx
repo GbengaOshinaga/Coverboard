@@ -149,11 +149,18 @@ export default function RequestsPage() {
     successLabel: string,
     successKind: "success" | "error" | "info"
   ) {
-    const res = await fetch(`/api/leave-requests/${id}`, {
-      method: "PATCH",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(body),
-    });
+    let res: Response;
+    try {
+      res = await fetch(`/api/leave-requests/${id}`, {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(body),
+      });
+    } catch {
+      // Offline or cut off: say so, and let them try again.
+      toast("Couldn't reach Coverboard. Check your connection and try again.", "error");
+      return false;
+    }
 
     if (res.ok) {
       toast(`Request ${successLabel}`, successKind);
@@ -236,8 +243,8 @@ export default function RequestsPage() {
     <div className="space-y-6">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="text-xl font-bold text-gray-900 sm:text-2xl">Leave Requests</h1>
-          <p className="text-xs text-gray-500 sm:text-sm">
+          <h1 className="text-ink text-headline">Leave requests</h1>
+          <p className="text-xs text-stone sm:text-sm">
             {isReviewer
               ? "Review and manage all team leave requests"
               : "View and manage your leave requests"}
@@ -257,10 +264,10 @@ export default function RequestsPage() {
           <button
             key={f}
             onClick={() => setFilter(f)}
-            className={`rounded-md px-3 py-1 text-xs font-medium transition-colors ${
+            className={`min-h-10 rounded-md px-3 text-sm font-medium transition-colors ${
               filter === f
-                ? "bg-brand-600 text-white"
-                : "bg-gray-100 text-gray-600 hover:bg-gray-200"
+                ? "bg-brand-wash text-brand-pressed"
+                : "text-slate hover:bg-mist"
             }`}
           >
             {f === "ALL" ? "All" : f.charAt(0) + f.slice(1).toLowerCase()}
@@ -274,12 +281,12 @@ export default function RequestsPage() {
       ) : requests.length === 0 ? (
         <div className="py-12 text-center">
           {filter === "PENDING" ? (
-            <p className="text-sm text-gray-500">
+            <p className="text-sm text-stone">
               {isReviewer ? "All caught up: nothing is waiting for approval." : "Nothing is waiting for approval."}
             </p>
           ) : filter === "ALL" ? (
             <>
-              <p className="text-sm text-gray-400">No leave requests yet.</p>
+              <p className="text-sm text-stone">No leave requests yet.</p>
               <Link href="/requests/new">
                 <Button variant="outline" className="mt-3">
                   Request time off
@@ -287,7 +294,7 @@ export default function RequestsPage() {
               </Link>
             </>
           ) : (
-            <p className="text-sm text-gray-400">No {filter.toLowerCase()} requests.</p>
+            <p className="text-sm text-stone">No {filter.toLowerCase()} requests.</p>
           )}
         </div>
       ) : (
@@ -332,12 +339,12 @@ export default function RequestsPage() {
       >
         {cancelTarget && (
           <>
-            <p className="text-sm text-gray-700">
+            <p className="text-sm text-slate">
               {cancelTarget.leaveType.name},{" "}
               {new Date(cancelTarget.startDate).toLocaleDateString("en-GB", { timeZone: "UTC" })} –{" "}
               {new Date(cancelTarget.endDate).toLocaleDateString("en-GB", { timeZone: "UTC" })}.
             </p>
-            <p className="mt-2 text-sm text-gray-700">
+            <p className="mt-2 text-sm text-slate">
               {cancelTarget.user.id !== userId
                 ? `${cancelTarget.user.name} will be emailed that you cancelled it.`
                 : "Your approvers will be told if it was already approved."}{" "}
@@ -375,13 +382,13 @@ export default function RequestsPage() {
       >
         {rejectTarget && (
           <>
-            <p className="text-sm text-gray-700">
+            <p className="text-sm text-slate">
               {rejectTarget.leaveType.name},{" "}
               {new Date(rejectTarget.startDate).toLocaleDateString("en-GB", { timeZone: "UTC" })} –{" "}
               {new Date(rejectTarget.endDate).toLocaleDateString("en-GB", { timeZone: "UTC" })}.
             </p>
             <div className="mt-3 space-y-1">
-              <label htmlFor="rejectNote" className="block text-sm font-medium text-gray-700">
+              <label htmlFor="rejectNote" className="block text-sm font-medium text-slate">
                 Reason (optional)
               </label>
               <textarea
@@ -391,9 +398,9 @@ export default function RequestsPage() {
                 value={rejectNote}
                 onChange={(e) => setRejectNote(e.target.value)}
                 placeholder="e.g. We're already two short that week. Could you take the week after?"
-                className="w-full rounded-md border border-gray-300 px-3 py-2 text-base sm:text-sm placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-transparent"
+                className="w-full min-h-11 rounded-md border border-line bg-paper px-3.5 py-2.5 text-base sm:text-sm placeholder:text-stone focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand"
               />
-              <p className="text-xs text-gray-500">
+              <p className="text-xs text-stone">
                 {rejectTarget.user.name} is emailed that it was rejected, with this reason.
               </p>
             </div>

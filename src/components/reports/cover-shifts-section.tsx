@@ -54,7 +54,7 @@ export function CoverShiftsSection({ from, to }: { from: string; to: string }) {
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div>
             <CardTitle className="flex items-center gap-2">
-              <Hand className="h-4 w-4 text-gray-500" />
+              <Hand className="h-4 w-4 text-stone" />
               Cover shifts worked
             </CardTitle>
             <CardDescription>
@@ -71,7 +71,7 @@ export function CoverShiftsSection({ from, to }: { from: string; to: string }) {
                 <a
                   key={f}
                   href={exportHref(f)}
-                  className="rounded-md border border-gray-300 px-2.5 py-1 font-medium text-gray-700 hover:bg-gray-50"
+                  className="rounded-md border border-line px-2.5 py-1 font-medium text-slate hover:bg-mist"
                 >
                   {f === "csv" ? "CSV" : "Excel"}
                 </a>
@@ -81,10 +81,10 @@ export function CoverShiftsSection({ from, to }: { from: string; to: string }) {
         </div>
       </CardHeader>
       <CardContent>
-        {error && <p className="text-sm text-red-700">Couldn&apos;t load cover shifts.</p>}
-        {!error && !data && <p className="text-sm text-gray-500">Loading…</p>}
+        {error && <p className="text-sm text-short">Couldn&apos;t load cover shifts.</p>}
+        {!error && !data && <p className="text-sm text-stone">Loading…</p>}
         {data && data.rows.length === 0 && (
-          <p className="text-sm text-gray-500">
+          <p className="text-sm text-stone">
             No cover shifts accepted in these dates, so there&apos;s nothing to export.
           </p>
         )}
@@ -92,7 +92,7 @@ export function CoverShiftsSection({ from, to }: { from: string; to: string }) {
           <div className="overflow-x-auto">
             <table className="w-full text-sm">
               <thead>
-                <tr className="border-b border-gray-100 text-left text-xs font-medium uppercase text-gray-500">
+                <tr className="border-b border-line text-left text-xs font-medium text-stone">
                   <th className="pb-2 pr-4">Name</th>
                   <th className="pb-2 pr-4">Date</th>
                   <th className="pb-2 pr-4">Shift</th>
@@ -103,20 +103,20 @@ export function CoverShiftsSection({ from, to }: { from: string; to: string }) {
               </thead>
               <tbody>
                 {data.rows.map((r) => (
-                  <tr key={r.offerId} className="border-b border-gray-50">
-                    <td className="py-2 pr-4 text-gray-900">{r.userName}</td>
-                    <td className="py-2 pr-4 text-gray-600">{DAY.format(new Date(`${r.date}T00:00:00Z`))}</td>
-                    <td className="py-2 pr-4 text-gray-600">
+                  <tr key={r.offerId} className="border-b border-line">
+                    <td className="py-2 pr-4 text-ink">{r.userName}</td>
+                    <td className="py-2 pr-4 text-slate">{DAY.format(new Date(`${r.date}T00:00:00Z`))}</td>
+                    <td className="py-2 pr-4 text-slate">
                       {r.shiftName} · {r.startTime}–{r.endTime}
                     </td>
-                    <td className="py-2 pr-4 text-gray-600">{r.locationName}</td>
-                    <td className="py-2 pr-4 text-gray-600">{r.coveringFor ?? "—"}</td>
-                    <td className="py-2 text-right font-mono text-gray-700">{r.hours}h</td>
+                    <td className="py-2 pr-4 text-slate">{r.locationName}</td>
+                    <td className="py-2 pr-4 text-slate">{r.coveringFor ?? "No one named"}</td>
+                    <td className="py-2 text-right tabular-nums text-slate">{r.hours}h</td>
                   </tr>
                 ))}
               </tbody>
             </table>
-            <p className="mt-2 text-xs text-gray-500">
+            <p className="mt-2 text-xs text-stone">
               {data.totals.shifts} shift{data.totals.shifts === 1 ? "" : "s"}, {data.totals.hours}h in total.
             </p>
           </div>

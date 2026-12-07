@@ -92,8 +92,8 @@ export function AddChildForm({
   }
 
   return (
-    <div className="space-y-3 rounded-md border border-gray-200 bg-gray-50 p-3">
-      {error && <p className="text-sm text-red-700">{error}</p>}
+    <div className="space-y-3 rounded-md border border-line bg-mist p-3">
+      {error && <p className="text-sm text-short">{error}</p>}
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
         <Input
           id="childDateOfBirth"
@@ -119,14 +119,14 @@ export function AddChildForm({
           onChange={(e) => setWeeksElsewhere(e.target.value)}
         />
       </div>
-      <p className="text-xs text-gray-500">
+      <p className="text-xs text-stone">
         The 18 weeks are per child, not per job, so include unpaid parental leave already taken for
         this child with previous employers.
       </p>
-      <label className="flex items-start gap-2 text-sm text-gray-700">
+      <label className="flex items-start gap-2 text-sm text-slate">
         <input
           type="checkbox"
-          className="mt-0.5 h-4 w-4 rounded border-gray-300 text-brand-600 focus:ring-brand-500"
+          className="mt-0.5 h-4 w-4 rounded border-line text-brand focus:ring-brand"
           checked={adopted}
           onChange={(e) => setAdopted(e.target.checked)}
         />
@@ -143,16 +143,16 @@ export function AddChildForm({
           />
         </div>
       )}
-      <label className="flex items-start gap-2 text-sm text-gray-700">
+      <label className="flex items-start gap-2 text-sm text-slate">
         <input
           type="checkbox"
-          className="mt-0.5 h-4 w-4 rounded border-gray-300 text-brand-600 focus:ring-brand-500"
+          className="mt-0.5 h-4 w-4 rounded border-line text-brand focus:ring-brand"
           checked={disabilityBenefit}
           onChange={(e) => setDisabilityBenefit(e.target.checked)}
         />
         <span>
           Gets {DISABILITY_BENEFITS}
-          <span className="block text-xs text-gray-500">
+          <span className="block text-xs text-stone">
             Leave for this child can then be taken a day at a time. Otherwise it&apos;s whole weeks only.
           </span>
         </span>
@@ -214,11 +214,11 @@ export function ChildrenCard({ memberId }: { memberId: string }) {
       </CardHeader>
       <CardContent className="space-y-3">
         {children === null ? (
-          <p className="text-sm text-gray-500">Loading…</p>
+          <p className="text-sm text-stone">Loading…</p>
         ) : children.length === 0 && !adding ? (
-          <p className="text-sm text-gray-500">No children added.</p>
+          <p className="text-sm text-stone">No children added.</p>
         ) : (
-          <ul className="divide-y divide-gray-100">
+          <ul className="divide-y divide-line">
             {children.map((c) =>
               editingId === c.id ? (
                 <li key={c.id} className="py-2">
@@ -236,9 +236,9 @@ export function ChildrenCard({ memberId }: { memberId: string }) {
               ) : (
               <li key={c.id} className="flex items-start justify-between gap-3 py-2">
                 <div>
-                  <p className="text-sm font-medium text-gray-900">{childName(c)}</p>
-                  <p className="text-xs text-gray-500">{usageLine(c)}</p>
-                  <p className="text-xs text-gray-400">
+                  <p className="text-sm font-medium text-ink">{childName(c)}</p>
+                  <p className="text-xs text-stone">{usageLine(c)}</p>
+                  <p className="text-xs text-stone">
                     Can be taken until {new Date(`${c.eighteenthBirthday}T00:00:00Z`).toLocaleDateString("en-GB", { timeZone: "UTC" })}
                     {c.weeksTakenElsewhere > 0 ? ` · includes ${c.weeksTakenElsewhere} weeks taken in other jobs` : ""}
                     {c.placedOn ? ` · placed ${new Date(`${c.placedOn}T00:00:00Z`).toLocaleDateString("en-GB", { timeZone: "UTC" })}` : ""}
@@ -248,7 +248,7 @@ export function ChildrenCard({ memberId }: { memberId: string }) {
                   <button
                     type="button"
                     onClick={() => setEditingId(c.id)}
-                    className="text-xs text-gray-500 hover:text-gray-900"
+                    className="text-xs text-stone hover:text-ink"
                   >
                     Edit
                   </button>
@@ -256,7 +256,7 @@ export function ChildrenCard({ memberId }: { memberId: string }) {
                     <button
                       type="button"
                       onClick={() => remove(c)}
-                      className="text-xs text-gray-500 hover:text-red-700"
+                      className="text-xs text-stone hover:text-short"
                     >
                       Remove
                     </button>

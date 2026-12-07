@@ -62,58 +62,71 @@ enum SubscriptionPlan {
 }
 
 model Organization {
-  id                      String            @id @default(cuid())
-  name                    String
-  slug                    String            @unique
-  onboardingCompleted     Boolean           @default(false)
-  ukBankHolidayInclusive  Boolean           @default(true)
-  ukBankHolidayRegion     BankHolidayRegion @default(ENGLAND_WALES)
-  ukCarryOverEnabled      Boolean           @default(false)
-  ukCarryOverMax          Int               @default(0)
-  ukCarryOverExpiryMonth  Int               @default(3)
-  ukCarryOverExpiryDay    Int               @default(31)
+  id                       String            @id @default(cuid())
+  name                     String
+  slug                     String            @unique
+  onboardingCompleted      Boolean           @default(false)
+  ukBankHolidayInclusive   Boolean           @default(true)
+  ukBankHolidayRegion      BankHolidayRegion @default(ENGLAND_WALES)
+  ukCarryOverEnabled       Boolean           @default(false)
+  ukCarryOverMax           Int               @default(0)
+  ukCarryOverExpiryMonth   Int               @default(3)
+  ukCarryOverExpiryDay     Int               @default(31)
   /// When the leave year starts (src/lib/leave-year.ts). Default 1 January.
-  leaveYearStartMonth     Int               @default(1)
-  leaveYearStartDay       Int               @default(1)
-  dataResidency           DataResidency     @default(UK)
-  maxAdminUsers           Int               @default(2)
-  plan                    SubscriptionPlan  @default(TRIAL)
-  fullTimeHoursPerWeek    Decimal           @default(37.5) @db.Decimal(4, 1)
-  regionsEnabled          Boolean           @default(false)
-  industry                String?
-  stripeCustomerId        String?           @unique
-  stripeSubscriptionId    String?           @unique
-  stripePriceId           String?
-  subscriptionStatus      String?
-  trialEndsAt             DateTime?
-  cardAdded               Boolean           @default(false)
-  cancelAtPeriodEnd       Boolean           @default(false)
-  currentPeriodEnd        DateTime?
-  trialExpiredGraceEndsAt DateTime?
-  deletionRequestedAt     DateTime?
-  deletionScheduledFor    DateTime?
-  deletionConfirmedAt     DateTime?
-  deletionReason          String?
+  leaveYearStartMonth      Int               @default(1)
+  leaveYearStartDay        Int               @default(1)
+  dataResidency            DataResidency     @default(UK)
+  maxAdminUsers            Int               @default(2)
+  plan                     SubscriptionPlan  @default(TRIAL)
+  fullTimeHoursPerWeek     Decimal           @default(37.5) @db.Decimal(4, 1)
+  regionsEnabled           Boolean           @default(false)
+  industry                 String?
+  stripeCustomerId         String?           @unique
+  stripeSubscriptionId     String?           @unique
+  stripePriceId            String?
+  subscriptionStatus       String?
+  trialEndsAt              DateTime?
+  cardAdded                Boolean           @default(false)
+  cancelAtPeriodEnd        Boolean           @default(false)
+  currentPeriodEnd         DateTime?
+  trialExpiredGraceEndsAt  DateTime?
+  deletionRequestedAt      DateTime?
+  deletionScheduledFor     DateTime?
+  deletionConfirmedAt      DateTime?
+  deletionReason           String?
   // Timestamp of the one-off founder outreach email. Used to (a) gate the
   // limited-volume outreach (first N orgs only) and (b) prevent
   // double-sends on re-verification.
-  founderEmailSentAt      DateTime?
+  founderEmailSentAt       DateTime?
   /// When the team first moved onto a paid plan (trial converting, or a
   /// first payment going through after failing). Set once, by the Stripe
   /// webhook, so the welcome email is sent once.
-  paidPlanStartedAt       DateTime?
-  createdAt               DateTime          @default(now())
-  updatedAt               DateTime          @updatedAt
+  paidPlanStartedAt        DateTime?
+  /// Ask Coverboard, the leave assistant (src/lib/assistant). Off until an
+  /// admin turns it on.
+  assistantEnabled         Boolean           @default(false)
+  /// Whether it may read sickness records to answer sick pay questions.
+  /// Sickness is health data (UK GDPR Art. 9), so it is off by default.
+  assistantSicknessEnabled Boolean           @default(false)
+  /// Whether managers and admins may ask about people on their team.
+  /// Staff can only ever ask about themselves.
+  assistantTeamQuestions   Boolean           @default(true)
+  createdAt                DateTime          @default(now())
+  updatedAt                DateTime          @updatedAt
 
-  users            User[]
-  leaveTypes       LeaveType[]
-  publicHolidays   PublicHoliday[]
-  bankHolidays     BankHoliday[]
-  jiraIntegration  JiraIntegration?
-  jiraUserMappings JiraUserMapping[]
-  slackIntegration SlackIntegration?
-  regions          Region[]
-  coverOffers      CoverOffer[]
+  users                   User[]
+  leaveTypes              LeaveType[]
+  publicHolidays          PublicHoliday[]
+  bankHolidays            BankHoliday[]
+  jiraIntegration         JiraIntegration?
+  jiraUserMappings        JiraUserMapping[]
+  slackIntegration        SlackIntegration?
+  regions                 Region[]
+  coverOffers             CoverOffer[]
+  assistantPolicySections AssistantPolicySection[]
+  assistantUsage          AssistantUsage[]
+  assistantGaps           AssistantGap[]
+  assistantFeedback       AssistantFeedback[]
 
   @@index([deletionScheduledFor])
   @@index([trialExpiredGraceEndsAt])
@@ -649,23 +662,23 @@ enum LeaveAllowanceUnit {
 /// child before their 18th birthday, at most 4 weeks per child a year.
 /// Only what the rules need is stored (data minimisation).
 model Child {
-  id                  String   @id @default(cuid())
+  id                  String    @id @default(cuid())
   userId              String
   /// Optional first name or label so the parent can tell children apart.
   label               String?
-  dateOfBirth         DateTime @db.Date
+  dateOfBirth         DateTime  @db.Date
   /// Weeks of unpaid parental leave already taken for this child with
   /// previous employers (the 18 weeks are per child, not per job).
-  weeksTakenElsewhere Int      @default(0)
+  weeksTakenElsewhere Int       @default(0)
   /// Adopted: when the child was placed with them. Entitlement starts then,
   /// not at birth.
   placedOn            DateTime? @db.Date
   /// Gets Disability Living Allowance, Personal Independence Payment or
   /// Armed Forces Independence Payment: leave can then be taken in days, not
   /// only whole weeks (1999 Regs Sch 2 para 7).
-  disabilityBenefit   Boolean  @default(false)
-  createdAt           DateTime @default(now())
-  updatedAt           DateTime @updatedAt
+  disabilityBenefit   Boolean   @default(false)
+  createdAt           DateTime  @default(now())
+  updatedAt           DateTime  @updatedAt
 
   user          User           @relation(fields: [userId], references: [id], onDelete: Cascade)
   leaveRequests LeaveRequest[]
@@ -711,4 +724,61 @@ model StripeWebhookEvent {
   receivedAt DateTime @default(now())
 
   @@index([receivedAt])
+}
+
+/// A numbered section of the team's own leave policy. Ask Coverboard cites
+/// these by number (e.g. "Policy §4.2"), so the number is unique per team.
+model AssistantPolicySection {
+  id             String       @id @default(cuid())
+  organizationId String
+  /// Shown as "§<number>", e.g. "4.2".
+  number         String
+  title          String
+  body           String       @db.Text
+  createdAt      DateTime     @default(now())
+  updatedAt      DateTime     @updatedAt
+  organization   Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+
+  @@unique([organizationId, number])
+}
+
+/// Questions asked per team per calendar month, for the plan's monthly limit.
+model AssistantUsage {
+  organizationId String
+  /// "YYYY-MM" in UTC.
+  month          String
+  questions      Int          @default(0)
+  organization   Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+
+  @@id([organizationId, month])
+}
+
+/// A question Ask Coverboard couldn't answer from the policy or UK rules.
+/// No user is stored: admins see the question, never who asked it.
+model AssistantGap {
+  id             String       @id @default(cuid())
+  organizationId String
+  question       String       @db.Text
+  createdAt      DateTime     @default(now())
+  organization   Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+
+  @@index([organizationId, createdAt])
+}
+
+enum AssistantRating {
+  UP
+  DOWN
+}
+
+/// A thumbs up or down on one answer. Only the message id and the rating are
+/// kept, not the question or answer, so it holds no personal data.
+model AssistantFeedback {
+  id             String          @id @default(cuid())
+  organizationId String
+  messageId      String
+  rating         AssistantRating
+  createdAt      DateTime        @default(now())
+  organization   Organization    @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+
+  @@unique([organizationId, messageId])
 }

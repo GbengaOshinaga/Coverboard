@@ -1,5 +1,6 @@
 import { prisma } from "@/lib/prisma";
 import { getCountryPolicies } from "@/lib/country-policies";
+import { leaveTypeColor } from "@/lib/leave-colors";
 import { addUkBankHolidays, holidayYears } from "@/lib/holiday-years";
 
 export async function hasUkStatutoryLeaveTypes(
@@ -41,12 +42,7 @@ export async function enableUkStatutoryLeaveTypes(
       },
       create: {
         name: leaveTypeName,
-        color:
-          leaveTypeName === "Statutory Sick Pay (SSP)"
-            ? "#ef4444"
-            : leaveTypeName === "Statutory Maternity Leave"
-              ? "#8b5cf6"
-              : "#3b82f6",
+        color: leaveTypeColor({ name: leaveTypeName }),
         isPaid: p.category !== "UNPAID",
         category: p.category,
         defaultDays: p.annualAllowance,

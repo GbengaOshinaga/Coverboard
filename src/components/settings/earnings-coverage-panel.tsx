@@ -92,15 +92,15 @@ export function EarningsCoveragePanel({
   return (
     <div className="space-y-4">
       {counts.total === 0 ? (
-        <p className="py-4 text-center text-sm text-gray-400">
-          No UK employees in this organization yet.
+        <p className="py-4 text-center text-sm text-stone">
+          No UK employees in this organisation yet.
         </p>
       ) : (
         <>
           {counts.missing > 0 && (
-            <div className="rounded-md border border-amber-200 bg-amber-50 p-4 text-sm text-amber-900">
+            <div className="rounded-md border border-rest/25 bg-rest-wash p-4 text-sm text-rest">
               <div className="flex gap-3">
-                <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-amber-600" />
+                <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-rest" />
                 <div className="min-w-0 flex-1 space-y-2">
                   <p>
                     <strong>{counts.missing}</strong> UK{" "}
@@ -110,7 +110,7 @@ export function EarningsCoveragePanel({
                     rules when pay includes overtime, commission, or allowances.
                   </p>
                   {counts.missing > INDIVIDUAL_WARNINGS_MAX && (
-                    <p className="text-xs text-amber-800">
+                    <p className="text-xs text-rest">
                       Use the table below to find people and add history on their
                       team profile. You can also open the{" "}
                       <Link
@@ -128,14 +128,14 @@ export function EarningsCoveragePanel({
           )}
 
           {counts.missing === 0 && counts.partial === 0 && (
-            <p className="rounded-md border border-emerald-200 bg-emerald-50 p-3 text-sm text-emerald-800">
+            <p className="rounded-md border border-available/25 bg-available-wash p-3 text-sm text-available">
               All UK employees have at least 52 paid weeks of earnings on file.
               Keep records up to date for accurate holiday pay.
             </p>
           )}
 
           {counts.missing === 0 && counts.partial > 0 && (
-            <p className="rounded-md border border-amber-100 bg-amber-50/80 p-3 text-sm text-amber-900">
+            <p className="rounded-md border border-rest/25 bg-rest-wash/80 p-3 text-sm text-rest">
               Everyone has some earnings history, but{" "}
               <strong>{counts.partial}</strong>{" "}
               {counts.partial === 1 ? "employee is" : "employees are"} under the
@@ -147,11 +147,11 @@ export function EarningsCoveragePanel({
             missingRows.map((emp) => (
               <div
                 key={emp.id}
-                className="flex items-start gap-3 rounded-md border border-amber-200 bg-amber-50 p-3 text-sm"
+                className="flex items-start gap-3 rounded-md border border-rest/25 bg-rest-wash p-3 text-sm"
               >
-                <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-amber-600" />
+                <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-rest" />
                 <div className="flex-1">
-                  <p className="text-amber-900">
+                  <p className="text-rest">
                     Holiday pay for <strong>{emp.name}</strong> is based on basic
                     salary only.{" "}
                     <Link
@@ -181,10 +181,10 @@ export function EarningsCoveragePanel({
                     key={key}
                     type="button"
                     onClick={() => selectFilter(key)}
-                    className={`rounded-md px-3 py-1 text-xs font-medium transition-colors ${
+                    className={`min-h-10 rounded-md px-3 text-sm font-medium transition-colors ${
                       filter === key
-                        ? "bg-brand-600 text-white"
-                        : "bg-gray-100 text-gray-700 hover:bg-gray-200"
+                        ? "bg-brand-wash text-brand-pressed"
+                        : "text-slate hover:bg-mist"
                     }`}
                   >
                     {FILTER_LABELS[key]} ({n})
@@ -193,7 +193,7 @@ export function EarningsCoveragePanel({
               })}
             </div>
             <div className="relative w-full sm:max-w-xs">
-              <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-gray-400" />
+              <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-stone" />
               <Input
                 id="earningsCoverageSearch"
                 type="search"
@@ -208,10 +208,10 @@ export function EarningsCoveragePanel({
             </div>
           </div>
 
-          <div className="overflow-x-auto rounded-lg border border-gray-200">
+          <div className="overflow-x-auto rounded-lg border border-line">
             <table className="w-full text-sm">
               <thead>
-                <tr className="border-b border-gray-100 bg-gray-50 text-left text-xs text-gray-500">
+                <tr className="border-b border-line bg-mist text-left text-xs text-stone">
                   <th className="px-3 py-2 font-medium">Employee</th>
                   <th className="px-3 py-2 font-medium">Paid weeks</th>
                   <th className="px-3 py-2 font-medium">Total weeks</th>
@@ -224,18 +224,18 @@ export function EarningsCoveragePanel({
                   <tr>
                     <td
                       colSpan={5}
-                      className="px-3 py-8 text-center text-gray-500"
+                      className="px-3 py-8 text-center text-stone"
                     >
                       No employees match this filter.
                     </td>
                   </tr>
                 ) : (
                   pageRows.map((e) => (
-                    <tr key={e.id} className="border-b border-gray-50">
+                    <tr key={e.id} className="border-b border-line">
                       <td className="px-3 py-2">
-                        <p className="font-medium text-gray-900">{e.name}</p>
+                        <p className="font-medium text-ink">{e.name}</p>
                         {(e.department || e.email) && (
-                          <p className="text-xs text-gray-500">
+                          <p className="text-xs text-stone">
                             {[e.department, e.email]
                               .filter(Boolean)
                               .join(" · ")}
@@ -245,28 +245,28 @@ export function EarningsCoveragePanel({
                       <td
                         className={`px-3 py-2 tabular-nums ${
                           e.paidWeeks >= PAID_WEEKS_TARGET
-                            ? "text-emerald-700"
+                            ? "text-available"
                             : e.paidWeeks > 0
-                              ? "text-amber-700"
-                              : "text-red-700"
+                              ? "text-rest"
+                              : "text-short"
                         }`}
                       >
                         {e.paidWeeks}
                       </td>
-                      <td className="px-3 py-2 tabular-nums text-gray-600">
+                      <td className="px-3 py-2 tabular-nums text-slate">
                         {e.totalWeeks}
                       </td>
-                      <td className="px-3 py-2 text-gray-600">
+                      <td className="px-3 py-2 text-slate">
                         {e.lastWeekStartDate
                           ? new Date(e.lastWeekStartDate).toLocaleDateString(
                               "en-GB"
                             )
-                          : "—"}
+                          : "None yet"}
                       </td>
                       <td className="px-3 py-2">
                         <Link
                           href={`/team/${e.id}#earnings-history`}
-                          className="text-sm font-medium text-brand-600 hover:text-brand-700"
+                          className="text-sm font-medium text-brand hover:text-brand-pressed"
                         >
                           {e.hasAnyHistory ? "Manage" : "Add history"}
                         </Link>
@@ -279,7 +279,7 @@ export function EarningsCoveragePanel({
           </div>
 
           {filtered.length > PAGE_SIZE && (
-            <div className="flex flex-wrap items-center justify-between gap-2 text-sm text-gray-600">
+            <div className="flex flex-wrap items-center justify-between gap-2 text-sm text-slate">
               <p>
                 Showing {safePage * PAGE_SIZE + 1}–
                 {Math.min((safePage + 1) * PAGE_SIZE, filtered.length)} of{" "}

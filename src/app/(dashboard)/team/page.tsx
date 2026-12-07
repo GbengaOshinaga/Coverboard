@@ -371,13 +371,13 @@ export default function TeamPage() {
     <div className="space-y-6">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="text-xl font-bold text-gray-900 sm:text-2xl">Team</h1>
-          <p className="text-xs text-gray-500 sm:text-sm">
+          <h1 className="text-ink text-headline">Team</h1>
+          <p className="text-xs text-stone sm:text-sm">
             {members.filter((m) => m.isActive !== false).length} member
             {members.filter((m) => m.isActive !== false).length !== 1 ? "s" : ""} in your team
           </p>
           {canManage && (
-            <label className="mt-1 flex items-center gap-1.5 text-xs text-gray-500">
+            <label className="mt-1 flex items-center gap-1.5 text-xs text-stone">
               <input
                 type="checkbox"
                 checked={showFormer}
@@ -412,7 +412,7 @@ export default function TeamPage() {
 
       {regionsEnabled && regions.length > 0 && (
         <div className="flex flex-wrap items-center gap-2">
-          <label className="text-xs font-medium text-gray-500">Location</label>
+          <label className="text-xs font-medium text-stone">Location</label>
           <Select
             id="regionFilter"
             value={regionFilter}
@@ -433,13 +433,13 @@ export default function TeamPage() {
       )}
 
       {earningsFilter === "missing" && canManage && (
-        <div className="flex items-start gap-3 rounded-md border border-amber-200 bg-amber-50 px-4 py-3 text-sm">
-          <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-amber-600" />
-          <div className="flex-1 text-amber-900">
+        <div className="flex items-start gap-3 rounded-md border border-rest/25 bg-rest-wash px-4 py-3 text-sm">
+          <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-rest" />
+          <div className="flex-1 text-rest">
             <p className="font-medium">
               Showing UK employees with no earnings history
             </p>
-            <p className="mt-0.5 text-xs text-amber-700">
+            <p className="mt-0.5 text-xs text-rest">
               Open a profile and add earnings under{" "}
               <strong>Earnings history</strong>, or use bulk import.{" "}
               <Link
@@ -461,19 +461,19 @@ export default function TeamPage() {
       )}
 
       {justAdded && (
-        <div className="flex items-start gap-3 rounded-md border border-brand-200 bg-brand-50 px-4 py-3 text-sm">
-          <div className="flex-1 text-gray-900">
+        <div className="flex items-start gap-3 rounded-md border border-brand/25 bg-brand-wash px-4 py-3 text-sm">
+          <div className="flex-1 text-ink">
             <p className="font-medium">
               {justAdded.name} added
               {justAdded.locationName ? ` to ${justAdded.locationName}` : ""}.
             </p>
-            <p className="mt-0.5 text-xs text-gray-600">
+            <p className="mt-0.5 text-xs text-slate">
               {justAdded.locationName
                 ? "They won't count towards shift cover until they have a working pattern. "
                 : "They have no location yet, so they won't count towards cover. "}
               <Link
                 href={`/team/${justAdded.id}`}
-                className="font-medium text-brand-700 underline hover:no-underline"
+                className="font-medium text-brand-pressed underline hover:no-underline"
               >
                 {justAdded.locationName ? "Set their working pattern →" : "Open their profile →"}
               </Link>
@@ -482,7 +482,7 @@ export default function TeamPage() {
           <button
             type="button"
             onClick={() => setJustAdded(null)}
-            className="text-xs text-gray-500 hover:text-gray-700"
+            className="text-xs text-stone hover:text-slate"
             aria-label="Dismiss"
           >
             Dismiss
@@ -494,16 +494,16 @@ export default function TeamPage() {
         canManage &&
         unassignedOthersCount > 0 &&
         regions.length > 0 && (
-          <div className="flex items-start gap-3 rounded-md border border-amber-200 bg-amber-50 px-4 py-3 text-sm">
-            <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-amber-600" />
-            <div className="flex-1 text-amber-900">
+          <div className="flex items-start gap-3 rounded-md border border-rest/25 bg-rest-wash px-4 py-3 text-sm">
+            <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-rest" />
+            <div className="flex-1 text-rest">
               <p className="font-medium">
                 {unassignedOthersCount} team member
                 {unassignedOthersCount === 1 ? "" : "s"}{" "}
                 {unassignedOthersCount === 1 ? "has" : "have"} no location
                 assigned.
               </p>
-              <p className="mt-0.5 text-xs text-amber-700">
+              <p className="mt-0.5 text-xs text-rest">
                 Cover requirements only apply to members assigned to a location.
                 Assign them below or{" "}
                 <Link
@@ -521,10 +521,10 @@ export default function TeamPage() {
         canManage &&
         unassignedOnlySelf &&
         regions.length > 0 && (
-          <div className="rounded-md border border-gray-200 bg-gray-50 px-4 py-3 text-sm text-gray-700">
+          <div className="rounded-md border border-line bg-mist px-4 py-3 text-sm text-slate">
             <p>
-              You don&apos;t have a location assigned. That&apos;s fine for setup
-              — assign yourself on your card below only if you take leave and
+              You don&apos;t have a location assigned. That&apos;s fine for setup.
+              Assign yourself on your card below only if you take leave and
               want cover checks to apply to you.
             </p>
           </div>
@@ -537,7 +537,7 @@ export default function TeamPage() {
           ))}
         </div>
       ) : filteredMembers.length === 0 ? (
-        <div className="rounded-md border border-gray-100 bg-gray-50 px-4 py-8 text-center text-sm text-gray-500">
+        <div className="rounded-md border border-line bg-mist px-4 py-8 text-center text-sm text-stone">
           No team members match this filter.
         </div>
       ) : (
@@ -559,7 +559,7 @@ export default function TeamPage() {
       )}
 
       {showRightToWork && members.some(rtwAtRisk) && (
-        <div className="rounded-md border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-800">
+        <div className="rounded-md border border-rest/25 bg-rest-wash px-4 py-3 text-sm text-rest">
           <p>
             Compliance alert: some employees have no valid right-to-work check
             on record (not checked, or time-limited permission has expired).
@@ -639,7 +639,7 @@ export default function TeamPage() {
         onClose={() => (savingRegion ? null : setAssigningRegion(null))}
         title={
           assigningRegion
-            ? `Assign location — ${assigningRegion.name}`
+            ? `Assign location: ${assigningRegion.name}`
             : "Assign location"
         }
       >
@@ -651,7 +651,7 @@ export default function TeamPage() {
               value={pendingRegionId}
               onChange={(e) => setPendingRegionId(e.target.value)}
               options={[
-                { value: "", label: "— No location —" },
+                { value: "", label: "No location" },
                 ...regions
                   .filter((r) => r.isActive || r.id === assigningRegion.regionId)
                   .map((r) => ({
@@ -663,7 +663,7 @@ export default function TeamPage() {
             <div className="space-y-1">
               <label
                 htmlFor="regionNotes"
-                className="block text-sm font-medium text-gray-700"
+                className="block text-sm font-medium text-slate"
               >
                 Notes (optional)
               </label>
@@ -674,9 +674,9 @@ export default function TeamPage() {
                 onChange={(e) => setPendingRegionNotes(e.target.value)}
                 placeholder="Reason for change"
                 maxLength={500}
-                className="flex h-10 w-full rounded-md border border-gray-300 bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500"
+                className="flex h-10 w-full rounded-md border border-line bg-paper px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand"
               />
-              <p className="text-xs text-gray-500">
+              <p className="text-xs text-stone">
                 Recorded in the member&apos;s location history.
               </p>
             </div>

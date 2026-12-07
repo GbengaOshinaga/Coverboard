@@ -10,7 +10,7 @@ import { ukToday } from "@/lib/workPattern";
 export const runtime = "nodejs";
 export const maxDuration = 300;
 
-const STUB_NAME = "[deleted organization]";
+const STUB_NAME = "[deleted organisation]";
 const STUB_SLUG_PREFIX = "deleted-";
 
 async function executeDeletion(organizationId: string): Promise<{

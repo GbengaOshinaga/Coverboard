@@ -79,7 +79,7 @@ export async function POST(request: Request) {
   });
 
   if (!org) {
-    return NextResponse.json({ error: "Organization not found" }, { status: 404 });
+    return NextResponse.json({ error: "Organisation not found" }, { status: 404 });
   }
 
   // UK statutory rules follow the work country, as everywhere else.

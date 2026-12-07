@@ -32,20 +32,20 @@ export function IrregularHoursCalculator() {
   const accruedDays = dayLength > 0 ? accruedHours / dayLength : 0;
 
   const inputClass =
-    "w-full rounded-md border border-gray-300 px-3 py-2 text-sm focus:border-brand-500 focus:outline-none focus:ring-1 focus:ring-brand-500";
-  const labelClass = "block text-sm font-medium text-gray-700";
+    "w-full rounded-md border border-flax px-3 py-2 text-sm focus:border-brand focus:outline-none focus:ring-1 focus:ring-brand";
+  const labelClass = "block text-sm font-medium text-slate";
 
   return (
-    <div className="rounded-lg border border-gray-200 bg-white p-5 sm:p-6">
+    <div className="rounded-lg border border-flax bg-paper p-5 sm:p-6">
       {/* Mode toggle */}
-      <div className="mb-5 inline-flex rounded-lg bg-gray-100 p-1 text-sm">
+      <div className="mb-5 inline-flex rounded-lg bg-mist p-1 text-sm">
         <button
           type="button"
           onClick={() => setMode("weekly")}
           className={`rounded-md px-3 py-1.5 font-medium transition ${
             mode === "weekly"
-              ? "bg-white text-gray-900 shadow-sm"
-              : "text-gray-500 hover:text-gray-700"
+              ? "bg-paper text-ink "
+              : "text-stone hover:text-slate"
           }`}
         >
           Estimate for a year
@@ -55,8 +55,8 @@ export function IrregularHoursCalculator() {
           onClick={() => setMode("total")}
           className={`rounded-md px-3 py-1.5 font-medium transition ${
             mode === "total"
-              ? "bg-white text-gray-900 shadow-sm"
-              : "text-gray-500 hover:text-gray-700"
+              ? "bg-paper text-ink "
+              : "text-stone hover:text-slate"
           }`}
         >
           From total hours worked
@@ -130,7 +130,7 @@ export function IrregularHoursCalculator() {
             onChange={(e) => setAvgDay(e.target.value)}
             className={inputClass}
           />
-          <p className="text-xs text-gray-400">
+          <p className="text-xs text-stone">
             Only used to show the rough days equivalent. Holiday legally accrues
             in hours.
           </p>
@@ -138,18 +138,18 @@ export function IrregularHoursCalculator() {
       </div>
 
       {/* Result */}
-      <div className="mt-6 rounded-lg border border-brand-100 bg-brand-50 p-5">
-        <p className="text-sm font-medium text-gray-600">Holiday accrued</p>
-        <p className="mt-1 text-3xl font-bold text-gray-900">
+      <div className="mt-6 rounded-lg border border-brand/25 bg-brand-wash p-5">
+        <p className="text-sm font-medium text-slate">Holiday accrued</p>
+        <p className="mt-1 text-3xl font-semibold text-ink">
           {accruedHours.toFixed(1)}{" "}
-          <span className="text-lg font-semibold text-gray-500">hours</span>
+          <span className="text-lg font-semibold text-stone">hours</span>
         </p>
         {dayLength > 0 && (
-          <p className="mt-1 text-sm text-gray-600">
+          <p className="mt-1 text-sm text-slate">
             ≈ {accruedDays.toFixed(1)} days at {dayLength}h per day
           </p>
         )}
-        <p className="mt-3 border-t border-brand-100 pt-3 text-xs leading-relaxed text-gray-600">
+        <p className="mt-3 border-t border-brand/25 pt-3 text-xs leading-relaxed text-slate">
           {RATE_PCT}% × {hoursWorked.toLocaleString("en-GB")} hours worked ={" "}
           {accruedHours.toFixed(1)} hours.{" "}
           {mode === "weekly" && (
@@ -159,11 +159,11 @@ export function IrregularHoursCalculator() {
             </>
           )}
           For irregular-hours workers this accrual already includes bank
-          holidays — there is no separate bank-holiday entitlement on top.
+          holidays. There is no separate bank-holiday entitlement on top.
         </p>
       </div>
 
-      <p className="mt-4 text-xs leading-relaxed text-gray-400">
+      <p className="mt-4 text-xs leading-relaxed text-stone">
         General information, not legal advice. Figures use the statutory 12.07%
         method for leave years beginning on or after 1 April 2024 and assume the
         statutory minimum (5.6 weeks). Your contract may be more generous.

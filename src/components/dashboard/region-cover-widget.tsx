@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { prisma } from "@/lib/prisma";
 import { computeDailyCover } from "@/lib/regionCover";
+import { coverSummary, mayBeShort } from "@/lib/cover-summary";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { MapPin, ShieldCheck, AlertTriangle } from "lucide-react";
 
@@ -23,6 +24,8 @@ type RegionCoverRow = {
   }>;
   /** Shift locations only: active members with no current working pattern. */
   withoutPattern: number;
+  /** Nobody there has a working pattern, so shifts can't be counted yet. */
+  notSetUp: boolean;
 };
 
 /**
@@ -31,10 +34,10 @@ type RegionCoverRow = {
  */
 function CoverSetupPrompt() {
   return (
-    <Card className="border-brand-100 bg-brand-50/40">
+    <Card className="border-brand/25 bg-brand-wash/40">
       <CardHeader>
         <CardTitle className="flex items-center gap-2">
-          <ShieldCheck className="h-5 w-5 text-brand-500" />
+          <ShieldCheck className="h-5 w-5 text-brand" />
           Set up cover
         </CardTitle>
         <CardDescription>
@@ -45,7 +48,7 @@ function CoverSetupPrompt() {
       <CardContent>
         <Link
           href="/settings/regions"
-          className="inline-flex items-center gap-1.5 rounded-md bg-brand-600 px-4 py-2 text-sm font-medium text-white hover:bg-brand-700"
+          className="inline-flex items-center gap-1.5 rounded-md bg-brand px-5 py-3 text-sm font-semibold text-white hover:bg-brand-pressed"
         >
           <MapPin className="h-4 w-4" />
           Set minimum cover
@@ -120,8 +123,12 @@ export async function RegionCoverWidget({
               },
             })
           : 0;
+      const people =
+        withoutPattern > 0 ? await prisma.user.count({ where: { regionId: r.id, isActive: true } }) : 0;
+      const notSetUp = withoutPattern > 0 && withoutPattern === people;
       return {
         id: r.id,
+        notSetUp,
         name: r.name,
         color: r.color,
         withoutPattern,
@@ -135,26 +142,17 @@ export async function RegionCoverWidget({
     })
   );
 
-  const breachCount = rows.filter(
-    (r) => !r.coverNotRequired && !r.ok
-  ).length;
-  const noCoverToday = rows.every((r) => r.coverNotRequired);
-
   return (
     <Card>
       <CardHeader>
         <div className="flex items-start justify-between gap-3">
           <div>
             <CardTitle className="flex items-center gap-2">
-              <MapPin className="h-5 w-5 text-brand-500" />
+              <MapPin className="h-5 w-5 text-brand" />
               Cover today
             </CardTitle>
             <CardDescription>
-              {noCoverToday
-                ? "None of your locations require cover today."
-                : breachCount > 0
-                ? `${breachCount} location${breachCount === 1 ? "" : "s"} below minimum cover.`
-                : "All locations meeting minimum cover."}
+              {coverSummary(rows, showCoverCandidates)}
             </CardDescription>
           </div>
         </div>
@@ -164,7 +162,11 @@ export async function RegionCoverWidget({
           {rows.map((r) => (
             <li
               key={r.id}
-              className="flex items-start justify-between gap-3 rounded-md border border-gray-100 px-3 py-2"
+              className={`flex items-start justify-between gap-3 rounded-lg border border-line p-4 ${
+                r.ok || r.coverNotRequired || r.notSetUp
+                  ? ""
+                  : `border-l-[3px] ${mayBeShort(r) ? "border-l-rest" : "border-l-short"}`
+              }`}
             >
               <div className="flex min-w-0 items-start gap-2">
                 <span
@@ -174,7 +176,7 @@ export async function RegionCoverWidget({
                 <div className="min-w-0">
                   <Link
                     href={`/team`}
-                    className="text-sm font-medium text-gray-900 hover:text-brand-600"
+                    className="text-sm font-medium text-ink hover:text-brand"
                   >
                     {r.name}
                   </Link>
@@ -183,22 +185,26 @@ export async function RegionCoverWidget({
                       {r.shifts.map((s) => (
                         <span
                           key={s.id}
-                          className={`rounded px-1.5 py-0.5 text-[11px] font-medium ${
-                            s.available >= s.required
-                              ? "bg-gray-50 text-gray-600"
-                              : "bg-amber-50 text-amber-800"
+                          className={`rounded-full px-2 py-0.5 text-xs font-medium ${
+                            r.notSetUp
+                              ? "bg-mist text-slate"
+                              : s.available >= s.required
+                                ? "bg-available-wash text-available"
+                                : mayBeShort(r)
+                                  ? "bg-rest-wash text-rest"
+                                  : "bg-short-wash text-short"
                           }`}
                         >
-                          {s.name} {s.available}/{s.required}
+                          {r.notSetUp ? `${s.name}: needs ${s.required}` : `${s.name} ${s.available}/${s.required}`}
                         </span>
                       ))}
                     </div>
                   )}
                   {showCoverCandidates && r.withoutPattern > 0 && (
-                    <p className="mt-0.5 text-xs text-amber-800">
-                      {r.withoutPattern} {r.withoutPattern === 1 ? "person has" : "people have"} no
-                      working pattern, so they don&apos;t count
-                      towards shifts.{" "}
+                    <p className="mt-0.5 text-xs text-rest">
+                      {r.notSetUp
+                        ? "No one here has a working pattern yet, so we can't tell who's on shift."
+                        : `${r.withoutPattern} ${r.withoutPattern === 1 ? "person has" : "people have"} no working pattern, so they don't count towards shifts.`}{" "}
                       <Link href="/team" className="font-medium underline hover:no-underline">
                         Set patterns
                       </Link>
@@ -207,17 +213,17 @@ export async function RegionCoverWidget({
                   {r.shifts
                     .filter((s) => s.coverCandidates.length > 0)
                     .map((s) => (
-                      <p key={s.id} className="mt-0.5 text-xs text-emerald-700">
+                      <p key={s.id} className="mt-0.5 text-xs text-available">
                         Could cover {s.name}:{" "}
                         {s.coverCandidates.map((m) => m.name).join(", ")}
                       </p>
                     ))}
                   {r.staffOff.length > 0 ? (
-                    <p className="mt-0.5 text-xs text-gray-500">
+                    <p className="mt-0.5 text-xs text-stone">
                       Off: {r.staffOff.map((s) => s.name).join(", ")}
                     </p>
                   ) : (
-                    <p className="mt-0.5 text-xs text-gray-400">
+                    <p className="mt-0.5 text-xs text-stone">
                       No one off today
                     </p>
                   )}
@@ -225,14 +231,18 @@ export async function RegionCoverWidget({
               </div>
               <div className="shrink-0 text-right">
                 {r.coverNotRequired ? (
-                  <span className="text-xs text-gray-400">—</span>
+                  <span className="text-xs text-stone">No cover needed</span>
+                ) : r.notSetUp ? (
+                  <span className="rounded-full bg-rest-wash px-2 py-0.5 text-xs font-medium text-rest">Not set up</span>
                 ) : r.ok ? (
-                  <span className="inline-flex items-center gap-1 rounded bg-emerald-50 px-2 py-0.5 text-[11px] font-medium text-emerald-700">
+                  <span className="inline-flex items-center gap-1 rounded-full bg-available-wash px-2 py-0.5 text-xs font-medium text-available">
                     <ShieldCheck className="h-3 w-3" />
                     {r.available}/{r.minCover}
                   </span>
+                ) : mayBeShort(r) ? (
+                  <span className="rounded-full bg-rest-wash px-2 py-0.5 text-xs font-medium text-rest">May be short</span>
                 ) : (
-                  <span className="inline-flex items-center gap-1 rounded bg-amber-50 px-2 py-0.5 text-[11px] font-medium text-amber-800">
+                  <span className="inline-flex items-center gap-1 rounded-full bg-short-wash px-2 py-0.5 text-xs font-medium tabular-nums text-short">
                     <AlertTriangle className="h-3 w-3" />
                     {r.available}/{r.minCover}
                   </span>

@@ -47,7 +47,7 @@ test("a leave colour that isn't a plain hex colour can't break out of the style 
     unsubscribeUrl: "https://app.example/unsubscribe",
   });
   assert.equal(html.includes("evil.example"), false);
-  assert.ok(html.includes("#6b7280"));
+  assert.ok(html.includes("#6A6A64"));
 });
 
 test("leave a manager recorded says so, rather than 'your request was approved'", () => {
@@ -76,7 +76,7 @@ test("right-to-work recheck email lists expired first and escapes names", () => 
     ],
     reportUrl: "https://app.example/reports?tab=right-to-work",
   });
-  assert.equal(subject, "1 right-to-work check expired — Care Home");
+  assert.equal(subject, "1 right-to-work check expired: Care Home");
   assert.ok(html.includes("Eve &lt;b&gt;"));
   assert.ok(html.includes("Permission expired 1 Oct 2026: recheck now"));
   assert.ok(html.includes("Recheck before 20 Nov 2026"));

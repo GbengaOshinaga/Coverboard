@@ -26,9 +26,9 @@ export function DeletionScheduledBanner({
   const isImminent = typeof daysLeft === "number" && daysLeft <= 7;
 
   const bg = isImminent
-    ? "bg-red-50 border-red-200 text-red-900"
-    : "bg-red-50/70 border-red-200 text-red-900";
-  const linkCls = "text-red-800 hover:text-red-950";
+    ? "bg-short-wash border-short/25 text-short"
+    : "bg-short-wash/70 border-short/25 text-short";
+  const linkCls = "text-short hover:text-short";
 
   const dateLabel = DATE_FMT.format(deletionScheduledFor);
   const daysLabel =

@@ -113,22 +113,22 @@ function SignupInner() {
   }
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-gray-50 p-4">
+    <div className="flex min-h-screen items-center justify-center bg-linen p-4">
       <div className="w-full max-w-md space-y-6">
         <div className="text-center">
-          <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-xl bg-brand-600 text-white font-bold text-lg">
+          <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-xl bg-brand text-white font-semibold text-lg">
             CB
           </div>
-          <h1 className="mt-4 text-2xl font-bold text-gray-900">
+          <h1 className="mt-4 text-ink text-headline">
             Start managing your team&apos;s leave
           </h1>
-          <p className="mt-1 text-sm text-gray-500">
+          <p className="mt-1 text-sm text-stone">
             {plan === "free"
               ? `Free for up to 5 employees. No card required. Or choose a paid plan below to try everything free for ${TRIAL_DAYS} days.`
               : `${TRIAL_DAYS}-day free trial with everything included. No card required.`}
           </p>
           {plan !== "free" && (
-            <p className="mt-1 text-xs text-gray-400">
+            <p className="mt-1 text-xs text-stone">
               If you don&apos;t subscribe, all data is permanently deleted within
               30 days.
             </p>
@@ -139,7 +139,7 @@ function SignupInner() {
           <CardHeader>
             <CardTitle>Create your team</CardTitle>
             <CardDescription>
-              We&apos;ll set up your organization and make you the admin
+              We&apos;ll set up your organisation and make you the admin
             </CardDescription>
           </CardHeader>
           <CardContent>
@@ -150,19 +150,19 @@ function SignupInner() {
                 disabled={loading}
               />
               <div className="flex items-center gap-3">
-                <div className="h-px flex-1 bg-gray-200" />
-                <span className="text-xs text-gray-400">or</span>
-                <div className="h-px flex-1 bg-gray-200" />
+                <div className="h-px flex-1 bg-sand" />
+                <span className="text-xs text-stone">or</span>
+                <div className="h-px flex-1 bg-sand" />
               </div>
             </div>
             <form onSubmit={handleSubmit} className="space-y-4">
               {error && (
-                <div className="rounded-md bg-red-50 p-3 text-sm text-red-700">
+                <div className="rounded-md bg-short-wash p-3 text-sm text-short">
                   {error}
                 </div>
               )}
               <div>
-                <label className="mb-2 block text-sm font-medium text-gray-700">
+                <label className="mb-2 block text-sm font-medium text-slate">
                   Choose a plan
                 </label>
                 <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
@@ -171,7 +171,6 @@ function SignupInner() {
                       (t) => t.name === PLAN_TIER_NAMES[k]
                     );
                     const selected = plan === k;
-                    const isFreeTier = k === "free";
                     return (
                       <button
                         type="button"
@@ -179,24 +178,24 @@ function SignupInner() {
                         onClick={() => setPlan(k)}
                         className={`rounded-lg border p-3 text-left transition-colors ${
                           selected
-                            ? "border-brand-600 bg-brand-50 ring-2 ring-brand-600"
-                            : "border-gray-200 bg-white hover:bg-gray-50"
+                            ? "border-brand bg-brand-wash ring-2 ring-brand"
+                            : "border-flax bg-paper hover:bg-mist"
                         }`}
                       >
-                        <div className="text-sm font-semibold text-gray-900">
+                        <div className="text-sm font-semibold text-ink">
                           {PLAN_TIER_NAMES[k]}
                         </div>
-                        <div className="text-xs text-gray-500">
-                          {isFreeTier ? "Free" : `£${tier?.price_monthly}/month`}
+                        <div className="text-xs text-stone">
+                          £{tier?.price_monthly}/month
                         </div>
-                        <div className="mt-0.5 text-[11px] text-gray-400">
-                          {tier?.headcount}
+                        <div className="mt-0.5 text-xs text-stone">
+                          {tier?.headcount.replace("employees", "staff")}
                         </div>
                       </button>
                     );
                   })}
                 </div>
-                <p className="mt-2 text-xs text-gray-400">
+                <p className="mt-2 text-xs text-stone">
                   {plan === "free"
                     ? `Upgrade any time from Settings → Billing. Paid plans start with a ${TRIAL_DAYS}-day free trial.`
                     : `You can change this later. Nothing charged during the ${TRIAL_DAYS}-day trial.`
@@ -213,8 +212,8 @@ function SignupInner() {
                 onChange={(e) => setOrgName(e.target.value)}
                 required
               />
-              <div className="border-t border-gray-100 pt-4">
-                <p className="mb-3 text-xs font-medium text-gray-500 uppercase tracking-wide">
+              <div className="border-t border-flax pt-4">
+                <p className="mb-3 text-xs font-medium text-stone">
                   Your account
                 </p>
                 <div className="space-y-4">
@@ -257,12 +256,12 @@ function SignupInner() {
                   ? "Get started"
                   : `Start ${TRIAL_DAYS}-day free trial`}
               </Button>
-              <p className="text-center text-xs text-gray-500">
+              <p className="text-center text-xs text-stone">
                 By creating an account you agree to our{" "}
                 <Link
                   href="/terms"
                   target="_blank"
-                  className="font-medium text-brand-600 hover:underline"
+                  className="font-medium text-brand-pressed hover:underline"
                 >
                   Terms of Service
                 </Link>{" "}
@@ -270,18 +269,18 @@ function SignupInner() {
                 <Link
                   href="/privacy"
                   target="_blank"
-                  className="font-medium text-brand-600 hover:underline"
+                  className="font-medium text-brand-pressed hover:underline"
                 >
                   Privacy Policy
                 </Link>
                 .
               </p>
             </form>
-            <div className="mt-4 text-center text-sm text-gray-500">
+            <div className="mt-4 text-center text-sm text-stone">
               Already have an account?{" "}
               <Link
                 href="/login"
-                className="font-medium text-brand-600 hover:text-brand-500"
+                className="font-medium text-brand-pressed hover:underline"
               >
                 Sign in
               </Link>

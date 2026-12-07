@@ -42,7 +42,7 @@ export function normalizeEmploymentType(
 }
 
 export function formatEmploymentType(value: string | null | undefined): string {
-  return isEmploymentType(value) ? EMPLOYMENT_TYPE_LABELS[value] : value ?? "—";
+  return isEmploymentType(value) ? EMPLOYMENT_TYPE_LABELS[value] : value ?? "Not set";
 }
 
 export function isHoursAveragedEmploymentType(

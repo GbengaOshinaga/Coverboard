@@ -76,16 +76,16 @@ export default function IrregularHoursHolidayCalculatorPage() {
       />
 
       <nav className="text-sm">
-        <Link href="/tools" className="text-brand-600 hover:underline">
+        <Link href="/tools" className="text-brand-pressed hover:underline">
           &larr; All tools
         </Link>
       </nav>
 
-      <header className="space-y-3 border-b border-gray-200 pb-6">
-        <h1 className="text-3xl font-bold leading-tight text-gray-900">
+      <header className="space-y-3 border-b border-flax pb-6">
+        <h1 className="text-ink text-display-md">
           Irregular hours &amp; zero-hours holiday calculator
         </h1>
-        <p className="text-base leading-relaxed text-gray-600">
+        <p className="text-base leading-relaxed text-slate">
           Work out holiday entitlement for irregular-hours, zero-hours and
           part-year workers using the UK statutory <strong>12.07%</strong>{" "}
           accrual method introduced for leave years from 1 April 2024.
@@ -94,7 +94,7 @@ export default function IrregularHoursHolidayCalculatorPage() {
 
       <IrregularHoursCalculator />
 
-      <section className="prose prose-gray max-w-none prose-a:text-brand-600">
+      <section className="prose prose-gray max-w-none prose-a:text-brand-pressed">
         <h2>How the 12.07% method works</h2>
         <p>
           A full-time worker gets 5.6 weeks of statutory holiday a year. For
@@ -140,18 +140,18 @@ export default function IrregularHoursHolidayCalculatorPage() {
         </ul>
       </section>
 
-      <aside className="rounded-lg border border-brand-100 bg-brand-50 p-6">
-        <h2 className="text-lg font-semibold text-gray-900">
+      <aside className="rounded-lg border border-brand/25 bg-brand-wash p-6">
+        <h2 className="text-lg font-semibold text-ink">
           Stop calculating this by hand
         </h2>
-        <p className="mt-1 text-sm leading-relaxed text-gray-700">
+        <p className="mt-1 text-sm leading-relaxed text-slate">
           Coverboard tracks holiday for zero-hours and irregular-hours staff
-          automatically — accruing at 12.07% from the hours you log, using the
+          automatically, accruing at 12.07% from the hours you log, using the
           exact method behind this calculator.
         </p>
         <Link
           href="/signup"
-          className="mt-4 inline-block rounded-md bg-brand-600 px-4 py-2 text-sm font-medium text-white hover:bg-brand-700"
+          className="mt-4 inline-block rounded-md bg-brand px-5 py-3 text-sm font-semibold text-white hover:bg-brand-pressed"
         >
           Start free
         </Link>

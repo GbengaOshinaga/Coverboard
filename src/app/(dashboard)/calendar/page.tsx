@@ -4,6 +4,7 @@ import { useState, useEffect, useCallback, useMemo } from "react";
 import { addMonths, subMonths, addWeeks, subWeeks, format, endOfDay } from "date-fns";
 import { useSession } from "next-auth/react";
 import { MonthView, calendarRange } from "@/components/calendar/month-view";
+import { leaveColorKey } from "@/lib/leave-colors";
 import { AWAY_LEAVE_TYPE, canSeeLeaveReasons } from "@/lib/leave-privacy";
 import { Card, CardContent } from "@/components/ui/card";
 import { CalendarSkeleton } from "@/components/ui/skeleton";
@@ -188,21 +189,21 @@ export default function CalendarPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-xl font-bold text-gray-900 sm:text-2xl">Team Calendar</h1>
-        <p className="text-sm text-gray-500">
+        <h1 className="text-ink text-headline">Team calendar</h1>
+        <p className="text-sm text-stone">
           Team absences, cover shifts and public holidays at a glance
         </p>
       </div>
 
-      <div className="inline-flex rounded-md border border-gray-300 bg-white p-0.5" role="group" aria-label="Calendar view">
+      <div className="inline-flex rounded-md border border-line bg-paper p-0.5" role="group" aria-label="Calendar view">
         {(["month", "week"] as const).map((v) => (
           <button
             key={v}
             type="button"
             aria-pressed={view === v}
             onClick={() => chooseView(v)}
-            className={`rounded px-3 py-1 text-sm font-medium ${
-              view === v ? "bg-brand-600 text-white" : "text-gray-600 hover:bg-gray-50"
+            className={`min-h-10 rounded-sm px-4 text-sm font-medium ${
+              view === v ? "bg-brand-wash text-brand-pressed" : "text-slate hover:bg-mist"
             }`}
           >
             {v === "month" ? "Month" : "Week"}
@@ -212,7 +213,7 @@ export default function CalendarPage() {
 
       {regionsEnabled && (
         <div className="flex flex-wrap items-center gap-2">
-          <label className="text-xs font-medium text-gray-500">Location</label>
+          <label className="text-xs font-medium text-stone">Location</label>
           <Select
             id="calendarRegionFilter"
             value={regionFilter}
@@ -227,7 +228,7 @@ export default function CalendarPage() {
             ]}
           />
           {regionFilter !== "ALL" && regionFilter !== "UNASSIGNED" && (
-            <span className="text-xs text-gray-500">
+            <span className="text-xs text-stone">
               Cover indicators show whether minimum cover is met on each day the location requires it.
             </span>
           )}
@@ -253,9 +254,9 @@ export default function CalendarPage() {
         </CardContent>
       </Card>
 
-      {/* Legend */}
-      <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-gray-500">
-        <span className="font-medium">Legend:</span>
+      {/* Key */}
+      <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-slate">
+        <span className="font-medium">Key:</span>
         {seesColleaguesAsAway && (
           <div className="flex items-center gap-1.5">
             <div className="h-2.5 w-2.5 rounded-full" style={{ backgroundColor: AWAY_LEAVE_TYPE.color }} />
@@ -263,43 +264,33 @@ export default function CalendarPage() {
           </div>
         )}
         <div className="flex items-center gap-1.5">
-          <div className="h-2.5 w-2.5 rounded-sm border border-emerald-400 bg-emerald-50" />
+          <div className="h-2.5 w-2.5 rounded bg-available" />
           Cover shift
         </div>
         <div className="flex items-center gap-1.5">
-          <div className="h-2.5 w-4 rounded-sm border border-gray-400 bg-white" />
+          <div className="h-2.5 w-4 rounded-sm border border-pebble bg-paper" />
           Your request, waiting for approval
         </div>
+        {leaveColorKey(filteredLeaves.map((l) => l.leaveType)).map((k) => (
+          <div key={k.label} className="flex items-center gap-1.5">
+            <div className="h-2.5 w-2.5 rounded-full" style={{ backgroundColor: k.color }} />
+            {k.label}
+          </div>
+        ))}
         <div className="flex items-center gap-1.5">
-          <div className="h-2.5 w-2.5 rounded-full bg-[#3b82f6]" />
-          Annual
-        </div>
-        <div className="flex items-center gap-1.5">
-          <div className="h-2.5 w-2.5 rounded-full bg-[#ef4444]" />
-          Sick
-        </div>
-        <div className="flex items-center gap-1.5">
-          <div className="h-2.5 w-2.5 rounded-full bg-[#8b5cf6]" />
-          Parental
-        </div>
-        <div className="flex items-center gap-1.5">
-          <div className="h-2.5 w-2.5 rounded-full bg-[#f59e0b]" />
-          Compassionate
-        </div>
-        <div className="flex items-center gap-1.5">
-          <div className="h-2.5 w-6 rounded bg-amber-100" />
-          Public Holiday
+          <div className="h-2.5 w-6 rounded bg-sand" />
+          Public holiday
         </div>
         {regionsEnabled &&
           regionFilter !== "ALL" &&
           regionFilter !== "UNASSIGNED" && (
             <>
               <div className="flex items-center gap-1.5">
-                <div className="h-2 w-2 rounded-full bg-emerald-500" />
+                <div className="h-2 w-2 rounded-full bg-available" />
                 Cover OK
               </div>
               <div className="flex items-center gap-1.5">
-                <div className="h-2 w-2 rounded-full bg-red-500" />
+                <div className="h-2 w-2 rounded-full bg-short" />
                 Below minimum
               </div>
             </>

@@ -70,7 +70,7 @@ export function WorkingTimeOptOutCard({
         </CardDescription>
       </CardHeader>
       <CardContent className="space-y-3">
-        <p className="text-sm text-gray-700">
+        <p className="text-sm text-slate">
           {optOutFrom
             ? `${inForce ? "Opted out" : "Opt-out not in force"}: signed ${fmt(optOutFrom)}${
                 optOutUntil ? `, until ${fmt(optOutUntil)}` : ", no end date"
@@ -78,7 +78,7 @@ export function WorkingTimeOptOutCard({
             : "No opt-out recorded: the 48-hour average applies."}
         </p>
         {editing ? (
-          <div className="space-y-3 rounded-md border border-gray-200 bg-gray-50 p-3">
+          <div className="space-y-3 rounded-md border border-line bg-mist p-3">
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
               <Input id="optOutFrom" label="Signed on" type="date" value={from} onChange={(e) => setFrom(e.target.value)} />
               <Input

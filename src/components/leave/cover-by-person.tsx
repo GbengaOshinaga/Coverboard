@@ -139,13 +139,13 @@ export function CoverByPerson({
     const offer = offers.get(k);
     if (offer?.status === "PENDING") {
       return (
-        <span className="flex shrink-0 items-center gap-2 text-[11px]">
-          <span className="rounded bg-amber-50 px-1.5 py-0.5 font-medium text-amber-800">Asked</span>
+        <span className="flex shrink-0 items-center gap-2 text-xs">
+          <span className="rounded-full bg-pending-wash px-2 py-0.5 font-medium text-pending">Asked</span>
           <button
             type="button"
             onClick={() => withdraw(shiftId, date, userId, offer.id)}
             disabled={busy === k}
-            className="text-gray-500 hover:text-gray-800"
+            className="text-stone hover:text-slate"
           >
             Withdraw
           </button>
@@ -154,15 +154,15 @@ export function CoverByPerson({
     }
     if (offer?.status === "ACCEPTED") {
       return (
-        <span className="flex shrink-0 items-center gap-2 text-[11px]">
-          <span className="rounded bg-emerald-50 px-1.5 py-0.5 font-medium text-emerald-700">Covering</span>
+        <span className="flex shrink-0 items-center gap-2 text-xs">
+          <span className="rounded-full bg-available-wash px-2 py-0.5 font-medium text-available">Covering</span>
           <button
             type="button"
             onClick={() =>
               confirmPull === offer.id ? withdraw(shiftId, date, userId, offer.id) : setConfirmPull(offer.id)
             }
             disabled={busy === k}
-            className={confirmPull === offer.id ? "font-medium text-red-700" : "text-gray-500 hover:text-gray-800"}
+            className={confirmPull === offer.id ? "font-medium text-short" : "text-stone hover:text-slate"}
           >
             {confirmPull === offer.id ? "Take them off? (emails them)" : "Withdraw"}
           </button>
@@ -170,7 +170,7 @@ export function CoverByPerson({
       );
     }
     if (offer?.status === "DECLINED") {
-      return <span className="shrink-0 rounded bg-gray-50 px-1.5 py-0.5 text-[11px] font-medium text-gray-500">Declined</span>;
+      return <span className="shrink-0 rounded-full bg-mist px-2 py-0.5 text-xs font-medium text-stone">Declined</span>;
     }
     if (!shiftId) return null;
     return (
@@ -178,7 +178,7 @@ export function CoverByPerson({
         type="button"
         onClick={() => askOne(shiftId, date, userId)}
         disabled={busy !== null}
-        className="shrink-0 rounded-md border border-brand-600 px-2 py-0.5 text-xs font-medium text-brand-700 hover:bg-brand-50 disabled:opacity-50"
+        className="shrink-0 min-h-10 rounded-md border border-line bg-paper px-3.5 text-sm font-semibold text-ink hover:bg-mist disabled:bg-mist disabled:text-pebble [@media(pointer:coarse)]:min-h-11"
       >
         {busy === k ? "Asking…" : "Ask"}
       </button>
@@ -186,14 +186,12 @@ export function CoverByPerson({
   }
 
   return (
-    <div className="space-y-2.5 text-gray-900">
+    <div className="space-y-2.5 text-ink">
       <ul className="flex flex-wrap gap-1.5">
         {grouped.shifts.map((s) => (
           <li
             key={`${s.date}:${s.shiftId ?? ""}`}
-            className={`rounded px-1.5 py-0.5 text-[11px] font-medium ${
-              s.noOneFree ? "bg-red-50 text-red-700" : "bg-white text-amber-900 ring-1 ring-amber-200"
-            }`}
+            className="rounded-full bg-short-wash px-2 py-0.5 text-caption tabular-nums text-short"
             title={s.noOneFree ? "No one is free to cover this shift" : undefined}
           >
             {formatDay(s.date)}
@@ -204,9 +202,9 @@ export function CoverByPerson({
       </ul>
 
       {grouped.people.length > 0 && (
-        <div className="rounded-md border border-gray-200 bg-white px-2.5 py-1">
-          <p className="pt-1 text-[11px] font-medium uppercase tracking-wide text-gray-500">Could cover</p>
-          <ul className="divide-y divide-gray-100">
+        <div className="rounded-md border border-line bg-paper px-2.5 py-1">
+          <p className="pt-1 text-xs font-medium text-stone">Could cover</p>
+          <ul className="divide-y divide-line">
             {grouped.people.map((p) => {
               const askable = p.options.filter((o) => o.shiftId && !offers.has(keyOf(o.shiftId, o.date, p.id)));
               return (
@@ -214,7 +212,7 @@ export function CoverByPerson({
                   <div className="flex items-center justify-between gap-3">
                     <p className="text-sm">
                       <span className="font-medium">{p.name}</span>
-                      <span className="text-xs text-gray-500">
+                      <span className="text-xs text-stone">
                         {p.employmentType && CONTRACT_LABELS[p.employmentType] ? ` · ${CONTRACT_LABELS[p.employmentType]}` : ""}
                         {` · could cover ${plural(p.options.length, "shift")}`}
                       </span>
@@ -224,7 +222,7 @@ export function CoverByPerson({
                         type="button"
                         onClick={() => askAll(p.id)}
                         disabled={busy !== null}
-                        className="shrink-0 rounded-md bg-brand-600 px-2 py-0.5 text-xs font-medium text-white hover:bg-brand-700 disabled:opacity-50"
+                        className="shrink-0 min-h-10 rounded-md bg-brand px-3.5 text-sm font-semibold text-white hover:bg-brand-pressed disabled:bg-sand disabled:text-pebble [@media(pointer:coarse)]:min-h-11"
                       >
                         {busy === `all:${p.id}` ? "Asking…" : `Ask for all ${askable.length}`}
                       </button>
@@ -232,16 +230,16 @@ export function CoverByPerson({
                   </div>
                   <ul className="mt-1 space-y-1">
                     {p.options.map((o) => (
-                      <li key={`${o.date}:${o.shiftId}`} className="flex items-center justify-between gap-3 text-xs text-gray-600">
+                      <li key={`${o.date}:${o.shiftId}`} className="flex items-center justify-between gap-3 text-xs text-slate">
                         <span>
                           {formatDay(o.date)}
                           {o.shiftName ? ` · ${o.shiftName}` : ""}
-                          <span className="text-gray-400">
+                          <span className="text-stone">
                             {" · "}
                             {o.weekHours === 0 ? "no shifts that week" : `${o.weekHours}h that week`}
                           </span>
                           {o.hoursIfCovered !== undefined && (
-                            <span className="block font-medium text-amber-700">
+                            <span className="block font-medium text-rest">
                               {over48Label(o.hoursIfCovered)}
                             </span>
                           )}
@@ -254,24 +252,24 @@ export function CoverByPerson({
               );
             })}
           </ul>
-          <p className="pb-1 text-[11px] text-gray-500">
+          <p className="pb-1 text-xs text-stone">
             Ask sends a request to accept or decline. The first to accept a shift takes it.
           </p>
         </div>
       )}
 
       {grouped.ruledOut.length > 0 && (
-        <div className="rounded-md border border-gray-200 bg-white px-2.5 py-1.5">
-          <p className="text-[11px] font-medium uppercase tracking-wide text-gray-500">Can&apos;t cover</p>
-          <ul className="mt-0.5 space-y-0.5 text-xs text-gray-600">
+        <div className="rounded-md border border-line bg-paper px-2.5 py-1.5">
+          <p className="text-xs font-medium text-stone">Can&apos;t cover</p>
+          <ul className="mt-0.5 space-y-0.5 text-xs text-slate">
             {grouped.ruledOut.map((p) => {
-              // Someone free for other shifts isn't "out" — just not for these.
+              // Someone free for other shifts isn't "out", just not for these.
               const partly = canCoverSome.has(p.id);
               const other = partly ? "the other " : "";
               return (
                 <li key={p.id}>
-                  <span className={partly ? "text-gray-700" : "text-gray-400 line-through"}>{p.name}</span>
-                  {" — "}
+                  <span className={partly ? "text-slate" : "text-stone line-through"}>{p.name}</span>
+                  {": "}
                   {[
                     p.coverShifts > 0
                       ? `already covering a nearby shift, so not ${other}${plural(p.coverShifts, "shift")}`
@@ -290,7 +288,7 @@ export function CoverByPerson({
         </div>
       )}
 
-      {error && <p className="text-xs text-red-700">{error}</p>}
+      {error && <p className="text-xs text-short">{error}</p>}
     </div>
   );
 }

@@ -30,7 +30,7 @@ export async function POST() {
   });
 
   if (!org) {
-    return NextResponse.json({ error: "Organization not found" }, { status: 404 });
+    return NextResponse.json({ error: "Organisation not found" }, { status: 404 });
   }
 
   try {
