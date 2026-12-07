@@ -5,6 +5,7 @@ import { MessageCircleQuestion } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { suggestedQuestionsFor } from "@/lib/assistant/contract";
 import { useAssistant } from "./assistant-provider";
+import { FOCUS_RING } from "./answer-card";
 
 /**
  * A link that opens Ask Coverboard with a question already asked. Renders

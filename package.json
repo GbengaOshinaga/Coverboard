@@ -21,6 +21,7 @@
     "seed:qa": "tsx scripts/seed-qa-team.ts"
   },
   "dependencies": {
+    "@ai-sdk/openai-compatible": "^3.0.98",
     "@ai-sdk/react": "^4.0.189",
     "@prisma/client": "^6.3.0",
     "@sentry/nextjs": "^10.54.0",
@@ -42,6 +43,7 @@
     "lucide-react": "^0.474.0",
     "next": "^15.5.19",
     "next-auth": "^4.24.13",
+    "ollama": "^0.6.4",
     "posthog-js": "^1.376.3",
     "posthog-node": "^5.35.5",
     "react": "^19.0.0",

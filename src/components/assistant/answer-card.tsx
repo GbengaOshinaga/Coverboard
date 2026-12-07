@@ -6,13 +6,20 @@ import { Check, ExternalLink, Loader2, ThumbsDown, ThumbsUp, X } from "lucide-re
 import { cn } from "@/lib/utils";
 import { bookLeaveHref, sourceLabel, type AssistantAnswerView, type AssistantStep } from "@/lib/assistant/contract";
 
+/** Keyboard focus ring, matching the shared Button. */
+export const FOCUS_RING =
+  "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2";
+
+/** Each piece of an answer fades up as it arrives; off with reduced motion. */
+export const ANSWER_IN = "motion-safe:animate-answer-in";
+
 /** What the assistant checked, one line per tool. */
 export function AnswerSteps({ steps }: { steps: AssistantStep[] }) {
   if (steps.length === 0) return null;
   return (
     <ul className="space-y-0.5 text-xs text-stone" aria-label="What Ask Coverboard checked">
       {steps.map((s) => (
-        <li key={s.id} className="flex items-center gap-1.5">
+        <li key={s.id} className={cn("flex items-center gap-1.5", ANSWER_IN)}>
           {s.state === "running" ? (
             <Loader2 className="h-3.5 w-3.5 animate-spin text-stone" aria-hidden />
           ) : s.state === "done" ? (
@@ -40,6 +47,12 @@ function AnswerText({ text }: { text: string }) {
     </div>
   );
 }
+
+/** 44px to tap on phones (the panel is full screen there), 28px on desktop. */
+const THUMB = cn(
+  "inline-flex h-11 w-11 items-center justify-center rounded text-gray-400 transition-colors hover:bg-gray-100 hover:text-gray-700 md:h-7 md:w-7",
+  FOCUS_RING
+);
 
 export function AnswerCard({
   answer,
@@ -85,7 +98,7 @@ export function AnswerCard({
       ))}
 
       {answer.sources.length > 0 && (
-        <div className="flex flex-wrap gap-1.5" aria-label="Sources">
+        <div className={cn("flex flex-wrap gap-1.5", ANSWER_IN)} aria-label="Sources">
           {answer.sources.map((s) =>
             s.kind === "law" ? (
               <a
@@ -110,7 +123,7 @@ export function AnswerCard({
       )}
 
       {!streaming && (
-        <div className="flex flex-wrap items-center gap-2">
+        <div className={cn("flex flex-wrap items-center gap-2", ANSWER_IN)}>
           {answer.actions.map((a, i) => {
             const primary = i === 0 && a.type !== "ask-hr";
             const cls = cn(

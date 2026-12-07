@@ -9,8 +9,14 @@ import { Dialog } from "@/components/ui/dialog";
 import { useToast } from "@/components/ui/toast";
 import { cn } from "@/lib/utils";
 import { ASSISTANT_LIMITS, answerFromParts, suggestedQuestionsFor } from "@/lib/assistant/contract";
-import { AnswerCard, AnswerSteps } from "./answer-card";
+import { ANSWER_IN, AnswerCard, AnswerSteps, FOCUS_RING } from "./answer-card";
 import { useAssistantSettings, type PreviewUser } from "./assistant-provider";
+
+/** Header icon buttons: 44px to tap on phones, 32px on desktop. */
+const ICON_BUTTON = cn(
+  "inline-flex h-11 w-11 items-center justify-center rounded-md text-gray-400 transition-colors hover:bg-gray-100 hover:text-gray-600 md:h-8 md:w-8",
+  FOCUS_RING
+);
 
 function textOf(m: UIMessage): string {
   return m.parts.map((p) => (p.type === "text" ? p.text : "")).join("");
@@ -134,6 +140,8 @@ function PanelBody({ preview }: { preview: PreviewUser | null }) {
   };
 
   const err = errorMessage(error);
+  const lastIsAnswer = messages[messages.length - 1]?.role === "assistant";
+  const announcement = busy ? "Ask Coverboard is answering" : lastIsAnswer ? "Answer ready" : "";
   const scopeLabel = preview ? `${preview.name} (${preview.roleLabel.toLowerCase()})` : scopeTeam ? "you and your team" : "you";
 
   return (
@@ -179,7 +187,11 @@ function PanelBody({ preview }: { preview: PreviewUser | null }) {
         {preview && (
           <div className="flex items-center justify-between gap-2 rounded-md border border-rest/25 bg-rest-wash px-2.5 py-1.5 text-xs text-rest">
             <span>Previewing with their records and permissions.</span>
-            <button type="button" className="font-medium underline hover:no-underline" onClick={stopPreview}>
+            <button
+              type="button"
+              className={cn("shrink-0 rounded py-1 font-medium underline hover:no-underline", FOCUS_RING)}
+              onClick={stopPreview}
+            >
               Stop preview
             </button>
           </div>
@@ -189,7 +201,11 @@ function PanelBody({ preview }: { preview: PreviewUser | null }) {
         )}
       </div>
 
-      <div ref={threadRef} className="flex-1 space-y-4 overflow-y-auto px-4 py-4" aria-live="polite">
+      {/* One short announcement per answer, not every streamed word. */}
+      <p role="status" className="sr-only">
+        {announcement}
+      </p>
+      <div ref={threadRef} className="flex-1 space-y-4 overflow-y-auto px-4 py-4">
         {messages.length === 0 && (
           <div className="space-y-2">
             <p className="text-xs font-medium text-stone">Try asking</p>
@@ -265,15 +281,19 @@ function PanelBody({ preview }: { preview: PreviewUser | null }) {
           placeholder={preview ? `Ask as ${preview.name}…` : "Ask about your leave…"}
           className="max-h-32 min-h-[40px] flex-1 resize-none rounded-md border border-line px-3 py-2 text-sm focus:border-brand focus:outline-none focus:ring-1 focus:ring-brand"
         />
-        {busy ? (
-          <Button type="button" variant="outline" onClick={() => stop()} aria-label="Stop answering" className="h-10 w-10 px-0">
-            <Square className="h-4 w-4" />
-          </Button>
-        ) : (
-          <Button type="submit" disabled={!input.trim()} aria-label="Ask" className="h-10 w-10 px-0">
-            <Send className="h-4 w-4" />
-          </Button>
-        )}
+        {/* One button that turns from Ask into Stop, so the icon can swap in place. */}
+        <Button
+          type={busy ? "button" : "submit"}
+          variant={busy ? "outline" : "default"}
+          onClick={busy ? () => stop() : undefined}
+          disabled={!busy && !input.trim()}
+          aria-label={busy ? "Stop answering" : "Ask"}
+          className="h-11 w-11 shrink-0 px-0 md:h-10 md:w-10"
+        >
+          <span key={busy ? "stop" : "send"} className="motion-safe:animate-icon-in">
+            {busy ? <Square className="h-4 w-4" /> : <Send className="h-4 w-4" />}
+          </span>
+        </Button>
       </form>
       <p className={cn("px-4 pb-3 text-xs leading-snug text-stone")}>
         Answers use UK statutory rules, your company&apos;s policy and {preview ? "their" : "your"} own leave record. Guidance only, not legal advice.
