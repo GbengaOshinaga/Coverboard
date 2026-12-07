@@ -46,8 +46,11 @@ export function EmailVerificationBanner({
       <div className="mx-auto flex max-w-7xl flex-wrap items-center gap-x-3 gap-y-1.5">
         <MailCheck className="h-4 w-4 shrink-0" />
         <span className="flex-1">
-          Verify your email to invite people. We sent a link to{" "}
-          <strong>{email}</strong>.
+          Verify your email to invite people.
+          <span className="hidden sm:inline">
+            {" "}
+            We sent a link to <strong>{email}</strong>.
+          </span>
         </span>
         <button
           type="button"
@@ -55,7 +58,7 @@ export function EmailVerificationBanner({
           disabled={busy}
           className="rounded-md border border-brand/25 bg-paper px-3 py-1.5 text-xs font-medium text-brand-pressed hover:bg-brand-wash disabled:opacity-50"
         >
-          {busy ? "Sending…" : "Resend verification email"}
+          {busy ? "Sending…" : "Resend email"}
         </button>
       </div>
     </div>

@@ -261,7 +261,7 @@ export function EarningsCoveragePanel({
                           ? new Date(e.lastWeekStartDate).toLocaleDateString(
                               "en-GB"
                             )
-                          : "—"}
+                          : "None yet"}
                       </td>
                       <td className="px-3 py-2">
                         <Link

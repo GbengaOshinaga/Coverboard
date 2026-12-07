@@ -591,7 +591,7 @@ function CTASection() {
     <section className="bg-sand py-16 md:py-24">
       <div className="mx-auto max-w-6xl px-4 text-center sm:px-6">
         <h2 className="mx-auto max-w-3xl text-display-md text-ink lg:text-display-lg">
-          Stop finding out you&apos;re short-staffed at the last minute.
+          Stop finding out you&apos;re <span className="whitespace-nowrap">short-staffed</span> at the last minute.
         </h2>
         <p className="mx-auto mt-4 max-w-xl text-body-lg text-slate">
           See who&apos;s off and where you&apos;re short, before you approve the

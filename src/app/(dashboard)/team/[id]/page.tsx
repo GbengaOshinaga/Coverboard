@@ -400,14 +400,14 @@ function EarningsRow({
       <td className="px-3 py-2 text-sm text-ink">{fmt(entry.weekStartDate)}</td>
       <td className="px-3 py-2 text-sm text-ink">
         {entry.isZeroPayWeek ? (
-          <span className="text-stone">—</span>
+          <span className="text-stone">None</span>
         ) : (
           fmtMoney(entry.grossEarnings)
         )}
       </td>
       <td className="px-3 py-2 text-sm text-ink">
         {entry.isZeroPayWeek ? (
-          <span className="text-stone">—</span>
+          <span className="text-stone">None</span>
         ) : (
           Number(entry.hoursWorked).toFixed(1)
         )}
@@ -601,10 +601,10 @@ function CsvImport({
                     <tr key={i} className="border-b border-line">
                       <td className="py-1.5 pr-3 text-ink">{fmt(row.weekStartDate)}</td>
                       <td className="py-1.5 pr-3 text-ink">
-                        {row.isZeroPayWeek ? "—" : fmtMoney(row.grossEarnings)}
+                        {row.isZeroPayWeek ? "None" : fmtMoney(row.grossEarnings)}
                       </td>
                       <td className="py-1.5 pr-3 text-ink">
-                        {row.isZeroPayWeek ? "—" : row.hoursWorked.toFixed(1)}
+                        {row.isZeroPayWeek ? "None" : row.hoursWorked.toFixed(1)}
                       </td>
                       <td className="py-1.5 text-ink">
                         {row.isZeroPayWeek ? "Yes" : "No"}
@@ -727,7 +727,7 @@ export default function EmployeeProfilePage({
 
   if (loading) {
     return (
-      <div className="max-w-4xl space-y-4">
+      <div className="space-y-4">
         <div className="h-8 w-32 animate-pulse rounded bg-sand" />
         <div className="h-32 animate-pulse rounded-lg bg-mist" />
         <div className="h-96 animate-pulse rounded-lg bg-mist" />
@@ -747,7 +747,7 @@ export default function EmployeeProfilePage({
   }
 
   return (
-    <div className="max-w-4xl space-y-6">
+    <div className="space-y-6">
       {/* Header */}
       <div className="flex items-center gap-3">
         <Link
@@ -835,10 +835,13 @@ export default function EmployeeProfilePage({
                 )}
               </div>
               <p className="mt-1 text-sm text-stone">
-                {formatEmploymentType(member.employmentType)} ·{" "}
-                {member.fte ? fteLabel(member.fte) : `FTE ${member.fteRatio}`}
-                <TermHint term="fte" className="mx-0.5" /> ·{" "}
-                {member.daysWorkedPerWeek} days/week
+                {/* Wraps between facts, never inside one or before a dot. */}
+                <span className="whitespace-nowrap">{formatEmploymentType(member.employmentType)} ·</span>{" "}
+                <span className="whitespace-nowrap">
+                  {member.fte ? fteLabel(member.fte) : `FTE ${member.fteRatio}`}
+                  <TermHint term="fte" className="mx-0.5" /> ·
+                </span>{" "}
+                <span className="whitespace-nowrap">{member.daysWorkedPerWeek} days a week</span>
                 {member.daysFromPattern ? " (from working pattern)" : ""}
               </p>
               {member.bradfordScore > 0 && (
@@ -1133,6 +1136,7 @@ export default function EmployeeProfilePage({
         </div>
       </Dialog>
 
+      <div className="grid grid-cols-1 items-start gap-6 xl:grid-cols-2">
       {/* Leaving: holiday built up and owed at their last day */}
       {member.leftOn && canManage && hasLeaverPay && <HolidayOnLeavingCard memberId={memberId} />}
 
@@ -1153,6 +1157,8 @@ export default function EmployeeProfilePage({
 
       {/* Unpaid parental leave is per child (UK) */}
       {member.workCountry === "GB" && <ChildrenCard memberId={memberId} />}
+
+      </div>
 
       {/* Holiday pay earnings history (UK-only) */}
       {member.workCountry === "GB" && hasEarningsHistory && (
@@ -1193,7 +1199,7 @@ export default function EmployeeProfilePage({
                 <span className="font-semibold text-ink">
                   {stats.averageDailyRate !== null
                     ? fmtMoney(stats.averageDailyRate)
-                    : "—"}
+                    : "Not known yet"}
                 </span>
               </div>
             </div>
@@ -1243,10 +1249,10 @@ export default function EmployeeProfilePage({
                         <tr key={entry.id} className="border-b border-line">
                           <td className="px-3 py-2 text-ink">{fmt(entry.weekStartDate)}</td>
                           <td className="px-3 py-2 text-ink">
-                            {entry.isZeroPayWeek ? "—" : fmtMoney(entry.grossEarnings)}
+                            {entry.isZeroPayWeek ? "None" : fmtMoney(entry.grossEarnings)}
                           </td>
                           <td className="px-3 py-2 text-ink">
-                            {entry.isZeroPayWeek ? "—" : Number(entry.hoursWorked).toFixed(1)}
+                            {entry.isZeroPayWeek ? "None" : Number(entry.hoursWorked).toFixed(1)}
                           </td>
                           <td className="px-3 py-2">
                             {entry.isZeroPayWeek ? (

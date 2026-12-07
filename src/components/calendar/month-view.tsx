@@ -14,6 +14,7 @@ import {
 } from "date-fns";
 import { DayCell, type CalendarEvent, type HolidayEvent, type CoverIndicator, type CoverShiftEvent } from "./day-cell";
 import { ChevronLeft, ChevronRight } from "lucide-react";
+import { leaveTypeColor } from "@/lib/leave-colors";
 
 type LeaveData = {
   id: string;
@@ -91,7 +92,7 @@ export function MonthView({
         id: `${leave.id}-${day.toISOString()}`,
         userName: leave.user.name,
         leaveTypeName: leave.leaveType.name,
-        color: leave.leaveType.color,
+        color: leaveTypeColor(leave.leaveType),
         isStart: isSameDay(day, new Date(leave.startDate)),
         isEnd: isSameDay(day, new Date(leave.endDate)),
         pending: leave.pending,
@@ -127,6 +128,9 @@ export function MonthView({
       required: c.required,
     };
   }
+
+  // A phone's day cells only fit "Holiday", so the names are listed below.
+  const holidaysOnScreen = days.flatMap((day) => getHolidaysForDay(day).map((h) => ({ ...h, day })));
 
   return (
     <div>
@@ -165,7 +169,7 @@ export function MonthView({
             {WEEKDAYS_FULL.map((day, i) => (
               <div
                 key={day}
-                className="px-1 py-1.5 text-center text-[10px] font-medium text-stone sm:px-2 sm:py-2 sm:text-xs"
+                className="px-1 py-1.5 text-center text-xs font-medium text-stone sm:px-2 sm:py-2"
               >
                 <span className="sm:hidden">{WEEKDAYS_SHORT[i]}</span>
                 <span className="hidden sm:inline">{day}</span>
@@ -191,6 +195,16 @@ export function MonthView({
           </div>
         </div>
       </div>
+
+      {holidaysOnScreen.length > 0 && (
+        <ul className="mt-3 space-y-1 text-sm text-slate sm:hidden" aria-label="Public holidays">
+          {holidaysOnScreen.map((h) => (
+            <li key={h.id}>
+              <span className="font-medium text-ink">{format(h.day, "EEE d MMM")}</span> {h.name}
+            </li>
+          ))}
+        </ul>
+      )}
     </div>
   );
 }

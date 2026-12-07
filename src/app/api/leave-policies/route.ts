@@ -65,7 +65,7 @@ export async function POST(request: Request) {
   });
   if (!leaveType) {
     return NextResponse.json(
-      { error: "Leave type not found in your organization" },
+      { error: "Leave type not found in your organisation" },
       { status: 404 }
     );
   }

@@ -4,6 +4,7 @@ import { AlertTriangle, Users } from "lucide-react";
 import { Avatar } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
 import { leaveChipStyle } from "@/lib/utils";
+import { leaveTypeColor } from "@/lib/leave-colors";
 
 type OverlapData = {
   overlapping: {
@@ -93,7 +94,7 @@ export function OverlapWarning({
             </span>
             <div
               className="rounded-full px-2 py-0.5 text-caption"
-              style={leaveChipStyle(overlap.leaveType.color)}
+              style={leaveChipStyle(leaveTypeColor(overlap.leaveType))}
             >
               {overlap.leaveType.name.replace(" Leave", "")}
             </div>

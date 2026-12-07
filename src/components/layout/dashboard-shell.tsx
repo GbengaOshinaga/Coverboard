@@ -25,12 +25,14 @@ export function DashboardShell({
           mobileOpen={mobileOpen}
           onMobileClose={() => setMobileOpen(false)}
         />
-        <div className="flex min-w-0 flex-1 flex-col overflow-hidden">
+        {/* Banners scroll away with the page, so on a phone they never hold
+            the screen; the top bar stays. Scroll padding is its height. */}
+        <div className="flex min-w-0 flex-1 scroll-pt-14 flex-col overflow-y-auto bg-paper md:scroll-pt-16">
           {banner}
-          <Topbar onMenuClick={() => setMobileOpen(true)} />
-          <main className="flex-1 overflow-y-auto bg-paper p-4 md:p-6 lg:p-8">
-            {children}
-          </main>
+          <div className="sticky top-0 z-20">
+            <Topbar onMenuClick={() => setMobileOpen(true)} />
+          </div>
+          <main className="flex-1 p-4 md:p-6 lg:p-8">{children}</main>
         </div>
         <AssistantPanel />
       </div>

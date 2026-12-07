@@ -46,7 +46,7 @@ export default async function ToolsLayout({ children }: { children: ReactNode })
       </header>
       <main className="mx-auto max-w-3xl px-4 py-12 sm:px-6">{children}</main>
       <footer className="bg-harbour">
-        <CompanyNotice className="mx-auto max-w-3xl px-6 py-12 text-center text-xs text-harbour-muted" />
+        <CompanyNotice className="mx-auto max-w-3xl px-6 py-12 text-center text-xs text-white/80" />
       </footer>
     </div>
   );

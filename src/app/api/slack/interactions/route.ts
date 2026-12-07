@@ -16,6 +16,7 @@ import {
   answerTextFromBlocks,
   questionFromAskHrValue,
 } from "@/lib/slack-assistant";
+import { assistantBlockedReason } from "@/lib/assistant/access";
 import { isAssistantReleased } from "@/lib/assistant/flag";
 
 export async function POST(request: Request) {
@@ -150,7 +151,7 @@ async function handleBlockAction(payload: {
           type: "section",
           text: {
             type: "mrkdwn",
-            text: `${statusEmoji} *${result.request.userName}*'s leave request — *${statusText}* by ${reviewer.name}`,
+            text: `${statusEmoji} *${result.request.userName}*'s leave request: *${statusText}* by ${reviewer.name}`,
           },
         },
         {
@@ -184,6 +185,8 @@ async function handleAssistantAction(
   const locked = slackLockedMessage(integration);
   if (locked) return tell(locked);
   const organizationId = integration.organizationId;
+  const blocked = await assistantBlockedReason(organizationId);
+  if (blocked) return tell(blocked);
 
   if (action.action_id === SLACK_ASSISTANT_ACTIONS.askHr) {
     const slack = createSlackClient(integration.botToken);

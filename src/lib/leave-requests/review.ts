@@ -94,7 +94,7 @@ export async function reviewLeaveRequest(
     return {
       ok: false,
       code: "wrong_org",
-      message: "This leave request does not belong to your organization.",
+      message: "This leave request does not belong to your organisation.",
     };
   }
 
@@ -124,7 +124,7 @@ export async function reviewLeaveRequest(
         ok: false,
         code: "self_approval",
         message:
-          "You can't approve or reject your own request — ask another admin or manager.",
+          "You can't approve or reject your own request. Ask another admin or manager.",
       };
     }
   }

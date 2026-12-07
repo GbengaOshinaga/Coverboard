@@ -850,7 +850,7 @@ export function setupCompletedAlertEmail(data: {
     html: layout(`
       <h1 style="margin:0 0 16px;font-size:20px;color:#1C1C19;">${esc(data.orgName)} finished setting up</h1>
       ${factRows([
-        ["Admin", data.adminEmail ?? "—"],
+        ["Admin", data.adminEmail ?? "Not known"],
         ["Countries", data.countries.join(", ")],
         ["Industry", data.industry ?? "Not given"],
         ["Locations & cover", data.locationsEnabled ? "Turned on" : "Off"],

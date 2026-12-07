@@ -7,6 +7,7 @@ import { rightToWorkAtRiskWhere } from "@/lib/right-to-work";
 import { sessionHasFeature } from "@/lib/plan-gate";
 import { leaveTypeSeenBy } from "@/lib/leave-privacy";
 import { prisma } from "@/lib/prisma";
+import { countWorkingDays, resolveWorkingWeek, weekdaysFromPatterns } from "@/lib/working-week";
 import { getUserLeaveBalances } from "@/lib/leave-balances";
 import { WhoIsOut } from "@/components/dashboard/who-is-out";
 import { UpcomingAbsences } from "@/components/dashboard/upcoming-absences";
@@ -77,7 +78,14 @@ export default async function DashboardPage() {
         startDate: { gt: endOfToday, lte: nextWeek },
       },
       include: {
-        user: { select: { name: true, memberType: true } },
+        user: {
+          select: {
+            name: true,
+            memberType: true,
+            daysWorkedPerWeek: true,
+            workPatterns: { select: { weekday: true, effectiveFrom: true, effectiveTo: true } },
+          },
+        },
         leaveType: { select: { name: true, color: true } },
       },
       orderBy: { startDate: "asc" },
@@ -158,6 +166,11 @@ export default async function DashboardPage() {
           startDate: r.startDate.toISOString(),
           endDate: r.endDate.toISOString(),
           status: r.status,
+          workingDays: countWorkingDays(
+            r.startDate,
+            r.endDate,
+            resolveWorkingWeek(weekdaysFromPatterns(r.user.workPatterns, r.startDate), r.user.daysWorkedPerWeek).weekdays
+          ),
         }))}
       />
     </div>

@@ -143,7 +143,7 @@ export default function BillingPage() {
         "Moving to Free at period end"
       : status
       ? status.charAt(0).toUpperCase() + status.slice(1).replace(/_/g, " ")
-      : "—";
+      : "No subscription";
   const statusVariant: "default" | "warning" | "outline" =
     status === "active"
       ? "default"
@@ -163,8 +163,8 @@ export default function BillingPage() {
     : null;
 
   return (
-    <div className="max-w-2xl space-y-6">
-      <div className="flex items-center gap-3">
+    <div className="grid grid-cols-1 items-start gap-6 xl:grid-cols-2">
+      <div className="col-span-full flex items-center gap-3">
         <Link
           href="/settings"
           className="rounded-md p-1.5 text-stone hover:bg-mist hover:text-slate"
@@ -180,7 +180,7 @@ export default function BillingPage() {
       </div>
 
       {summary.cancelAtPeriodEnd && (
-        <div className="flex flex-col gap-3 rounded-md border border-rest/25 bg-rest-wash p-4 text-sm text-rest sm:flex-row sm:items-center sm:justify-between">
+        <div className="col-span-full flex flex-col gap-3 rounded-md border border-rest/25 bg-rest-wash p-4 text-sm text-rest sm:flex-row sm:items-center sm:justify-between">
           <p>
             {summary.pendingDowngradeToFree ? (
               accessEndsLabel ? (
@@ -224,6 +224,7 @@ export default function BillingPage() {
         </div>
       )}
 
+      <div className="space-y-6">
       <Card>
         <CardHeader>
           <CardTitle className="flex items-center gap-2 text-base">
@@ -317,12 +318,6 @@ export default function BillingPage() {
         </CardContent>
       </Card>
 
-      <BillingTaxSection
-        billingCountry={summary.billingCountry}
-        taxIds={summary.taxIds ?? []}
-        onChanged={refresh}
-      />
-
       <Card>
         <CardHeader>
           <CardTitle className="flex items-center gap-2 text-base">
@@ -364,6 +359,14 @@ export default function BillingPage() {
           )}
         </CardContent>
       </Card>
+
+      </div>
+
+      <BillingTaxSection
+        billingCountry={summary.billingCountry}
+        taxIds={summary.taxIds ?? []}
+        onChanged={refresh}
+      />
 
       <Dialog
         open={confirming}

@@ -19,6 +19,7 @@ import { Download, ShieldCheck, Lock } from "lucide-react";
 import { CardSkeleton } from "@/components/ui/skeleton";
 import { toCsv, downloadCsv } from "@/lib/csv-export";
 import { AUDIT_ACTIONS } from "@/lib/audit";
+import { auditActionLabel, auditDetails, auditResourceLabel } from "@/lib/audit-labels";
 import { hasAuditTrail, type AnyPlan } from "@/lib/plans";
 import { enumLabel } from "@/lib/utils";
 
@@ -204,7 +205,7 @@ export default function AuditPage() {
   const actionOptions = useMemo(
     () => [
       { value: "", label: "All actions" },
-      ...AUDIT_ACTIONS.map((a) => ({ value: a, label: a })),
+      ...AUDIT_ACTIONS.map((a) => ({ value: a, label: auditActionLabel(a) })).sort((a, b) => a.label.localeCompare(b.label)),
     ],
     []
   );
@@ -237,7 +238,7 @@ export default function AuditPage() {
             Audit trail
           </h1>
           <p className="text-sm text-stone">
-            Immutable record of admin and user actions across your organisation.
+            A permanent record of what admins and staff have done. The CSV export has the full detail of each entry.
           </p>
         </div>
         {!planBlocked && (
@@ -299,10 +300,10 @@ export default function AuditPage() {
                 />
                 <Select
                   id="filterResource"
-                  label="Resource"
+                  label="About"
                   options={[
-                    { value: "", label: "All resources" },
-                    ...RESOURCES.map((r) => ({ value: r, label: r })),
+                    { value: "", label: "Everything" },
+                    ...RESOURCES.map((r) => ({ value: r, label: auditResourceLabel(r) })),
                   ]}
                   value={filterResource}
                   onChange={(e) => setFilterResource(e.target.value)}
@@ -359,9 +360,9 @@ export default function AuditPage() {
                     <thead>
                       <tr className="border-b border-line text-left text-xs font-medium text-stone">
                         <th className="pb-2 pr-4">Time</th>
-                        <th className="pb-2 pr-4">Actor</th>
+                        <th className="pb-2 pr-4">Who</th>
                         <th className="pb-2 pr-4">Action</th>
-                        <th className="pb-2 pr-4">Resource</th>
+                        <th className="pb-2 pr-4">About</th>
                         <th className="pb-2">Details</th>
                       </tr>
                     </thead>
@@ -388,26 +389,22 @@ export default function AuditPage() {
                             )}
                           </td>
                           <td className="py-2.5 pr-4">
-                            <Badge variant="outline" className="font-mono">
-                              {log.action}
+                            <Badge variant="outline">
+                              {auditActionLabel(log.action)}
                             </Badge>
                           </td>
                           <td className="py-2.5 pr-4 text-xs text-slate">
-                            <div>{log.resource}</div>
-                            {log.resourceId && (
-                              <div className="mt-0.5 font-mono text-xs text-stone">
-                                {log.resourceId.slice(0, 12)}...
-                              </div>
-                            )}
+                            {auditResourceLabel(log.resource)}
                           </td>
-                          <td className="py-2.5 max-w-sm break-words text-xs text-slate">
-                            {log.metadata ? (
-                              <code>
-                                {JSON.stringify(log.metadata)}
-                              </code>
-                            ) : (
-                              <span className="text-stone">—</span>
-                            )}
+                          <td className="min-w-56 py-2.5 text-xs text-slate [overflow-wrap:anywhere]">
+                            <dl className="space-y-0.5">
+                              {auditDetails(log.metadata).map((d, i) => (
+                                <div key={i}>
+                                  <dt className="inline text-stone">{d.label}: </dt>
+                                  <dd className="inline">{d.value}</dd>
+                                </div>
+                              ))}
+                            </dl>
                           </td>
                         </tr>
                       ))}

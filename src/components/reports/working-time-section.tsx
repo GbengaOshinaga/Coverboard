@@ -118,7 +118,7 @@ export function WorkingTimeSection() {
                       {row.restGapCount > 0
                         ? `${row.restGapCount} time${row.restGapCount === 1 ? "" : "s"}, latest ${row.latestRestGap!.gapHours}h on ${fmt(row.latestRestGap!.date)}`
                         : row.upcomingRestGaps.length === 0
-                          ? "—"
+                          ? "None"
                           : null}
                     </td>
                     <td className="py-2.5">

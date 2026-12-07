@@ -239,7 +239,7 @@ test("an absence that's over counts its own days and says it ended", () => {
   );
   assert.equal(frank.ended, true);
   assert.equal(frank.daysOff, 12);
-  assert.equal(fitNoteDueLabel(frank), "Off 14 Sept–25 Sept (12 days) · ended");
+  assert.equal(fitNoteDueLabel(frank), "Off 14 Sept–25 Sept (12 calendar days) · ended");
 });
 
 test("an absence still going counts to today", () => {

@@ -45,7 +45,7 @@ export function LandingFooter() {
           </div>
         </div>
 
-        <div className="mt-12 pt-8 border-t border-white/15 text-center text-sm text-harbour-muted space-y-2">
+        <div className="mt-12 pt-8 border-t border-white/15 text-center text-sm text-white/80 space-y-2">
           <p>
             UK-resident data, stored in London on AWS{" "}
             <code className="font-mono text-xs">eu-west-2</code> via Supabase.

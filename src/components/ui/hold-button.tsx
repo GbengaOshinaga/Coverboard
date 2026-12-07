@@ -281,6 +281,18 @@ const HoldButton: React.FC<HoldButtonProps> = ({
     };
   }, []);
 
+  // With resetAfter 0 the button stays "done" while the caller works, disabled.
+  // Enabled again and still here means it didn't go through: ready to retry.
+  const wasDisabled = useRef(disabled);
+  useEffect(() => {
+    if (wasDisabled.current && !disabled && phaseRef.current === 'done') {
+      go('idle');
+      drive(0, releaseTime, EASE_OUT);
+    }
+    wasDisabled.current = disabled;
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [disabled]);
+
   const direction: HoldButtonDirection = fillDirection === 'up' ? 'up' : 'right';
   const labels = (
     <>

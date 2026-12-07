@@ -39,7 +39,7 @@ export function buildWhosOutMessage(
   } else {
     const lines = outToday.map(
       (p) =>
-        `• *${p.userName}* — ${p.leaveTypeName} (${formatDateRange(p.startDate, p.endDate)})`
+        `• *${p.userName}*: ${p.leaveTypeName} (${formatDateRange(p.startDate, p.endDate)})`
     );
     blocks.push({
       type: "section",
@@ -63,7 +63,7 @@ export function buildWhosOutMessage(
 
     const upcomingLines = upcoming.map(
       (p) =>
-        `• *${p.userName}* — ${p.leaveTypeName} · ${formatDateRange(p.startDate, p.endDate)}`
+        `• *${p.userName}*: ${p.leaveTypeName} · ${formatDateRange(p.startDate, p.endDate)}`
     );
     blocks.push({
       type: "section",
@@ -83,7 +83,7 @@ export function summarizeWhosOutText(
   upcoming: AbsentPerson[]
 ): string {
   if (outToday.length === 0 && upcoming.length === 0) {
-    return "Everyone is in today — no approved leave.";
+    return "Everyone is in today: no approved leave.";
   }
   const parts: string[] = [];
   if (outToday.length === 0) {
@@ -134,7 +134,7 @@ export function buildBalanceMessage(
       type: "section",
       text: {
         type: "mrkdwn",
-        text: "No leave types are configured for your organization.",
+        text: "No leave types are configured for your organisation.",
       },
     });
     return blocks;

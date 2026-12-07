@@ -875,7 +875,7 @@ export default function ReportsPage() {
                             <td className="py-2.5 pr-4 text-slate">
                               {row.checkedOn
                                 ? new Date(`${row.checkedOn}T00:00:00Z`).toLocaleDateString("en-GB", { timeZone: "UTC" })
-                                : "—"}
+                                : "Never"}
                             </td>
                             <td className="py-2.5">
                               <Badge
@@ -999,7 +999,7 @@ export default function ReportsPage() {
                             <td className="py-2.5 pr-4 text-right tabular-nums text-available">
                               {coverHoursByWeek.get(entry.weekStartDate.slice(0, 10))
                                 ? `${coverHoursByWeek.get(entry.weekStartDate.slice(0, 10))}h`
-                                : "—"}
+                                : "None"}
                             </td>
                             <td className="py-2.5 text-right tabular-nums text-slate">
                               {entry.hoursWorked}h
@@ -1019,7 +1019,7 @@ export default function ReportsPage() {
                       </strong>{" "}
                       &rarr; FTE:{" "}
                       <strong>
-                        {variableUsers.find((u) => u.id === selectedUser)?.fte?.value ?? "—"}
+                        {variableUsers.find((u) => u.id === selectedUser)?.fte?.value ?? "not known yet"}
                       </strong>{" "}
                       (shown on their profile too)
                     </p>
@@ -1082,7 +1082,7 @@ export default function ReportsPage() {
                               {row.name}
                             </td>
                             <td className="py-2.5 pr-4 text-slate">
-                              {row.department ?? "—"}
+                              {row.department ?? "Not set"}
                             </td>
                             <td className="py-2.5 pr-4 text-slate">
                               {row.contractType.replace("_", " ").toLowerCase()}
@@ -1292,7 +1292,7 @@ export default function ReportsPage() {
                               {row.smp && row.smp.phase1WeeklyRate !== null && (
                                 <span className="block text-xs text-stone">
                                   {row.smp.kind} {formatGBP(row.smp.phase1WeeklyRate)} a week for 6 weeks, then{" "}
-                                  {row.smp.phase2WeeklyRate !== null ? formatGBP(row.smp.phase2WeeklyRate) : "—"} · {row.smp.label}
+                                  {row.smp.phase2WeeklyRate !== null ? formatGBP(row.smp.phase2WeeklyRate) : "a rate we can't work out yet"} · {row.smp.label}
                                 </span>
                               )}
                             </td>
@@ -1699,25 +1699,25 @@ export default function ReportsPage() {
 
                 {payrollReport && (
                   <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-5">
-                    <div className="rounded-md border border-line bg-mist p-3">
+                    <div className="rounded-lg border border-line bg-paper p-3">
                       <p className="text-xs text-stone">Rows</p>
                       <p className="text-lg font-semibold text-ink">
                         {payrollReport.totals.rowCount}
                       </p>
                     </div>
-                    <div className="rounded-md border border-line bg-mist p-3">
+                    <div className="rounded-lg border border-line bg-paper p-3">
                       <p className="text-xs text-stone">Total days</p>
                       <p className="text-lg font-semibold text-ink">
                         {payrollReport.totals.totalDays}
                       </p>
                     </div>
-                    <div className="rounded-md border border-line bg-mist p-3">
+                    <div className="rounded-lg border border-line bg-paper p-3">
                       <p className="text-xs text-stone">Total hours</p>
                       <p className="text-lg font-semibold text-ink">
                         {payrollReport.totals.totalHours}
                       </p>
                     </div>
-                    <div className="rounded-md border border-line bg-mist p-3">
+                    <div className="rounded-lg border border-line bg-paper p-3">
                       <p className="text-xs text-stone">
                         Holiday pay (£)
                       </p>
@@ -1728,7 +1728,7 @@ export default function ReportsPage() {
                         )}
                       </p>
                     </div>
-                    <div className="rounded-md border border-line bg-mist p-3">
+                    <div className="rounded-lg border border-line bg-paper p-3">
                       <p className="text-xs text-stone">Statutory pay (£)</p>
                       <p className="text-lg font-semibold text-ink">
                         {(
@@ -1818,55 +1818,55 @@ export default function ReportsPage() {
                             <td className="py-2 pr-4 text-right text-slate">
                               {row.smp
                                 ? row.smp.weeklyRate == null
-                                  ? "—"
+                                  ? "Not known"
                                   : `${formatGBP(row.smp.weeklyRate)}/wk ${row.smp.kind}`
                                 : row.neonatal
                                 ? row.neonatal.weeklyRate == null
-                                  ? "—"
+                                  ? "Not known"
                                   : `${formatGBP(row.neonatal.weeklyRate)}/wk neonatal`
                                 : row.shpp
                                 ? row.shpp.weeklyRate == null
-                                  ? row.shpp.pay === 0 ? "Unpaid" : "—"
+                                  ? row.shpp.pay === 0 ? "Unpaid" : "Not known"
                                   : `${formatGBP(row.shpp.weeklyRate)}/wk ShPP`
                                 : row.spp
                                 ? row.spp.weeklyRate == null
-                                  ? "—"
+                                  ? "Not known"
                                   : `${formatGBP(row.spp.weeklyRate)}/wk SPP`
                                 : row.ssp
                                 ? row.ssp.dailyRate == null
-                                  ? "—"
+                                  ? "Not known"
                                   : `${formatGBP(row.ssp.dailyRate)} SSP`
                                 : row.hoursTaken != null
                                   ? row.hourlyRate == null
-                                    ? "—"
+                                    ? "Not known"
                                     : `${formatGBP(row.hourlyRate)}/hr`
                                   : row.dailyHolidayPayRate == null
-                                    ? "—"
+                                    ? "Not known"
                                     : formatGBP(row.dailyHolidayPayRate)}
                             </td>
                             <td className="py-2 pr-4 text-right font-medium text-ink">
                               {row.smp
                                 ? row.smp.pay == null
-                                  ? "—"
+                                  ? "Not known"
                                   : formatGBP(row.smp.pay)
                                 : row.neonatal
                                 ? row.neonatal.pay == null
-                                  ? "—"
+                                  ? "Not known"
                                   : formatGBP(row.neonatal.pay)
                                 : row.shpp
                                 ? row.shpp.pay == null
-                                  ? "—"
+                                  ? "Not known"
                                   : formatGBP(row.shpp.pay)
                                 : row.spp
                                 ? row.spp.pay == null
-                                  ? "—"
+                                  ? "Not known"
                                   : formatGBP(row.spp.pay)
                                 : row.ssp
                                 ? row.ssp.pay == null
-                                  ? "—"
+                                  ? "Not known"
                                   : formatGBP(row.ssp.pay)
                                 : row.estimatedPay == null
-                                  ? "—"
+                                  ? "Not known"
                                   : formatGBP(row.estimatedPay)}
                               {row.smp && (
                                 <div className="max-w-56 text-xs font-normal text-stone">
@@ -1995,7 +1995,7 @@ export default function ReportsPage() {
                                     ? formatGBP(l.pay)
                                     : l.owed > 0
                                       ? <span className="text-xs font-normal text-stone">Add earnings for the rate</span>
-                                      : "—"}
+                                      : "None owed"}
                                 </td>
                               </tr>
                             );
@@ -2181,7 +2181,7 @@ export default function ReportsPage() {
                                     </span>
                                   </label>
                                 )}
-                                {!off && row.unusedDays <= 0 && <span className="text-stone">—</span>}
+                                {!off && row.unusedDays <= 0 && <span className="text-stone">None unused</span>}
                               </td>
                               <td className="py-2.5 pr-4 text-xs text-slate">
                                 {row.rows.length === 0 ? (

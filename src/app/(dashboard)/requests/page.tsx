@@ -149,11 +149,18 @@ export default function RequestsPage() {
     successLabel: string,
     successKind: "success" | "error" | "info"
   ) {
-    const res = await fetch(`/api/leave-requests/${id}`, {
-      method: "PATCH",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(body),
-    });
+    let res: Response;
+    try {
+      res = await fetch(`/api/leave-requests/${id}`, {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(body),
+      });
+    } catch {
+      // Offline or cut off: say so, and let them try again.
+      toast("Couldn't reach Coverboard. Check your connection and try again.", "error");
+      return false;
+    }
 
     if (res.ok) {
       toast(`Request ${successLabel}`, successKind);

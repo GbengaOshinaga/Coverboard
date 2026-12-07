@@ -1,5 +1,6 @@
 import { prisma } from "@/lib/prisma";
 import { countWorkingDays, prorateForStartDate, resolveWorkingWeek, weekdaysFromPatterns, weeksToWorkingDays } from "@/lib/working-week";
+import { leaveTypeColor } from "@/lib/leave-colors";
 import { countWeekdays } from "@/lib/utils";
 import { carryOverInEffect, type CarryOverReason } from "@/lib/carry-over";
 import { leaveYearBounds } from "@/lib/leave-year";
@@ -367,7 +368,7 @@ export async function getUserLeaveBalances(
     return {
       leaveTypeId: lt.id,
       leaveTypeName: lt.name,
-      leaveTypeColor: lt.color,
+      leaveTypeColor: leaveTypeColor(lt),
       allowance,
       allowanceWeeks,
       proRatedEntitlement,

@@ -96,12 +96,12 @@ function PanelBody({ preview }: { preview: PreviewUser | null }) {
   const rate = async (messageId: string, rating: "UP" | "DOWN" | null) => {
     setRatings((r) => ({ ...r, [messageId]: rating }));
     try {
-      await fetch("/api/assistant/feedback", {
+      const res = await fetch("/api/assistant/feedback", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ messageId, rating }),
       });
-      if (rating) toast("Thanks for the feedback.", "success");
+      if (rating && res.ok) toast("Thanks for the feedback.", "success");
     } catch {
       // Feedback is optional; don't interrupt.
     }

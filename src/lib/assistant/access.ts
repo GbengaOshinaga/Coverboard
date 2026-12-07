@@ -45,6 +45,23 @@ export async function getAssistantAccess(organizationId: string, plan: AnyPlan |
   };
 }
 
+/**
+ * Why this team can't use it, or null when it can: for Ask HR and feedback, in
+ * the app and in Slack. Chat has its own check, as admins can preview there
+ * before turning it on.
+ */
+export async function assistantBlockedReason(organizationId: string): Promise<string | null> {
+  const org = await prisma.organization.findUnique({ where: { id: organizationId }, select: { plan: true } });
+  if (!org) return "Team not found.";
+  return blockedReason(await getAssistantAccess(organizationId, org.plan));
+}
+
+export function blockedReason(access: Pick<AssistantAccess, "enabled" | "planIncluded">): string | null {
+  if (!access.planIncluded) return "Ask Coverboard isn't included in your plan.";
+  if (!access.enabled) return "An admin needs to turn on Ask Coverboard in Settings.";
+  return null;
+}
+
 export function canAskAboutTeam(role: Role, access: Pick<AssistantAccess, "teamQuestions">): boolean {
   return role !== "MEMBER" && access.teamQuestions;
 }

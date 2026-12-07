@@ -4,6 +4,7 @@ import { Avatar } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { formatDateRange, enumLabel, leaveChipStyle } from "@/lib/utils";
+import { leaveTypeColor } from "@/lib/leave-colors";
 import { UserX } from "lucide-react";
 
 type AbsentPerson = {
@@ -71,7 +72,7 @@ export function WhoIsOut({ absences }: { absences: AbsentPerson[] }) {
               </div>
               <div
                 className="flex shrink-0 items-center rounded-full px-2 py-0.5 text-caption"
-                style={leaveChipStyle(absence.leaveType.color)}
+                style={leaveChipStyle(leaveTypeColor(absence.leaveType))}
               >
                 {absence.leaveType.name.replace(" Leave", "")}
               </div>

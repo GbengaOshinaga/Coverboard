@@ -11,7 +11,7 @@ import { COMPANY } from "@/config/company";
 export const metadata: Metadata = {
   title: "Privacy Policy",
   description:
-    "How Coverboard collects, uses, stores and shares personal data — your rights under UK GDPR.",
+    "How Coverboard collects, uses, stores and shares personal data, and your rights under UK GDPR.",
 };
 
 const LAST_UPDATED = "7 November 2026";
@@ -72,7 +72,7 @@ export default function PrivacyPage() {
           <li>
             <strong>Billing data</strong>: company name, plan, billing country,
             tax IDs (e.g. VAT numbers, with verification status returned by
-            HMRC or VIES), payment-card details (held by Stripe — we never see
+            HMRC or VIES), payment-card details (held by Stripe; we never see
             the full card number), and invoice history.
           </li>
           <li>
@@ -98,21 +98,21 @@ export default function PrivacyPage() {
       <Section title="3. Lawful bases for processing">
         <ul className="list-disc space-y-2 pl-6">
           <li>
-            <strong>Contract</strong> (UK GDPR Art. 6(1)(b)) — to provide the
+            <strong>Contract</strong> (UK GDPR Art. 6(1)(b)): to provide the
             Service to you under your subscription.
           </li>
           <li>
-            <strong>Legitimate interests</strong> (Art. 6(1)(f)) — to keep
+            <strong>Legitimate interests</strong> (Art. 6(1)(f)): to keep
             the Service secure, prevent abuse, send service-related emails
             and improve the product. We have weighed our interests against
             your rights and consider this proportionate.
           </li>
           <li>
-            <strong>Legal obligation</strong> (Art. 6(1)(c)) — to retain
+            <strong>Legal obligation</strong> (Art. 6(1)(c)): to retain
             financial records and respond to lawful requests.
           </li>
           <li>
-            <strong>Consent</strong> (Art. 6(1)(a)) — where we explicitly
+            <strong>Consent</strong> (Art. 6(1)(a)): where we explicitly
             ask for it (for example, before sending non-essential marketing
             emails).
           </li>
@@ -160,41 +160,41 @@ export default function PrivacyPage() {
         </p>
         <ul className="list-disc space-y-2 pl-6">
           <li>
-            <strong>Vercel Inc.</strong> — application hosting and serverless
+            <strong>Vercel Inc.</strong>: application hosting and serverless
             execution (UK and EU regions).
           </li>
           <li>
-            <strong>Supabase Inc.</strong> — managed PostgreSQL hosting for
+            <strong>Supabase Inc.</strong>: managed PostgreSQL hosting for
             the application database.
           </li>
           <li>
-            <strong>Stripe Payments Europe Ltd.</strong> — subscription
+            <strong>Stripe Payments Europe Ltd.</strong>: subscription
             billing, payment processing, invoice generation.
           </li>
           <li>
-            <strong>Resend</strong> — transactional email delivery.
+            <strong>Resend</strong>: transactional email delivery.
           </li>
           <li>
-            <strong>Sentry (Functional Software, Inc.)</strong> — application
+            <strong>Sentry (Functional Software, Inc.)</strong>: application
             error tracking. Receives error payloads tagged with user and
             organisation identifiers when something goes wrong.
           </li>
           <li>
-            <strong>Upstash, Inc.</strong> — Redis-backed rate-limiting
+            <strong>Upstash, Inc.</strong>: Redis-backed rate-limiting
             counters keyed by IP address (and, for signup, email) to protect
             authentication endpoints from abuse.
           </li>
           <li>
-            <strong>PostHog Inc.</strong> — product analytics. Only used if
+            <strong>PostHog Inc.</strong>: product analytics. Only used if
             you click &ldquo;Accept all&rdquo; on our cookie banner; never
             used otherwise. Receives anonymised feature-usage events.
           </li>
           <li>
-            <strong>Slack Technologies Inc.</strong> — only when a Customer
+            <strong>Slack Technologies Inc.</strong>: only when a Customer
             chooses to connect Slack for leave notifications.
           </li>
           <li>
-            <strong>Atlassian Jira (Atlassian Pty Ltd)</strong> — only when a
+            <strong>Atlassian Jira (Atlassian Pty Ltd)</strong>: only when a
             Customer chooses to connect Jira.
           </li>
         </ul>
@@ -239,7 +239,7 @@ export default function PrivacyPage() {
             <strong>Anonymisation under data-retention policy</strong>: Admins
             can run a retention sweep that anonymises personal notes and
             sickness notes on leave records older than the configured cutoff
-            (default 6 years after the leave end date — the standard UK
+            (default 6 years after the leave end date, the standard UK
             recommendation). Statutory shell fields (dates, leave type,
             SSP/SMP figures) are preserved so historical pay records remain
             reportable.
@@ -339,22 +339,22 @@ export default function PrivacyPage() {
         <ul className="list-disc space-y-1 pl-6">
           <li>
             <code>next-auth.session-token</code> and{" "}
-            <code>next-auth.csrf-token</code> — set by NextAuth to keep you
+            <code>next-auth.csrf-token</code>: set by NextAuth to keep you
             signed in and protect form submissions. Session-scoped.
           </li>
           <li>
-            <code>cb_cookie_consent_v1</code> — records your cookie-banner
+            <code>cb_cookie_consent_v1</code>: records your cookie-banner
             choice (granted or rejected) so we don&rsquo;t ask repeatedly.
             First-party, 365 days.
           </li>
         </ul>
         <p>
-          <strong>Analytics cookies (optional, off by default)</strong> — only
+          <strong>Analytics cookies (optional, off by default)</strong>: only
           set if you click &ldquo;Accept all&rdquo; on the cookie banner:
         </p>
         <ul className="list-disc space-y-1 pl-6">
           <li>
-            <code>ph_*</code> — set by PostHog to count distinct visitors,
+            <code>ph_*</code>: set by PostHog to count distinct visitors,
             measure feature usage and pageviews. We do not use PostHog for
             advertising. First-party (served via our <code>/ingest</code>{" "}
             reverse-proxy), up to 365 days.

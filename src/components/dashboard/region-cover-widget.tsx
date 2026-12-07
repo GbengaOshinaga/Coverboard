@@ -23,6 +23,8 @@ type RegionCoverRow = {
   }>;
   /** Shift locations only: active members with no current working pattern. */
   withoutPattern: number;
+  /** Nobody there has a working pattern, so shifts can't be counted yet. */
+  notSetUp: boolean;
 };
 
 /**
@@ -120,8 +122,12 @@ export async function RegionCoverWidget({
               },
             })
           : 0;
+      const people =
+        withoutPattern > 0 ? await prisma.user.count({ where: { regionId: r.id, isActive: true } }) : 0;
+      const notSetUp = withoutPattern > 0 && withoutPattern === people;
       return {
         id: r.id,
+        notSetUp,
         name: r.name,
         color: r.color,
         withoutPattern,
@@ -136,8 +142,9 @@ export async function RegionCoverWidget({
   );
 
   const breachCount = rows.filter(
-    (r) => !r.coverNotRequired && !r.ok
+    (r) => !r.coverNotRequired && !r.ok && !r.notSetUp
   ).length;
+  const notSetUpCount = rows.filter((r) => !r.coverNotRequired && r.notSetUp).length;
   const noCoverToday = rows.every((r) => r.coverNotRequired);
 
   return (
@@ -154,6 +161,8 @@ export async function RegionCoverWidget({
                 ? "None of your locations require cover today."
                 : breachCount > 0
                 ? `${breachCount} location${breachCount === 1 ? "" : "s"} below minimum cover.`
+                : notSetUpCount > 0
+                ? `${notSetUpCount} location${notSetUpCount === 1 ? " needs" : "s need"} working patterns before cover can be checked.`
                 : "All locations meeting minimum cover."}
             </CardDescription>
           </div>
@@ -165,7 +174,7 @@ export async function RegionCoverWidget({
             <li
               key={r.id}
               className={`flex items-start justify-between gap-3 rounded-lg border border-line p-4 ${
-                r.ok || r.coverNotRequired ? "" : "border-l-[3px] border-l-short"
+                r.ok || r.coverNotRequired || r.notSetUp ? "" : "border-l-[3px] border-l-short"
               }`}
             >
               <div className="flex min-w-0 items-start gap-2">
@@ -186,21 +195,23 @@ export async function RegionCoverWidget({
                         <span
                           key={s.id}
                           className={`rounded-full px-2 py-0.5 text-xs font-medium ${
-                            s.available >= s.required
-                              ? "bg-available-wash text-available"
-                              : "bg-short-wash text-short"
+                            r.notSetUp
+                              ? "bg-mist text-slate"
+                              : s.available >= s.required
+                                ? "bg-available-wash text-available"
+                                : "bg-short-wash text-short"
                           }`}
                         >
-                          {s.name} {s.available}/{s.required}
+                          {r.notSetUp ? `${s.name}: needs ${s.required}` : `${s.name} ${s.available}/${s.required}`}
                         </span>
                       ))}
                     </div>
                   )}
                   {showCoverCandidates && r.withoutPattern > 0 && (
                     <p className="mt-0.5 text-xs text-rest">
-                      {r.withoutPattern} {r.withoutPattern === 1 ? "person has" : "people have"} no
-                      working pattern, so they don&apos;t count
-                      towards shifts.{" "}
+                      {r.notSetUp
+                        ? "No one here has a working pattern yet, so we can't tell who's on shift."
+                        : `${r.withoutPattern} ${r.withoutPattern === 1 ? "person has" : "people have"} no working pattern, so they don't count towards shifts.`}{" "}
                       <Link href="/team" className="font-medium underline hover:no-underline">
                         Set patterns
                       </Link>
@@ -227,7 +238,9 @@ export async function RegionCoverWidget({
               </div>
               <div className="shrink-0 text-right">
                 {r.coverNotRequired ? (
-                  <span className="text-xs text-stone">—</span>
+                  <span className="text-xs text-stone">No cover needed</span>
+                ) : r.notSetUp ? (
+                  <span className="rounded-full bg-rest-wash px-2 py-0.5 text-xs font-medium text-rest">Not set up</span>
                 ) : r.ok ? (
                   <span className="inline-flex items-center gap-1 rounded-full bg-available-wash px-2 py-0.5 text-xs font-medium text-available">
                     <ShieldCheck className="h-3 w-3" />

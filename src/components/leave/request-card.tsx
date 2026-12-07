@@ -15,6 +15,7 @@ import { NeonatalSummary, ShppSummary, SmpSummary, SppSummary } from "./smp-summ
 import { birthPayKind } from "@/lib/smp-dates";
 import type { PayWeek } from "@/lib/smp-request";
 import { formatDateRange, countWeekdays, enumLabel } from "@/lib/utils";
+import { leaveTypeColor } from "@/lib/leave-colors";
 import { Check, X, ChevronDown, ChevronRight, CalendarClock } from "lucide-react";
 import { isSicknessLeaveTypeName } from "@/lib/leave-requests/rules";
 
@@ -189,7 +190,7 @@ export function RequestCard({
           <div className="mt-1 flex items-center gap-1.5 flex-wrap sm:gap-2">
             <div
               className="h-2.5 w-2.5 rounded-full shrink-0"
-              style={{ backgroundColor: request.leaveType.color }}
+              style={{ backgroundColor: leaveTypeColor(request.leaveType) }}
             />
             <span className="text-xs text-slate">
               {request.leaveType.name}
@@ -205,7 +206,7 @@ export function RequestCard({
             <span className="text-xs text-slate">
               {request.hoursBooked != null
                 ? `${request.hoursBooked.toFixed(1)} hours`
-                : `${days} day${days !== 1 ? "s" : ""}`}
+                : `${days} working day${days !== 1 ? "s" : ""}`}
             </span>
           </div>
 

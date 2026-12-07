@@ -335,7 +335,7 @@ export default function ProfilePage() {
                   <span className="font-semibold text-ink">
                     {holidayPay.averageDailyRate !== null
                       ? formatGBP(holidayPay.averageDailyRate)
-                      : "—"}
+                      : "Not known yet"}
                   </span>
                 </p>
                 <p className="text-xs text-stone">

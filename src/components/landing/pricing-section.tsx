@@ -14,7 +14,7 @@ export function PricingCard({ tier }: { tier: PricingTier }) {
   // The recommended plan inverts to harbour instead of wearing a coloured edge.
   const dark = tier.highlighted;
   const strong = dark ? "text-white" : "text-ink";
-  const quiet = dark ? "text-harbour-muted" : "text-stone";
+  const quiet = dark ? "text-white/80" : "text-slate";
 
   return (
     <div
@@ -23,7 +23,12 @@ export function PricingCard({ tier }: { tier: PricingTier }) {
       }`}
     >
       <div>
-        <h3 className={`text-title-sm ${strong}`}>{tier.name}</h3>
+        <div className="flex items-center justify-between gap-2">
+          <h3 className={`text-title-sm ${strong}`}>{tier.name}</h3>
+          {tier.badge && (
+            <span className="rounded-full bg-white px-2.5 py-0.5 text-caption text-harbour">{tier.badge}</span>
+          )}
+        </div>
         <p className={`mt-1 text-sm ${quiet}`}>{tier.tagline}</p>
 
         <div className="mt-4 flex items-baseline gap-1">
@@ -100,7 +105,7 @@ export function PricingSection() {
           </Link>
         </p>
 
-        <p className="mt-10 text-center text-sm text-stone">
+        <p className="mt-10 text-center text-sm text-slate">
           Free up to 5 employees, no card required. Paid plans include a 14-day
           free trial.
         </p>

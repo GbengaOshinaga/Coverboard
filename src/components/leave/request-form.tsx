@@ -429,7 +429,12 @@ export function RequestForm({
     });
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-6">
+    <form
+      onSubmit={handleSubmit}
+      // Wide screens: the checks sit beside the form rather than below it.
+      className="space-y-6 xl:grid xl:grid-cols-[minmax(0,1fr)_minmax(0,26rem)] xl:items-start xl:gap-x-10 xl:gap-y-6 xl:space-y-0"
+    >
+      <div className="space-y-6">
       {initial?.fromAssistant && (
         <div className="rounded-md border border-brand/25 bg-brand-wash/60 p-3 text-sm text-slate">
           Filled in from Ask Coverboard. Check the details, then submit.
@@ -884,6 +889,15 @@ export function RequestForm({
         </p>
       )}
 
+      </div>
+
+      <div className="space-y-6 xl:sticky xl:top-24 xl:row-span-2">
+      {!(startDate && endDate) && (
+        <p className="hidden rounded-lg border border-dashed border-line p-4 text-sm text-stone xl:block">
+          Choose dates to see who else is off and whether shifts stay covered.
+        </p>
+      )}
+
       {/* Overlap detection */}
       {startDate && endDate && (
         <OverlapWarning data={overlapData} loading={overlapLoading} />
@@ -906,6 +920,7 @@ export function RequestForm({
           userId={currentUserId}
         />
       )}
+      </div>
 
       <div className="flex items-center gap-3">
         <Button type="submit" disabled={loading}>

@@ -204,7 +204,7 @@ export async function emailApprovedLeaveCancelled(data: {
   const html = `
     <p>${esc(data.cancellerName)} has cancelled ${esc(whose)} leave that was previously approved:</p>
     <p><strong>${esc(data.leaveTypeName)}</strong><br/>${range} (${days} day${days !== 1 ? "s" : ""})</p>
-    <p>The time has been freed up — you may want to review team coverage.</p>
+    <p>The time has been freed up, so you may want to review team coverage.</p>
     <p><a href="${getAppBaseUrl()}/requests">View requests</a></p>
   `;
 

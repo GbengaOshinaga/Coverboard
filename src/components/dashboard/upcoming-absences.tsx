@@ -3,7 +3,8 @@
 import { Avatar } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { formatDateRange, countWeekdays, leaveChipStyle } from "@/lib/utils";
+import { formatDateRange, leaveChipStyle } from "@/lib/utils";
+import { leaveTypeColor } from "@/lib/leave-colors";
 import { CalendarClock } from "lucide-react";
 
 type UpcomingAbsence = {
@@ -13,6 +14,8 @@ type UpcomingAbsence = {
   startDate: string;
   endDate: string;
   status: string;
+  /** On their own working week, the same count as Requests. */
+  workingDays: number;
 };
 
 export function UpcomingAbsences({
@@ -51,10 +54,7 @@ export function UpcomingAbsences({
       <CardContent>
         <div className="space-y-3">
           {absences.map((absence) => {
-            const days = countWeekdays(
-              new Date(absence.startDate),
-              new Date(absence.endDate)
-            );
+            const days = absence.workingDays;
 
             return (
               <div
@@ -71,7 +71,7 @@ export function UpcomingAbsences({
                       new Date(absence.startDate),
                       new Date(absence.endDate)
                     )}{" "}
-                    &middot; {days} day{days !== 1 ? "s" : ""}
+                    &middot; {days} working day{days !== 1 ? "s" : ""}
                   </p>
                 </div>
                 <div className="flex shrink-0 items-center gap-2">
@@ -80,7 +80,7 @@ export function UpcomingAbsences({
                   )}
                   <span
                     className="rounded-full px-2 py-0.5 text-caption"
-                    style={leaveChipStyle(absence.leaveType.color)}
+                    style={leaveChipStyle(leaveTypeColor(absence.leaveType))}
                   >
                     {absence.leaveType.name.replace(" Leave", "")}
                   </span>

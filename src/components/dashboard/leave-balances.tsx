@@ -50,13 +50,14 @@ function BalanceCard({
       ? balance.remaining / balance.avgHoursPerDay
       : null;
   const isAccruing = balance.allowance > 0;
-  const usedPercent = isAccruing
-    ? Math.min(100, (balance.used / balance.allowance) * 100)
+  // The bar is what's left, like the number above it: full at the start of the
+  // year, empty when it's all used. Pending leave is the faint end of it.
+  const leftPercent = isAccruing
+    ? Math.min(100, (balance.remaining / balance.allowance) * 100)
     : 0;
   const pendingPercent = isAccruing
-    ? Math.min(100 - usedPercent, (balance.pending / balance.allowance) * 100)
+    ? Math.min(100 - leftPercent, (balance.pending / balance.allowance) * 100)
     : 0;
-  const isLow = isAccruing && balance.remaining <= 3;
 
   return (
     <div
@@ -81,9 +82,7 @@ function BalanceCard({
             hasHoursLogged ? (
               <>
                 <span
-                  className={`font-semibold ${prominent ? "text-2xl" : "text-sm"} ${
-                    isLow ? "text-short" : "text-ink"
-                  }`}
+                  className={`font-semibold text-ink ${prominent ? "text-2xl" : "text-sm"}`}
                 >
                   {balance.remaining.toFixed(1)}
                 </span>
@@ -102,9 +101,7 @@ function BalanceCard({
           ) : isAccruing ? (
             <>
               <span
-                className={`font-semibold ${prominent ? "text-2xl" : "text-sm"} ${
-                  isLow ? "text-short" : "text-ink"
-                }`}
+                className={`font-semibold text-ink ${prominent ? "text-2xl" : "text-sm"}`}
               >
                 {balance.remaining}
               </span>
@@ -122,7 +119,7 @@ function BalanceCard({
         </div>
       </div>
 
-      {/* Thin progress bar for accruing types — shown even at 0% so the row
+      {/* Thin progress bar for accruing types — shown even when empty so the row
           reads as a live metric, not static text. Non-accruing types have no
           allowance to fill, so they show their nature label instead. */}
       {isAccruing ? (
@@ -135,7 +132,7 @@ function BalanceCard({
             <div
               className="h-full transition-all duration-300"
               style={{
-                width: `${usedPercent}%`,
+                width: `${leftPercent}%`,
                 backgroundColor: balance.leaveTypeColor,
               }}
             />
@@ -230,7 +227,7 @@ export function LeaveBalances({ balances }: { balances: LeaveBalance[] }) {
             <p className="mb-2 text-xs font-medium text-stone">
               Other leave types
             </p>
-            <div className="grid gap-3 sm:grid-cols-2">
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
               {others.map((b) => (
                 <BalanceCard key={b.leaveTypeId} balance={b} />
               ))}

@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { getServerSession } from "next-auth";
 import { z } from "zod";
 import { authOptions } from "@/lib/auth";
+import { assistantBlockedReason } from "@/lib/assistant/access";
 import { assistantOffResponse } from "@/lib/assistant/flag";
 import { prisma } from "@/lib/prisma";
 
@@ -20,6 +21,8 @@ export async function POST(request: Request) {
   const session = await getServerSession(authOptions);
   if (!session?.user) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   const organizationId = (session.user as Record<string, unknown>).organizationId as string;
+  const blocked = await assistantBlockedReason(organizationId);
+  if (blocked) return NextResponse.json({ error: blocked }, { status: 403 });
 
   const parsed = schema.safeParse(await request.json().catch(() => null));
   if (!parsed.success) return NextResponse.json({ error: "Invalid feedback" }, { status: 400 });

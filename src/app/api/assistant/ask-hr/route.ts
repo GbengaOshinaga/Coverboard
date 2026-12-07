@@ -3,6 +3,7 @@ import { getServerSession } from "next-auth";
 import { z } from "zod";
 import { authOptions } from "@/lib/auth";
 import { assistantOffResponse } from "@/lib/assistant/flag";
+import { assistantBlockedReason } from "@/lib/assistant/access";
 import { sendAskHr } from "@/lib/assistant/ask-hr";
 import { ASSISTANT_LIMITS } from "@/lib/assistant/contract";
 
@@ -18,6 +19,8 @@ export async function POST(request: Request) {
   const session = await getServerSession(authOptions);
   if (!session?.user) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   const su = session.user as Record<string, unknown>;
+  const blocked = await assistantBlockedReason(su.organizationId as string);
+  if (blocked) return NextResponse.json({ error: blocked }, { status: 403 });
 
   const parsed = schema.safeParse(await request.json().catch(() => null));
   if (!parsed.success) return NextResponse.json({ error: "Add a question to send." }, { status: 400 });

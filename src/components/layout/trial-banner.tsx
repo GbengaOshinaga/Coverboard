@@ -55,7 +55,7 @@ export function TrialBanner({
     >
       <span>
         {label}{" "}
-        <span className="opacity-80">
+        <span className="hidden sm:inline">
           Your data is always safe.{" "}
           <Link
             href="/settings/billing"

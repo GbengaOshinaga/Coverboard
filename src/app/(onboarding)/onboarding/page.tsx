@@ -15,6 +15,7 @@ import {
   getCountryPolicies,
 } from "@/lib/country-policies";
 import { Check, Plus, Trash2, ArrowRight, ArrowLeft, Globe, BookOpen, Users, Upload, Loader2, MailCheck } from "lucide-react";
+import { leaveTypeColor } from "@/lib/leave-colors";
 
 const INDUSTRY_OPTIONS = [
   { value: "", label: "Select an industry (optional)" },
@@ -385,7 +386,7 @@ export default function OnboardingPage() {
                   <div className="flex items-center gap-3">
                     <div
                       className="h-3.5 w-3.5 rounded-full"
-                      style={{ backgroundColor: lt.color }}
+                      style={{ backgroundColor: leaveTypeColor(lt) }}
                     />
                     <span className="text-sm font-medium">{lt.name}</span>
                   </div>

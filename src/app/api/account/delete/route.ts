@@ -17,7 +17,7 @@ export async function POST(request: Request) {
   const sessionUser = session.user as Record<string, unknown>;
   if (sessionUser.role !== "ADMIN") {
     return NextResponse.json(
-      { error: "Only organization admins can delete the account" },
+      { error: "Only admins can delete the account" },
       { status: 403 }
     );
   }
@@ -42,7 +42,7 @@ export async function POST(request: Request) {
     },
   });
   if (!org) {
-    return NextResponse.json({ error: "Organization not found" }, { status: 404 });
+    return NextResponse.json({ error: "Organisation not found" }, { status: 404 });
   }
 
   if (org.stripeSubscriptionId && stripe) {

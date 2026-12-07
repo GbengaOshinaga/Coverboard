@@ -57,7 +57,7 @@ export default async function NewRequestPage({
     : undefined;
 
   return (
-    <div className="max-w-2xl space-y-6">
+    <div className="space-y-6">
       <div>
         <h1 className="text-ink text-headline">
           Request time off

@@ -70,7 +70,7 @@ export function DayCell({
         <div className="flex items-center gap-1">
           <span
             className={cn(
-              "inline-flex h-5 w-5 items-center justify-center rounded-full text-[10px] tabular-nums sm:h-6 sm:w-6 sm:text-xs",
+              "inline-flex h-5 w-5 items-center justify-center rounded-full text-xs tabular-nums sm:h-6 sm:w-6",
               isToday && "font-semibold text-brand-pressed",
               !isToday && isCurrentMonth && "text-ink",
               !isToday && !isCurrentMonth && "text-stone"
@@ -89,7 +89,7 @@ export function DayCell({
           )}
         </div>
         {!expanded && events.length > 2 && (
-          <span className="text-[9px] text-stone sm:text-[10px]">
+          <span className="text-[11px] text-stone sm:text-xs">
             +{events.length - 2}
           </span>
         )}
@@ -99,17 +99,17 @@ export function DayCell({
         {holidays.map((holiday) => (
           <div
             key={holiday.id}
-            className="truncate rounded px-0.5 py-px text-[8px] font-medium bg-sand text-slate sm:px-1 sm:py-0.5 sm:text-[10px]"
+            className="rounded bg-sand px-0.5 py-px text-[10px] font-medium leading-tight tracking-tight text-slate sm:px-1 sm:py-0.5 sm:text-xs sm:tracking-normal"
             title={`${holiday.name} (${holiday.countryCode})`}
           >
             <span className="hidden sm:inline">{holiday.name}</span>
-            <span className="sm:hidden">{holiday.countryCode}</span>
+            <span className="block truncate sm:hidden">Holiday</span>
           </div>
         ))}
         {coverShifts.map((c) => (
           <div
             key={c.id}
-            className="truncate rounded bg-available-wash px-0.5 py-px text-[8px] font-medium text-available sm:px-1 sm:py-0.5 sm:text-[10px]"
+            className="truncate rounded bg-available-wash px-0.5 py-px text-[11px] font-medium text-available sm:px-1 sm:py-0.5 sm:text-xs"
             title={`${c.userName}, covering the ${c.shiftName} shift`}
           >
             {c.userName} · {c.shiftName}
@@ -122,7 +122,7 @@ export function DayCell({
             <div
               key={event.id}
               className={cn(
-                "truncate text-[8px] font-medium sm:text-[10px]",
+                "truncate text-[11px] font-medium sm:text-xs",
                 named ? "px-0.5 py-px sm:px-1 sm:py-0.5" : "h-1",
                 event.isStart && "rounded-l",
                 event.isEnd && "rounded-r",
@@ -138,7 +138,16 @@ export function DayCell({
               }
               title={`${event.userName}, ${event.leaveTypeName}${event.pending ? " (waiting for approval)" : ""}`}
             >
-              {named ? `${event.userName}${event.pending ? " (pending)" : ""}` : ""}
+              {named && (
+                <>
+                  {/* A phone's cell fits a first name. */}
+                  <span className={expanded ? "hidden" : "sm:hidden"}>{event.userName.split(" ")[0]}</span>
+                  <span className={expanded ? undefined : "hidden sm:inline"}>
+                    {event.userName}
+                    {event.pending ? " (pending)" : ""}
+                  </span>
+                </>
+              )}
             </div>
           );
         })}

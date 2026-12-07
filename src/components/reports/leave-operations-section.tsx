@@ -102,20 +102,20 @@ function KpiCard({
 }) {
   const toneCls =
     tone === "danger"
-      ? "bg-short-wash text-short"
+      ? "text-short"
       : tone === "warn"
-      ? "bg-rest-wash text-rest"
+      ? "text-rest"
       : tone === "good"
-      ? "bg-available-wash text-available"
-      : "bg-brand-wash text-brand-pressed";
+      ? "text-available"
+      : "text-stone";
   return (
-    <div className={`rounded-lg p-4 ${toneCls}`}>
-      <div className="flex items-center justify-between">
-        <p className="text-sm font-medium opacity-80">{label}</p>
-        <Icon className="h-4 w-4 opacity-60" />
+    <div className="rounded-lg border border-line bg-paper p-4">
+      <div className="flex items-start justify-between gap-2">
+        <p className="text-sm font-medium text-stone">{label}</p>
+        <Icon className={`mt-0.5 h-4 w-4 shrink-0 ${toneCls}`} />
       </div>
-      <p className="mt-2 text-3xl font-semibold">{value}</p>
-      {sub && <p className="mt-1 text-xs opacity-70">{sub}</p>}
+      <p className={`mt-2 text-headline tabular-nums ${tone === "danger" || tone === "warn" ? toneCls : "text-ink"}`}>{value}</p>
+      {sub && <p className="mt-1 text-xs text-stone">{sub}</p>}
     </div>
   );
 }

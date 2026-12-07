@@ -171,7 +171,6 @@ function SignupInner() {
                       (t) => t.name === PLAN_TIER_NAMES[k]
                     );
                     const selected = plan === k;
-                    const isFreeTier = k === "free";
                     return (
                       <button
                         type="button"
@@ -187,10 +186,10 @@ function SignupInner() {
                           {PLAN_TIER_NAMES[k]}
                         </div>
                         <div className="text-xs text-stone">
-                          {isFreeTier ? "Free" : `£${tier?.price_monthly}/month`}
+                          £{tier?.price_monthly}/month
                         </div>
                         <div className="mt-0.5 text-xs text-stone">
-                          {tier?.headcount}
+                          {tier?.headcount.replace("employees", "staff")}
                         </div>
                       </button>
                     );

@@ -11,6 +11,7 @@ import {
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Activity, Lock } from "lucide-react";
+import { auditActionLabel } from "@/lib/audit-labels";
 import { enumLabel } from "@/lib/utils";
 
 type ActivityEntry = {
@@ -31,41 +32,6 @@ type ApiResponse = {
   logs: ActivityEntry[];
   nextCursor: string | null;
 };
-
-/**
- * Plain-English label for each audit action. Anything not listed falls
- * back to the raw action string with underscores replaced by spaces.
- */
-const ACTION_LABEL: Record<string, string> = {
-  "team_member.created": "Added to team",
-  "team_member.updated": "Profile updated",
-  "team_member.deleted": "Removed from team",
-  "team_member.role_changed": "Role changed",
-  "team_member.bulk_imported": "Bulk imported",
-  "team_member.invite_resent": "Invite resent",
-  "team_member.viewed": "Profile viewed",
-  "leave_request.created": "Leave request created",
-  "leave_request.approved": "Leave request approved",
-  "leave_request.rejected": "Leave request rejected",
-  "leave_request.cancelled": "Leave request cancelled",
-  "leave_request.kit_days_updated": "KIT days updated",
-  "leave_request.dates_changed": "Absence dates changed",
-  "leave_request.fit_note_recorded": "Fit note recorded",
-  "leave_request.fit_note_removed": "Fit note removed",
-  "cover_offer.created": "Asked to cover a shift",
-  "cover_offer.accepted": "Accepted a cover request",
-  "cover_offer.declined": "Declined a cover request",
-  "cover_offer.cancelled": "Cover request withdrawn by manager",
-  "cover_offer.withdrawn": "Dropped out of a covered shift",
-  "leave_request.ssp_cap_reached": "SSP cap reached",
-  "leave_request.ssp_not_entitled": "No SSP: form SSP1 due",
-  "leave_request.cover_overridden": "Cover override applied",
-  "leave_request.sickness_viewed": "Sickness note viewed",
-};
-
-function actionLabel(action: string): string {
-  return ACTION_LABEL[action] ?? action.replace(/_/g, " ");
-}
 
 function actionTone(action: string): "default" | "outline" | "warning" {
   if (action.endsWith(".viewed")) return "outline";
@@ -199,7 +165,7 @@ export function ActivityLog({ memberId }: { memberId: string }) {
                     variant={actionTone(log.action)}
                     className="font-normal"
                   >
-                    {actionLabel(log.action)}
+                    {auditActionLabel(log.action)}
                   </Badge>
                   <span className="text-sm text-slate">
                     {log.actorEmail ?? "System"}

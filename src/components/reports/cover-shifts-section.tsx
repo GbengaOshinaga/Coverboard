@@ -110,7 +110,7 @@ export function CoverShiftsSection({ from, to }: { from: string; to: string }) {
                       {r.shiftName} · {r.startTime}–{r.endTime}
                     </td>
                     <td className="py-2 pr-4 text-slate">{r.locationName}</td>
-                    <td className="py-2 pr-4 text-slate">{r.coveringFor ?? "—"}</td>
+                    <td className="py-2 pr-4 text-slate">{r.coveringFor ?? "No one named"}</td>
                     <td className="py-2 text-right tabular-nums text-slate">{r.hours}h</td>
                   </tr>
                 ))}

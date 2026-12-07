@@ -117,22 +117,24 @@ export function RightToWorkCard({ memberId }: { memberId: string }) {
           <p className="text-sm text-stone">Loading…</p>
         ) : (
           <>
-            <Badge
-              variant={
-                status === "checked"
-                  ? "success"
-                  : status === "recheck_due"
-                    ? "warning"
-                    : status === "not_checked"
-                      ? "outline"
-                      : "error"
-              }
-            >
-              {rightToWorkLabel(status, {
-                expiresOn: latest?.expiresOn ? utc(latest.expiresOn) : null,
-                checkedOn: latest ? utc(latest.checkedOn) : null,
-              })}
-            </Badge>
+            <div>
+              <Badge
+                variant={
+                  status === "checked"
+                    ? "success"
+                    : status === "recheck_due"
+                      ? "warning"
+                      : status === "not_checked"
+                        ? "outline"
+                        : "error"
+                }
+              >
+                {rightToWorkLabel(status, {
+                  expiresOn: latest?.expiresOn ? utc(latest.expiresOn) : null,
+                  checkedOn: latest ? utc(latest.checkedOn) : null,
+                })}
+              </Badge>
+            </div>
 
             {checks.length > 0 && (
               <ul className="divide-y divide-line text-sm">

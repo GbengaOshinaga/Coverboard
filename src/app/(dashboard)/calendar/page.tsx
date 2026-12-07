@@ -4,6 +4,7 @@ import { useState, useEffect, useCallback, useMemo } from "react";
 import { addMonths, subMonths, addWeeks, subWeeks, format, endOfDay } from "date-fns";
 import { useSession } from "next-auth/react";
 import { MonthView, calendarRange } from "@/components/calendar/month-view";
+import { leaveColorKey } from "@/lib/leave-colors";
 import { AWAY_LEAVE_TYPE, canSeeLeaveReasons } from "@/lib/leave-privacy";
 import { Card, CardContent } from "@/components/ui/card";
 import { CalendarSkeleton } from "@/components/ui/skeleton";
@@ -255,7 +256,7 @@ export default function CalendarPage() {
 
       {/* Legend */}
       <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-stone">
-        <span className="font-medium">Legend:</span>
+        <span className="font-medium">Key:</span>
         {seesColleaguesAsAway && (
           <div className="flex items-center gap-1.5">
             <div className="h-2.5 w-2.5 rounded-full" style={{ backgroundColor: AWAY_LEAVE_TYPE.color }} />
@@ -270,22 +271,12 @@ export default function CalendarPage() {
           <div className="h-2.5 w-4 rounded-sm border border-pebble bg-paper" />
           Your request, waiting for approval
         </div>
-        <div className="flex items-center gap-1.5">
-          <div className="h-2.5 w-2.5 rounded-full bg-[#3b82f6]" />
-          Annual
-        </div>
-        <div className="flex items-center gap-1.5">
-          <div className="h-2.5 w-2.5 rounded-full bg-[#ef4444]" />
-          Sick
-        </div>
-        <div className="flex items-center gap-1.5">
-          <div className="h-2.5 w-2.5 rounded-full bg-[#8b5cf6]" />
-          Parental
-        </div>
-        <div className="flex items-center gap-1.5">
-          <div className="h-2.5 w-2.5 rounded-full bg-[#f59e0b]" />
-          Compassionate
-        </div>
+        {leaveColorKey(filteredLeaves.map((l) => l.leaveType)).map((k) => (
+          <div key={k.label} className="flex items-center gap-1.5">
+            <div className="h-2.5 w-2.5 rounded-full" style={{ backgroundColor: k.color }} />
+            {k.label}
+          </div>
+        ))}
         <div className="flex items-center gap-1.5">
           <div className="h-2.5 w-6 rounded bg-sand" />
           Public holiday

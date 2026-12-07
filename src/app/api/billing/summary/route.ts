@@ -38,7 +38,7 @@ export async function GET() {
   });
 
   if (!org) {
-    return NextResponse.json({ error: "Organization not found" }, { status: 404 });
+    return NextResponse.json({ error: "Organisation not found" }, { status: 404 });
   }
 
   let currentPeriodEnd = org.currentPeriodEnd;

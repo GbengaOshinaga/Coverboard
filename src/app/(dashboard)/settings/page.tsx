@@ -25,6 +25,7 @@ import { Input } from "@/components/ui/input";
 import { Dialog } from "@/components/ui/dialog";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useToast } from "@/components/ui/toast";
+import { LEAVE_COLOR, leaveTypeColor } from "@/lib/leave-colors";
 import { useAssistantSettings } from "@/components/assistant/assistant-provider";
 import { Plus, MessageSquare, CheckCircle, XCircle, User, ChevronRight, SquareKanban, ExternalLink, Unlink, Pencil, Trash2, AlertTriangle, Banknote, MapPin, CreditCard, MessageCircleQuestion } from "lucide-react";
 import { EarningsCoveragePanel } from "@/components/settings/earnings-coverage-panel";
@@ -142,7 +143,7 @@ export default function SettingsPage() {
   const [loading, setLoading] = useState(true);
   const [showAdd, setShowAdd] = useState(false);
   const [newName, setNewName] = useState("");
-  const [newColor, setNewColor] = useState("#6366f1");
+  const [newColor, setNewColor] = useState(LEAVE_COLOR);
   const [newDays, setNewDays] = useState("20");
   const [newIsPaid, setNewIsPaid] = useState(true);
   const [newCategory, setNewCategory] = useState<LeaveCategory>("PAID");
@@ -173,7 +174,7 @@ export default function SettingsPage() {
 
   const [editingType, setEditingType] = useState<LeaveType | null>(null);
   const [editName, setEditName] = useState("");
-  const [editColor, setEditColor] = useState("#6366f1");
+  const [editColor, setEditColor] = useState(LEAVE_COLOR);
   const [editDays, setEditDays] = useState("20");
   const [editIsPaid, setEditIsPaid] = useState(true);
   const [editCategory, setEditCategory] = useState<LeaveCategory>("PAID");
@@ -444,7 +445,7 @@ export default function SettingsPage() {
   function openEditType(lt: LeaveType) {
     setEditingType(lt);
     setEditName(lt.name);
-    setEditColor(lt.color);
+    setEditColor(leaveTypeColor(lt));
     setEditDays(String(lt.defaultDays));
     setEditIsPaid(lt.isPaid);
     setEditCategory(lt.category);
@@ -597,7 +598,7 @@ export default function SettingsPage() {
       toast("Leave type added", "success");
       setShowAdd(false);
       setNewName("");
-      setNewColor("#6366f1");
+      setNewColor(LEAVE_COLOR);
       setNewDays("20");
       setNewIsPaid(true);
       setNewCategory("PAID");
@@ -615,17 +616,18 @@ export default function SettingsPage() {
   }
 
   return (
-    <div className="max-w-3xl space-y-6">
-      <div className="mb-6">
+    <div className="grid grid-cols-1 items-start gap-6 xl:grid-cols-2">
+      <div className="col-span-full">
         <h1 className="text-ink text-headline">Settings</h1>
         <p className="text-sm text-stone">
           Manage your organisation and leave policies
         </p>
       </div>
 
+      <div className="col-span-full grid grid-cols-[repeat(auto-fit,minmax(min(100%,20rem),1fr))] gap-6">
       {/* Profile link */}
       <Link href="/settings/profile" className="block">
-        <Card className="cursor-pointer transition-colors hover:bg-mist">
+        <Card className="h-full cursor-pointer transition-colors hover:bg-mist">
           <CardContent className="py-4">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-3">
@@ -646,7 +648,7 @@ export default function SettingsPage() {
       {/* Billing link (admin only) */}
       {isAdmin && (
         <Link href="/settings/billing" className="block">
-          <Card className="cursor-pointer transition-colors hover:bg-mist">
+          <Card className="h-full cursor-pointer transition-colors hover:bg-mist">
             <CardContent className="py-4">
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-3">
@@ -668,7 +670,7 @@ export default function SettingsPage() {
       {/* Ask Coverboard link (admin only, once it's released) */}
       {isAdmin && assistant?.config.released && (
         <Link href="/settings/assistant" className="block">
-          <Card className="cursor-pointer transition-colors hover:bg-mist">
+          <Card className="h-full cursor-pointer transition-colors hover:bg-mist">
             <CardContent className="py-4">
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-3">
@@ -690,7 +692,7 @@ export default function SettingsPage() {
       {/* Locations link */}
       {canManage && orgSettings?.regionsEnabled && (
         <Link href="/settings/regions" className="block">
-          <Card className="cursor-pointer transition-colors hover:bg-mist">
+          <Card className="h-full cursor-pointer transition-colors hover:bg-mist">
             <CardContent className="py-4">
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-3">
@@ -709,7 +711,11 @@ export default function SettingsPage() {
         </Link>
       )}
 
-      {/* Organization info */}
+      </div>
+
+      {/* Short cards, packed into two columns on wide screens. */}
+      <div className="col-span-full -mb-6 gap-6 xl:mb-0 xl:columns-2 [&>*]:mb-6 [&>*]:break-inside-avoid">
+      {/* Organisation info */}
       <Card>
         <CardHeader>
           <CardTitle>Organisation</CardTitle>
@@ -719,7 +725,7 @@ export default function SettingsPage() {
           <div className="space-y-2">
             <div className="flex items-center justify-between">
               <span className="text-sm text-stone">Name</span>
-              <span className="text-sm font-medium">{orgName ?? "—"}</span>
+              <span className="text-sm font-medium">{orgName ?? "Not set"}</span>
             </div>
             <div className="flex items-center justify-between">
               <span className="text-sm text-stone">Your role</span>
@@ -890,6 +896,52 @@ export default function SettingsPage() {
                 </div>
               </div>
             )}
+          </CardContent>
+        </Card>
+      )}
+
+      {canManage && (ukReportLoading || ukReport) && (
+        <Card>
+          <CardHeader>
+            <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between sm:gap-4">
+              <div className="min-w-0 space-y-1.5">
+                <CardTitle>UK Compliance</CardTitle>
+                <CardDescription>
+                  Holiday usage, absence triggers, SSP, and parental leave tracking
+                </CardDescription>
+              </div>
+              {ukReport && (
+                <Link
+                  href="/reports"
+                  className="shrink-0 text-sm font-medium text-brand hover:underline"
+                >
+                  Open reports →
+                </Link>
+              )}
+            </div>
+          </CardHeader>
+          <CardContent className="space-y-3 text-sm text-slate">
+            {ukReportLoading ? (
+              <div className="space-y-2 py-2">
+                <Skeleton className="h-4 w-full" />
+                <Skeleton className="h-4 w-3/4" />
+                <Skeleton className="h-4 w-2/3" />
+              </div>
+            ) : ukReport ? (
+              <>
+                <p>Holiday usage rows: <strong>{ukReport.holidayUsage.length}</strong></p>
+                <p className="flex flex-wrap items-center gap-1">
+                  Bradford triggers above {ukReport.absenceTrigger.threshold}:{" "}
+                  <strong>{ukReport.absenceTrigger.rows.filter((r) => r.flagged).length}</strong>
+                  <TermHint term="bradford" />
+                </p>
+                <p className="flex flex-wrap items-center gap-1">
+                  Employees on SSP today: <strong>{peopleOnSspToday(ukReport.sspLiability)}</strong>
+                  <TermHint term="ssp" />
+                </p>
+                <p>Active parental leave cases: <strong>{ukReport.parentalTracker.length}</strong></p>
+              </>
+            ) : null}
           </CardContent>
         </Card>
       )}
@@ -1119,55 +1171,10 @@ export default function SettingsPage() {
           </CardContent>
         </Card>
       )}
-
-      {canManage && (ukReportLoading || ukReport) && (
-        <Card>
-          <CardHeader>
-            <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between sm:gap-4">
-              <div className="min-w-0 space-y-1.5">
-                <CardTitle>UK Compliance</CardTitle>
-                <CardDescription>
-                  Holiday usage, absence triggers, SSP, and parental leave tracking
-                </CardDescription>
-              </div>
-              {ukReport && (
-                <Link
-                  href="/reports"
-                  className="shrink-0 text-sm font-medium text-brand hover:underline"
-                >
-                  Open reports →
-                </Link>
-              )}
-            </div>
-          </CardHeader>
-          <CardContent className="space-y-3 text-sm text-slate">
-            {ukReportLoading ? (
-              <div className="space-y-2 py-2">
-                <Skeleton className="h-4 w-full" />
-                <Skeleton className="h-4 w-3/4" />
-                <Skeleton className="h-4 w-2/3" />
-              </div>
-            ) : ukReport ? (
-              <>
-                <p>Holiday usage rows: <strong>{ukReport.holidayUsage.length}</strong></p>
-                <p className="flex flex-wrap items-center gap-1">
-                  Bradford triggers above {ukReport.absenceTrigger.threshold}:{" "}
-                  <strong>{ukReport.absenceTrigger.rows.filter((r) => r.flagged).length}</strong>
-                  <TermHint term="bradford" />
-                </p>
-                <p className="flex flex-wrap items-center gap-1">
-                  Employees on SSP today: <strong>{peopleOnSspToday(ukReport.sspLiability)}</strong>
-                  <TermHint term="ssp" />
-                </p>
-                <p>Active parental leave cases: <strong>{ukReport.parentalTracker.length}</strong></p>
-              </>
-            ) : null}
-          </CardContent>
-        </Card>
-      )}
+      </div>
 
       {orgSettings?.hasUkEmployees && earningsCoverage && canManage && (
-        <Card>
+        <Card className="col-span-full">
           <CardHeader>
             <div className="flex items-start justify-between gap-3">
               <div className="min-w-0 space-y-2">
@@ -1192,7 +1199,7 @@ export default function SettingsPage() {
 
       {/* Leave types (admin only) */}
       {isAdmin && (
-        <Card>
+        <Card className="col-span-full">
         <CardHeader>
           <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between sm:gap-4">
             <div className="min-w-0 flex-1 space-y-1.5">
@@ -1280,7 +1287,7 @@ export default function SettingsPage() {
                   <div className="flex items-center gap-3">
                     <div
                       className="h-4 w-4 rounded-full"
-                      style={{ backgroundColor: lt.color }}
+                      style={{ backgroundColor: leaveTypeColor(lt) }}
                     />
                     <span className="text-sm font-medium">{lt.name}</span>
                     {glossaryKeyForLeaveType(lt.name) && <TermHint term={glossaryKeyForLeaveType(lt.name)!} />}
@@ -1320,7 +1327,7 @@ export default function SettingsPage() {
 
       {/* Country policies */}
       {isAdmin && (
-        <Card>
+        <Card className="col-span-full">
           <CardHeader>
             <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between sm:gap-4">
               <div className="min-w-0 flex-1 space-y-1.5">
@@ -1366,7 +1373,7 @@ export default function SettingsPage() {
                           <div className="flex items-center gap-2">
                             <div
                               className="h-3 w-3 rounded-full"
-                              style={{ backgroundColor: p.leaveType.color }}
+                              style={{ backgroundColor: leaveTypeColor(p.leaveType) }}
                             />
                             <span className="font-medium text-ink">
                               {p.leaveType.name}
@@ -2095,13 +2102,13 @@ export default function SettingsPage() {
 
       {isAdmin && orgSettings && (
         orgSettings.deletionScheduledFor ? (
-          <Card id="danger-zone" className="border-short/25 scroll-mt-6">
+          <Card id="danger-zone" className="col-span-full scroll-mt-6 border-short/25">
             <CardHeader>
               <CardTitle className="text-short">
                 Account scheduled for deletion
               </CardTitle>
               <CardDescription>
-                Your organization is in the 30-day grace period before permanent
+                Your organisation is in the 30-day grace period before permanent
                 deletion.
               </CardDescription>
             </CardHeader>
@@ -2130,7 +2137,7 @@ export default function SettingsPage() {
             </CardContent>
           </Card>
         ) : (
-          <Card id="danger-zone" className="border-short/25 scroll-mt-6">
+          <Card id="danger-zone" className="col-span-full scroll-mt-6 border-short/25">
             <CardHeader>
               <CardTitle className="text-short">Danger zone</CardTitle>
               <CardDescription>

@@ -492,10 +492,10 @@ export function BulkImportDialog({
                           )}
                         </td>
                         <td className="px-3 py-2 text-slate">
-                          {row.name || <em className="text-stone">—</em>}
+                          {row.name || <span className="text-stone">Missing</span>}
                         </td>
                         <td className="px-3 py-2 text-slate">
-                          {row.email || <em className="text-stone">—</em>}
+                          {row.email || <span className="text-stone">Missing</span>}
                         </td>
                         <td className="px-3 py-2 text-slate">{enumLabel(row.role)}</td>
                         <td className="px-3 py-2 text-slate">
