@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { getServerSession } from "next-auth";
 import { z } from "zod";
 import { authOptions } from "@/lib/auth";
+import { assistantOffResponse } from "@/lib/assistant/flag";
 import { sendAskHr } from "@/lib/assistant/ask-hr";
 import { ASSISTANT_LIMITS } from "@/lib/assistant/contract";
 
@@ -12,6 +13,8 @@ const schema = z.object({
 
 /** The panel's Ask HR: emails the team's admins, replying to the person asking. */
 export async function POST(request: Request) {
+  const off = assistantOffResponse();
+  if (off) return off;
   const session = await getServerSession(authOptions);
   if (!session?.user) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   const su = session.user as Record<string, unknown>;

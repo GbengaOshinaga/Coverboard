@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { getServerSession } from "next-auth";
 import { z } from "zod";
 import { authOptions } from "@/lib/auth";
+import { assistantOffResponse } from "@/lib/assistant/flag";
 import { prisma } from "@/lib/prisma";
 
 const schema = z.object({
@@ -14,6 +15,8 @@ const schema = z.object({
  * null takes the rating back.
  */
 export async function POST(request: Request) {
+  const off = assistantOffResponse();
+  if (off) return off;
   const session = await getServerSession(authOptions);
   if (!session?.user) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   const organizationId = (session.user as Record<string, unknown>).organizationId as string;

@@ -3,6 +3,7 @@
  */
 import { prisma } from "@/lib/prisma";
 import { assistantQuestionsForPlan, type AnyPlan } from "@/lib/plans";
+import { isAssistantMock, isAssistantReleased } from "./flag";
 import { ASSISTANT_LIMITS, usageMonth, type AssistantContext } from "./contract";
 
 type Role = AssistantContext["role"];
@@ -19,14 +20,6 @@ export type AssistantAccess = {
   limit: number;
   used: number;
 };
-
-/**
- * Example answers while the AI isn't connected: set ASSISTANT_MOCK=1 locally.
- * Never on in production, so customers can't be shown made-up figures.
- */
-export function isAssistantMock(): boolean {
-  return process.env.ASSISTANT_MOCK === "1" && process.env.VERCEL_ENV !== "production";
-}
 
 export async function getAssistantAccess(organizationId: string, plan: AnyPlan | null | undefined): Promise<AssistantAccess> {
   const [org, usage] = await Promise.all([
@@ -58,6 +51,8 @@ export function canAskAboutTeam(role: Role, access: Pick<AssistantAccess, "teamQ
 
 /** What the panel needs to know, passed from the dashboard layout. */
 export type AssistantClientConfig = {
+  /** The site-wide switch (flag.ts). Off: no sign of it anywhere. */
+  released: boolean;
   available: boolean;
   planIncluded: boolean;
   sicknessAllowed: boolean;
@@ -71,8 +66,20 @@ export async function getAssistantClientConfig(
   plan: AnyPlan | null | undefined,
   role: Role
 ): Promise<AssistantClientConfig> {
+  if (!isAssistantReleased()) {
+    return {
+      released: false,
+      available: false,
+      planIncluded: false,
+      sicknessAllowed: false,
+      canAskAboutTeam: false,
+      isAdmin: role === "ADMIN",
+      mock: false,
+    };
+  }
   const access = await getAssistantAccess(organizationId, plan);
   return {
+    released: true,
     available: access.available,
     planIncluded: access.planIncluded,
     sicknessAllowed: access.sicknessAllowed,

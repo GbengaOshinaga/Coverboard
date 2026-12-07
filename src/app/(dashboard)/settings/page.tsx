@@ -25,6 +25,7 @@ import { Input } from "@/components/ui/input";
 import { Dialog } from "@/components/ui/dialog";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useToast } from "@/components/ui/toast";
+import { useAssistantSettings } from "@/components/assistant/assistant-provider";
 import { Plus, MessageSquare, CheckCircle, XCircle, User, ChevronRight, SquareKanban, ExternalLink, Unlink, Pencil, Trash2, AlertTriangle, Banknote, MapPin, CreditCard, MessageCircleQuestion } from "lucide-react";
 import { EarningsCoveragePanel } from "@/components/settings/earnings-coverage-panel";
 import { Select } from "@/components/ui/select";
@@ -136,6 +137,7 @@ type EarningsCoverage = {
 type UKComplianceReport = UkComplianceReport;
 
 export default function SettingsPage() {
+  const assistant = useAssistantSettings();
   const [leaveTypes, setLeaveTypes] = useState<LeaveType[]>([]);
   const [loading, setLoading] = useState(true);
   const [showAdd, setShowAdd] = useState(false);
@@ -663,8 +665,8 @@ export default function SettingsPage() {
         </Link>
       )}
 
-      {/* Ask Coverboard link (admin only) */}
-      {isAdmin && (
+      {/* Ask Coverboard link (admin only, once it's released) */}
+      {isAdmin && assistant?.config.released && (
         <Link href="/settings/assistant" className="block">
           <Card className="cursor-pointer transition-colors hover:bg-mist">
             <CardContent className="py-4">

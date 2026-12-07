@@ -2,12 +2,12 @@ import { NextResponse } from "next/server";
 import { getServerSession } from "next-auth";
 import { safeValidateUIMessages, type UIMessage } from "ai";
 import { authOptions } from "@/lib/auth";
+import { assistantOffResponse, isAssistantMock } from "@/lib/assistant/flag";
 import { prisma } from "@/lib/prisma";
 import {
   canAskAboutTeam,
   countAssistantQuestion,
   getAssistantAccess,
-  isAssistantMock,
 } from "@/lib/assistant/access";
 import { ASSISTANT_LIMITS, type AssistantContext } from "@/lib/assistant/contract";
 import { handleAssistantChat } from "@/lib/assistant/agent";
@@ -19,6 +19,8 @@ import { mockAssistantResponse } from "@/lib/assistant/mock";
  * example answers when ASSISTANT_MOCK=1.
  */
 export async function POST(request: Request) {
+  const off = assistantOffResponse();
+  if (off) return off;
   const session = await getServerSession(authOptions);
   if (!session?.user) return NextResponse.json({ error: "Sign in to use Ask Coverboard." }, { status: 401 });
   const su = session.user as Record<string, unknown>;

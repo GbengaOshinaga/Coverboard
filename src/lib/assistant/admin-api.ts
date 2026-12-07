@@ -3,11 +3,14 @@ import { NextResponse } from "next/server";
 import { getServerSession } from "next-auth";
 import { z } from "zod";
 import { authOptions } from "@/lib/auth";
+import { assistantOffResponse } from "./flag";
 
 export type AdminSession = { orgId: string; actor: { id: string; email: string; role: string } };
 
 /** The signed-in admin, or the response to send instead. */
 export async function requireAssistantAdmin(): Promise<AdminSession | NextResponse> {
+  const off = assistantOffResponse();
+  if (off) return off;
   const session = await getServerSession(authOptions);
   if (!session?.user) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   const su = session.user as Record<string, unknown>;

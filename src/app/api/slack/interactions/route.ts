@@ -16,6 +16,7 @@ import {
   answerTextFromBlocks,
   questionFromAskHrValue,
 } from "@/lib/slack-assistant";
+import { isAssistantReleased } from "@/lib/assistant/flag";
 
 export async function POST(request: Request) {
   if (!isSlackAppConfigured()) {
@@ -177,6 +178,7 @@ async function handleAssistantAction(
   action: { action_id: string; value: string },
   tell: (text: string) => Promise<Response>
 ) {
+  if (!isAssistantReleased()) return tell("Ask Coverboard isn't available at the moment.");
   const integration = await getSlackIntegrationByTeamId(payload.team.id);
   if (!integration) return tell("This Slack workspace is not connected to Coverboard.");
   const locked = slackLockedMessage(integration);

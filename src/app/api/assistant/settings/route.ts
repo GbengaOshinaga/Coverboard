@@ -2,7 +2,8 @@ import { NextResponse } from "next/server";
 import { z } from "zod";
 import { prisma } from "@/lib/prisma";
 import { recordAudit, requestAuditContext } from "@/lib/audit";
-import { getAssistantAccess, isAssistantMock, usageResetsOn } from "@/lib/assistant/access";
+import { getAssistantAccess, usageResetsOn } from "@/lib/assistant/access";
+import { isAssistantMock } from "@/lib/assistant/flag";
 import { requireAssistantAdmin } from "@/lib/assistant/admin-api";
 
 async function load(orgId: string) {
