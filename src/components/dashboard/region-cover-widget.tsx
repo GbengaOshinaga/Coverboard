@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { prisma } from "@/lib/prisma";
 import { computeDailyCover } from "@/lib/regionCover";
+import { coverSummary } from "@/lib/cover-summary";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { MapPin, ShieldCheck, AlertTriangle } from "lucide-react";
 
@@ -141,12 +142,6 @@ export async function RegionCoverWidget({
     })
   );
 
-  const breachCount = rows.filter(
-    (r) => !r.coverNotRequired && !r.ok && !r.notSetUp
-  ).length;
-  const notSetUpCount = rows.filter((r) => !r.coverNotRequired && r.notSetUp).length;
-  const noCoverToday = rows.every((r) => r.coverNotRequired);
-
   return (
     <Card>
       <CardHeader>
@@ -157,13 +152,7 @@ export async function RegionCoverWidget({
               Cover today
             </CardTitle>
             <CardDescription>
-              {noCoverToday
-                ? "None of your locations require cover today."
-                : breachCount > 0
-                ? `${breachCount} location${breachCount === 1 ? "" : "s"} below minimum cover.`
-                : notSetUpCount > 0
-                ? `${notSetUpCount} location${notSetUpCount === 1 ? " needs" : "s need"} working patterns before cover can be checked.`
-                : "All locations meeting minimum cover."}
+              {coverSummary(rows, showCoverCandidates)}
             </CardDescription>
           </div>
         </div>
