@@ -10,7 +10,7 @@ const DATE_FMT = new Intl.DateTimeFormat("en-GB", {
 /**
  * Persistent red banner shown across the dashboard when an admin has
  * scheduled the org for deletion. Members see a softer copy; admins get a
- * direct link to Settings → Danger zone where they can cancel and keep their
+ * direct link to Settings → Delete organisation where they can cancel and keep their
  * data. Returns null when no deletion is pending.
  */
 export function DeletionScheduledBanner({

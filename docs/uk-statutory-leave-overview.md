@@ -15,13 +15,13 @@ Every worker is entitled to at least 5.6 weeks of paid holiday per year. For som
 
 A few things employers commonly get wrong:
 
-**Bank holidays.** The 28-day minimum can include bank holidays or be on top of them — the choice is yours as an employer, but it must be clearly stated in the employment contract. Coverboard lets you configure this per company under **Settings → UK Compliance → Bank holiday treatment**.
+**Bank holidays.** The 28-day minimum can include bank holidays or be on top of them — the choice is yours as an employer, but it must be clearly stated in the employment contract. Coverboard lets you configure this per company under **Settings → Holiday rules → Bank holiday treatment**.
 
 **Part-time workers.** They get the same entitlement proportionally. Someone working 3 days a week gets (3 ÷ 5) × 28 = 16.8 days, rounded up to 17. Coverboard calculates this automatically using the **Days worked per week** field on the team member profile.
 
 **Irregular-hours and zero-hours workers.** For workers whose hours vary, you can't use "days per week." Since April 2024 their holiday accrues at **12.07% of the hours they actually work**, and is tracked and taken in **hours**, not days. Coverboard does this automatically for employees set to **Variable hours** or **Zero-hours**: their holiday balance shows in hours (with a rough days equivalent), and leave is booked and deducted in hours. The 12.07% already includes bank holidays.
 
-**Carry-over.** By default, unused annual leave cannot be carried over to the next leave year — it is use it or lose it. However you can configure a carry-over allowance of up to 8 days under **Settings → UK Compliance → Carry-over**. The system will automatically flag balances that expire.
+**Carry-over.** By default, unused annual leave cannot be carried over to the next leave year — it is use it or lose it. However you can configure a carry-over allowance of up to 8 days under **Settings → Holiday rules → Carry-over**. The system will automatically flag balances that expire.
 
 **You cannot pay in lieu of holiday** — except when employment ends. Employees must actually take their leave.
 
