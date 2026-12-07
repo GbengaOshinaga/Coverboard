@@ -68,9 +68,23 @@ const config: Config = {
           from: { opacity: "0", transform: "translateY(8px)" },
           to: { opacity: "1", transform: "translateY(0)" },
         },
+        // Ask Coverboard: each piece of an answer as it arrives. Short, as it
+        // happens on every answer (interfaces.dev cheat sheet: keep frequent
+        // motion fast).
+        "answer-in": {
+          from: { opacity: "0", transform: "translateY(8px)", filter: "blur(4px)" },
+          to: { opacity: "1", transform: "translateY(0)", filter: "blur(0)" },
+        },
+        // Swapping one icon for another (send ↔ stop).
+        "icon-in": {
+          from: { opacity: "0", transform: "scale(0.25)", filter: "blur(4px)" },
+          to: { opacity: "1", transform: "scale(1)", filter: "blur(0)" },
+        },
       },
       animation: {
         rise: "rise 0.5s ease-out both",
+        "answer-in": "answer-in 200ms cubic-bezier(0.25, 0.46, 0.45, 0.94) both",
+        "icon-in": "icon-in 150ms ease-out both",
       },
       typography: {
         DEFAULT: {

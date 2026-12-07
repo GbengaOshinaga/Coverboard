@@ -20,14 +20,35 @@
  */
 import type { UIMessage } from "ai";
 import type { AssistantContext } from "./contract";
+import { createUIMessageStreamResponse, streamText, toUIMessageStream } from "ai";
+import { createOpenAICompatible } from "@ai-sdk/openai-compatible";
+import { buildInstructions } from "./instructions";
+
+function lastUserText(messages: UIMessage[]): string {
+  const last = [...messages].reverse().find((m) => m.role === "user");
+  return (last?.parts ?? [])
+    .map((p) => (p.type === "text" ? p.text : ""))
+    .join(" ")
+    .trim();
+}
+
+const ollama = createOpenAICompatible({
+  name: "ollama",
+  baseURL: "http://127.0.0.1:11434/v1",
+});
 
 export async function handleAssistantChat(input: {
   messages: UIMessage[];
   context: AssistantContext;
 }): Promise<Response> {
-  void input;
-  return Response.json(
-    { error: "Ask Coverboard isn't connected yet. Set ASSISTANT_MOCK=1 to try example answers." },
-    { status: 501 }
-  );
+  const { messages, context } = input;
+  const text = lastUserText(messages);
+
+  const result = streamText({
+    model: ollama("gemma4:e2b"),
+    instructions: buildInstructions(context, new Date().toISOString()),
+    prompt: text,
+  });
+  
+  return createUIMessageStreamResponse({ stream: toUIMessageStream({ stream: result.stream }) });
 }
