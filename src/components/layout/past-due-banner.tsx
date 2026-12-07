@@ -8,11 +8,11 @@ import Link from "next/link";
 export function PastDueBanner({ subscriptionStatus, isAdmin }: { subscriptionStatus: string | null; isAdmin: boolean }) {
   if (!isAdmin || subscriptionStatus !== "past_due") return null;
   return (
-    <div className="flex flex-wrap items-center justify-between gap-2 border-b border-red-200 bg-red-50 px-4 py-2 text-sm text-red-900">
+    <div className="flex flex-wrap items-center justify-between gap-2 border-b border-short/25 bg-short-wash px-4 py-2 text-sm text-short">
       <span>Your last payment didn&apos;t go through. Stripe will try again; update your card to keep your plan.</span>
       <Link
         href="/settings/billing/add-payment?update=1"
-        className="font-medium text-red-700 underline underline-offset-2 hover:text-red-900"
+        className="font-medium text-short underline underline-offset-2 hover:text-short"
       >
         Update payment details →
       </Link>

@@ -17,9 +17,9 @@ const fmt = (iso: string) => DAY.format(new Date(`${iso}T00:00:00Z`));
 const todayIso = () => new Date().toISOString().slice(0, 10);
 
 const VERB: Record<Answer["status"], { text: string; cls: string }> = {
-  ACCEPTED: { text: "will cover", cls: "text-emerald-700" },
-  DECLINED: { text: "can't cover", cls: "text-gray-600" },
-  WITHDRAWN: { text: "dropped out of", cls: "text-red-700" },
+  ACCEPTED: { text: "will cover", cls: "text-available" },
+  DECLINED: { text: "can't cover", cls: "text-slate" },
+  WITHDRAWN: { text: "dropped out of", cls: "text-short" },
 };
 
 export function CoverUpdatesList({ answers }: { answers: Answer[] }) {
@@ -43,16 +43,16 @@ export function CoverUpdatesList({ answers }: { answers: Answer[] }) {
     <Card>
       <CardHeader className="pb-2">
         <CardTitle className="flex items-center gap-2 text-base">
-          <Hand className="h-4 w-4 text-gray-500" />
+          <Hand className="h-4 w-4 text-stone" />
           Cover updates
         </CardTitle>
       </CardHeader>
       <CardContent>
-        <ul className="divide-y divide-gray-100 text-sm">
+        <ul className="divide-y divide-line text-sm">
           {rows.map((a) => (
             <li key={a.id} className="flex flex-wrap items-center justify-between gap-2 py-2">
               <span>
-                <span className="font-medium text-gray-900">{a.personName}</span>{" "}
+                <span className="font-medium text-ink">{a.personName}</span>{" "}
                 <span className={VERB[a.status].cls}>{VERB[a.status].text}</span>{" "}
                 {a.shiftName} · {fmt(a.date)}
               </span>
@@ -60,18 +60,18 @@ export function CoverUpdatesList({ answers }: { answers: Answer[] }) {
                 <button
                   type="button"
                   onClick={() => (confirm === a.id ? withdraw(a.id) : setConfirm(a.id))}
-                  className={`text-xs ${confirm === a.id ? "font-medium text-red-700" : "text-gray-500 hover:text-gray-800"}`}
+                  className={`text-xs ${confirm === a.id ? "font-medium text-short" : "text-stone hover:text-slate"}`}
                 >
                   {confirm === a.id ? "Take them off? (emails them)" : "Withdraw"}
                 </button>
               )}
               {a.status === "WITHDRAWN" && a.date >= todayIso() && (
-                <span className="text-xs font-medium text-red-700">Shift is short again</span>
+                <span className="text-xs font-medium text-short">Shift is short again</span>
               )}
             </li>
           ))}
         </ul>
-        {error && <p className="mt-1 text-xs text-red-700">{error}</p>}
+        {error && <p className="mt-1 text-xs text-short">{error}</p>}
       </CardContent>
     </Card>
   );

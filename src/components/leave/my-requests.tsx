@@ -82,7 +82,7 @@ export function MyRequests({
     if (items.length === 0) return null;
     return (
       <div className="space-y-3">
-        <h3 className="text-sm font-semibold text-gray-900">{title}</h3>
+        <h3 className="text-sm font-semibold text-ink">{title}</h3>
         {items.map((r) => (
           <RequestCard
             key={r.id}
@@ -99,8 +99,8 @@ export function MyRequests({
 
   if (requests.length === 0) {
     return (
-      <div className="rounded-lg border border-dashed border-gray-200 p-8 text-center">
-        <p className="text-sm text-gray-500">
+      <div className="rounded-lg border border-dashed border-line p-8 text-center">
+        <p className="text-sm text-stone">
           You haven&apos;t requested any time off yet.
         </p>
       </div>

@@ -110,7 +110,7 @@ export function LogSicknessForm({
     const sameDay = logged.startDate === logged.endDate;
     return (
       <div className="space-y-4">
-        <div className="flex items-start gap-2 rounded-md border border-emerald-200 bg-emerald-50 px-3 py-2.5 text-sm text-emerald-900">
+        <div className="flex items-start gap-2 rounded-md border border-available/25 bg-available-wash px-3 py-2.5 text-sm text-available">
           <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0" />
           <span>
             <strong>{logged.name}</strong> logged as off sick{" "}
@@ -123,7 +123,7 @@ export function LogSicknessForm({
         </div>
 
         {logged.ssp1 && (
-          <p className="rounded-md border border-amber-200 bg-amber-50 px-3 py-2.5 text-sm text-amber-900">
+          <p className="rounded-md border border-rest/25 bg-rest-wash px-3 py-2.5 text-sm text-rest">
             {ssp1Summary(logged.ssp1)} Tick &ldquo;{logged.ssp1.reason}&rdquo;{" "}
             <a href={SSP1_FORM_URL} target="_blank" rel="noopener noreferrer" className="font-medium underline">
               Form SSP1 on GOV.UK
@@ -145,7 +145,7 @@ export function LogSicknessForm({
           </Button>
           <Link
             href="/dashboard"
-            className="text-sm font-medium text-gray-600 hover:text-gray-900"
+            className="text-sm font-medium text-slate hover:text-ink"
           >
             Back to dashboard
           </Link>
@@ -156,9 +156,9 @@ export function LogSicknessForm({
 
   if (sicknessTypes.length === 0) {
     return (
-      <p className="text-sm text-gray-600">
+      <p className="text-sm text-slate">
         There&apos;s no sickness leave type set up yet. Add one in{" "}
-        <Link href="/settings" className="font-medium text-brand-600 hover:underline">
+        <Link href="/settings" className="font-medium text-brand hover:underline">
           Settings
         </Link>{" "}
         first.
@@ -169,7 +169,7 @@ export function LogSicknessForm({
   return (
     <form onSubmit={handleSubmit} className="space-y-5">
       {error && (
-        <div className="rounded-md bg-red-50 p-3 text-sm text-red-700">{error}</div>
+        <div className="rounded-md bg-short-wash p-3 text-sm text-short">{error}</div>
       )}
 
       <Select
@@ -220,18 +220,18 @@ export function LogSicknessForm({
       )}
 
       <div className="space-y-1">
-        <label htmlFor="note" className="block text-sm font-medium text-gray-700">
+        <label htmlFor="note" className="block text-sm font-medium text-slate">
           Note (optional)
         </label>
         <textarea
           id="note"
           rows={2}
-          className="w-full rounded-md border border-gray-300 px-3 py-2 text-base sm:text-sm placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-transparent"
+          className="w-full min-h-11 rounded-md border border-line bg-paper px-3.5 py-2.5 text-base sm:text-sm placeholder:text-stone focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand"
           placeholder="e.g. Called in at 7:10"
           value={note}
           onChange={(e) => setNote(e.target.value)}
         />
-        <p className="text-xs text-gray-500">
+        <p className="text-xs text-stone">
           No diagnosis needed. Keep medical details out of the note.
         </p>
       </div>

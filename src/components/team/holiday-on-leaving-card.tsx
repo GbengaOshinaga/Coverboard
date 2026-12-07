@@ -36,22 +36,22 @@ export function HolidayOnLeavingCard({ memberId }: { memberId: string }) {
           was agreed in writing beforehand.
         </CardDescription>
       </CardHeader>
-      <CardContent className="space-y-2 text-sm text-gray-700">
+      <CardContent className="space-y-2 text-sm text-slate">
         {!report ? (
-          <p className="text-gray-500">Loading…</p>
+          <p className="text-stone">Loading…</p>
         ) : (
           <>
             <table className="w-full text-sm">
               <tbody>
                 <tr>
-                  <td className="py-1 text-gray-500">
+                  <td className="py-1 text-stone">
                     Built up in {report.leaveYear} by {fmt(report.lastDay)}
                   </td>
-                  <td className="py-1 text-right font-mono">{n(report.accrued)}</td>
+                  <td className="py-1 text-right tabular-nums">{n(report.accrued)}</td>
                 </tr>
                 {report.unit === "days" && (
                   <tr>
-                    <td className="py-1 pl-3 text-xs text-gray-400" colSpan={2}>
+                    <td className="py-1 pl-3 text-xs text-stone" colSpan={2}>
                       {n(report.yearEntitlement)} for the year × {Math.round(report.proportion * 1000) / 10}% of it worked
                       {report.bankHolidaysOnTop
                         ? ` (includes ${report.bankHolidaysOnTop.inYear} bank holidays given on top)`
@@ -60,20 +60,20 @@ export function HolidayOnLeavingCard({ memberId }: { memberId: string }) {
                   </tr>
                 )}
                 <tr>
-                  <td className="py-1 text-gray-500">Carried over from earlier years and still owed</td>
-                  <td className="py-1 text-right font-mono">
+                  <td className="py-1 text-stone">Carried over from earlier years and still owed</td>
+                  <td className="py-1 text-right tabular-nums">
                     {report.carriedOver > 0 ? `+ ${n(report.carriedOver)}` : "none"}
                   </td>
                 </tr>
                 <tr>
-                  <td className="py-1 text-gray-500">
+                  <td className="py-1 text-stone">
                     Taken{report.bankHolidaysOnTop ? ` (with ${report.bankHolidaysOnTop.byLastDay} bank holidays)` : ""}
                   </td>
-                  <td className="py-1 text-right font-mono">− {n(report.taken)}</td>
+                  <td className="py-1 text-right tabular-nums">− {n(report.taken)}</td>
                 </tr>
-                <tr className="border-t border-gray-100 font-semibold text-gray-900">
+                <tr className="border-t border-line font-semibold text-ink">
                   <td className="py-1">{report.owed >= 0 ? "To pay" : "Taken over"}</td>
-                  <td className="py-1 text-right font-mono">{n(Math.abs(report.owed))}</td>
+                  <td className="py-1 text-right tabular-nums">{n(Math.abs(report.owed))}</td>
                 </tr>
               </tbody>
             </table>
@@ -90,7 +90,7 @@ export function HolidayOnLeavingCard({ memberId }: { memberId: string }) {
               </p>
             )}
             {report.pending > 0 && (
-              <p className="text-xs text-amber-700">
+              <p className="text-xs text-rest">
                 {n(report.pending)} still waiting for approval before their last day {report.pending === 1 ? "isn't" : "aren't"}{" "}
                 counted as taken.
               </p>

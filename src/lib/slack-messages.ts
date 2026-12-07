@@ -159,7 +159,7 @@ export function buildBalanceMessage(
     elements: [
       {
         type: "mrkdwn",
-        text: `Balance for *${userName}* as of ${new Date().toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" })}`,
+        text: `Balance for *${userName}* as of ${new Date().toLocaleDateString("en-GB", { month: "long", day: "numeric", year: "numeric" })}`,
       },
     ],
   });

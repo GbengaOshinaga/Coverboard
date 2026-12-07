@@ -62,16 +62,16 @@ function BalanceCard({
     <div
       className={
         prominent
-          ? "rounded-lg border border-brand-100 bg-brand-50/40 p-4"
-          : "rounded-lg border border-gray-100 p-3 transition-colors hover:border-gray-200 hover:bg-gray-100"
+          ? "rounded-lg border border-brand/25 bg-brand-wash/40 p-4"
+          : "rounded-lg border border-line p-3 transition-colors hover:border-line hover:bg-mist"
       }
     >
       <div className="mb-2 flex items-center justify-between gap-2">
         <span
           className={`min-w-0 truncate text-sm ${
             prominent
-              ? "font-semibold text-gray-900"
-              : "font-medium text-gray-700"
+              ? "font-semibold text-ink"
+              : "font-medium text-slate"
           }`}
         >
           {balance.leaveTypeName}
@@ -81,13 +81,13 @@ function BalanceCard({
             hasHoursLogged ? (
               <>
                 <span
-                  className={`font-bold ${prominent ? "text-2xl" : "text-sm"} ${
-                    isLow ? "text-red-600" : "text-gray-900"
+                  className={`font-semibold ${prominent ? "text-2xl" : "text-sm"} ${
+                    isLow ? "text-short" : "text-ink"
                   }`}
                 >
                   {balance.remaining.toFixed(1)}
                 </span>
-                <span className="text-xs text-gray-400">
+                <span className="text-xs text-stone">
                   / {hoursAccrued.toFixed(1)} hrs
                   {remainingDaysEquiv !== null
                     ? ` (≈ ${remainingDaysEquiv.toFixed(1)} days)`
@@ -95,27 +95,27 @@ function BalanceCard({
                 </span>
               </>
             ) : (
-              <span className="text-xs font-medium text-gray-500">
+              <span className="text-xs font-medium text-stone">
                 Accrues from logged hours
               </span>
             )
           ) : isAccruing ? (
             <>
               <span
-                className={`font-bold ${prominent ? "text-2xl" : "text-sm"} ${
-                  isLow ? "text-red-600" : "text-gray-900"
+                className={`font-semibold ${prominent ? "text-2xl" : "text-sm"} ${
+                  isLow ? "text-short" : "text-ink"
                 }`}
               >
                 {balance.remaining}
               </span>
-              <span className="text-xs text-gray-400">
+              <span className="text-xs text-stone">
                 / {balance.allowance} {prominent ? "days left" : "remaining"}
                 {balance.allowanceWeeks !== undefined &&
                   ` (${balance.allowanceWeeks} week${balance.allowanceWeeks === 1 ? "" : "s"})`}
               </span>
             </>
           ) : (
-            <span className="text-xs font-medium text-gray-500">
+            <span className="text-xs font-medium text-stone">
               {natureLabel(balance.leaveTypeName)}
             </span>
           )}
@@ -129,7 +129,7 @@ function BalanceCard({
         <div
           className={`${
             prominent ? "h-2" : "h-1.5"
-          } w-full overflow-hidden rounded-full bg-gray-200`}
+          } w-full overflow-hidden rounded-full bg-sand`}
         >
           <div className="flex h-full">
             <div
@@ -155,7 +155,7 @@ function BalanceCard({
         <div aria-hidden className="h-1.5" />
       )}
 
-      <div className="mt-1.5 flex flex-wrap gap-x-3 gap-y-1 text-[11px] text-gray-400">
+      <div className="mt-1.5 flex flex-wrap gap-x-3 gap-y-1 text-xs text-stone">
           <span>
             {isHours ? `${balance.used.toFixed(1)} hrs used` : `${balance.used} used`}
           </span>
@@ -181,7 +181,7 @@ function BalanceCard({
                   : ""}
               </span>
             ) : p.lapsed > 0 ? (
-              <span key={i} className="text-gray-400">
+              <span key={i} className="text-stone">
                 {p.lapsed} {CARRY_OVER_REASON_LABEL[p.reason]} expired
               </span>
             ) : null
@@ -218,7 +218,7 @@ export function LeaveBalances({ balances }: { balances: LeaveBalance[] }) {
     <Card>
       <CardHeader>
         <CardTitle className="flex items-center gap-2">
-          <Wallet className="h-5 w-5 text-brand-500" />
+          <Wallet className="h-5 w-5 text-brand" />
           Your leave balances
         </CardTitle>
       </CardHeader>
@@ -227,7 +227,7 @@ export function LeaveBalances({ balances }: { balances: LeaveBalance[] }) {
 
         {others.length > 0 && (
           <div>
-            <p className="mb-2 text-xs font-medium uppercase tracking-wide text-gray-400">
+            <p className="mb-2 text-xs font-medium text-stone">
               Other leave types
             </p>
             <div className="grid gap-3 sm:grid-cols-2">

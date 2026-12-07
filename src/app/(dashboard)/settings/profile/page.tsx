@@ -9,7 +9,7 @@ import { Input } from "@/components/ui/input";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Avatar } from "@/components/ui/avatar";
-import { COUNTRY_NAMES } from "@/lib/utils";
+import { COUNTRY_NAMES, enumLabel } from "@/lib/utils";
 import { ProfileSkeleton } from "@/components/ui/skeleton";
 import { useToast } from "@/components/ui/toast";
 import { ArrowLeft, CheckCircle, User, Lock, Bell, Banknote } from "lucide-react";
@@ -156,24 +156,24 @@ export default function ProfilePage() {
 
   if (loading) {
     return (
-      <div className="mx-auto max-w-2xl py-4">
+      <div className="max-w-2xl">
         <ProfileSkeleton />
       </div>
     );
   }
 
   return (
-    <div className="mx-auto max-w-2xl space-y-6">
+    <div className="max-w-2xl space-y-6">
       <div className="flex items-center gap-3">
         <Link
           href="/settings"
-          className="rounded-md p-1.5 text-gray-400 hover:bg-gray-100 hover:text-gray-600 transition-colors"
+          className="rounded-md p-1.5 text-stone hover:bg-mist hover:text-slate transition-colors"
         >
           <ArrowLeft size={18} />
         </Link>
         <div>
-          <h1 className="text-xl font-bold text-gray-900 sm:text-2xl">Profile</h1>
-          <p className="text-sm text-gray-500">
+          <h1 className="text-ink text-headline">Profile</h1>
+          <p className="text-sm text-stone">
             Manage your account settings
           </p>
         </div>
@@ -185,15 +185,15 @@ export default function ProfilePage() {
           <div className="flex items-center gap-4">
             <Avatar name={profile?.name ?? "User"} size="lg" />
             <div className="flex-1 min-w-0">
-              <p className="text-lg font-semibold text-gray-900 truncate">
+              <p className="text-lg font-semibold text-ink truncate">
                 {profile?.name}
               </p>
-              <p className="text-sm text-gray-500 truncate">{profile?.email}</p>
+              <p className="text-sm text-stone truncate">{profile?.email}</p>
               <div className="mt-2 flex flex-wrap items-center gap-2">
                 <Badge variant={profile?.role === "ADMIN" ? "default" : "outline"}>
-                  {profile?.role}
+                  {enumLabel(profile?.role)}
                 </Badge>
-                <Badge variant="outline">{profile?.memberType}</Badge>
+                <Badge variant="outline">{enumLabel(profile?.memberType)}</Badge>
                 {profile?.countryCode && (
                   <Badge variant="outline">
                     {COUNTRY_NAMES[profile.countryCode] ?? profile.countryCode}
@@ -217,12 +217,12 @@ export default function ProfilePage() {
         <CardContent>
           <form onSubmit={handleUpdateProfile} className="space-y-4">
             {profileError && (
-              <div className="rounded-md bg-red-50 p-3 text-sm text-red-700">
+              <div className="rounded-md bg-short-wash p-3 text-sm text-short">
                 {profileError}
               </div>
             )}
             {profileSuccess && (
-              <div className="flex items-center gap-2 rounded-md bg-emerald-50 p-3 text-sm text-emerald-700">
+              <div className="flex items-center gap-2 rounded-md bg-available-wash p-3 text-sm text-available">
                 <CheckCircle size={16} />
                 Profile updated successfully
               </div>
@@ -241,7 +241,7 @@ export default function ProfilePage() {
               disabled
               readOnly
             />
-            <p className="text-xs text-gray-400">
+            <p className="text-xs text-stone">
               Email cannot be changed. Contact your admin if you need to update it.
             </p>
             <Button type="submit" disabled={savingProfile || name === profile?.name}>
@@ -263,8 +263,8 @@ export default function ProfilePage() {
         <CardContent>
           <label className="flex items-center justify-between cursor-pointer">
             <div>
-              <p className="text-sm font-medium text-gray-900">Weekly digest</p>
-              <p className="text-xs text-gray-500 mt-0.5">
+              <p className="text-sm font-medium text-ink">Weekly digest</p>
+              <p className="text-xs text-stone mt-0.5">
                 Receive a Monday summary of who&apos;s out this week and next week
               </p>
             </div>
@@ -292,12 +292,12 @@ export default function ProfilePage() {
                   setSavingDigest(false);
                 }
               }}
-              className={`relative inline-flex h-6 w-11 shrink-0 rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none focus:ring-2 focus:ring-brand-500 focus:ring-offset-2 ${
-                !digestOptOut ? "bg-brand-600" : "bg-gray-200"
+              className={`relative inline-flex h-6 w-11 shrink-0 rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none focus:ring-2 focus:ring-brand focus:ring-offset-2 ${
+                !digestOptOut ? "bg-brand" : "bg-sand"
               }`}
             >
               <span
-                className={`pointer-events-none inline-block h-5 w-5 transform rounded-full bg-white shadow ring-0 transition duration-200 ease-in-out ${
+                className={`pointer-events-none inline-block h-5 w-5 transform rounded-full bg-paper shadow ring-0 transition duration-200 ease-in-out ${
                   !digestOptOut ? "translate-x-5" : "translate-x-0"
                 }`}
               />
@@ -320,11 +320,11 @@ export default function ProfilePage() {
           </CardHeader>
           <CardContent>
             {holidayPay === null || holidayPay.weeksOnRecord === 0 ? (
-              <p className="text-sm text-gray-500">
+              <p className="text-sm text-stone">
                 Holiday pay rate is calculated automatically after earnings history is recorded.
               </p>
             ) : (
-              <div className="space-y-2 text-sm text-gray-700">
+              <div className="space-y-2 text-sm text-slate">
                 <p>
                   Your holiday pay is calculated based on your average earnings over your last{" "}
                   <strong>{holidayPay.paidWeeksCount}</strong> recorded paid week
@@ -332,13 +332,13 @@ export default function ProfilePage() {
                 </p>
                 <p>
                   Current daily rate:{" "}
-                  <span className="font-semibold text-gray-900">
+                  <span className="font-semibold text-ink">
                     {holidayPay.averageDailyRate !== null
                       ? formatGBP(holidayPay.averageDailyRate)
                       : "—"}
                   </span>
                 </p>
-                <p className="text-xs text-gray-400">
+                <p className="text-xs text-stone">
                   This rate will apply to your next approved holiday.
                 </p>
               </div>
@@ -361,12 +361,12 @@ export default function ProfilePage() {
         <CardContent>
           <form onSubmit={handleChangePassword} className="space-y-4">
             {passwordError && (
-              <div className="rounded-md bg-red-50 p-3 text-sm text-red-700">
+              <div className="rounded-md bg-short-wash p-3 text-sm text-short">
                 {passwordError}
               </div>
             )}
             {passwordSuccess && (
-              <div className="flex items-center gap-2 rounded-md bg-emerald-50 p-3 text-sm text-emerald-700">
+              <div className="flex items-center gap-2 rounded-md bg-available-wash p-3 text-sm text-available">
                 <CheckCircle size={16} />
                 Password changed successfully
               </div>

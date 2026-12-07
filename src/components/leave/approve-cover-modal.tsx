@@ -1,6 +1,6 @@
 "use client";
 
-import HoldButton from "@/components/motion/hold-button";
+import HoldButton from "@/components/ui/hold-button";
 import { Button } from "@/components/ui/button";
 import { Dialog } from "@/components/ui/dialog";
 import type { CoverCandidate, CoverOfferSummary, RuledOutMember } from "@/lib/shiftCover";
@@ -57,10 +57,10 @@ export function ApproveCoverModal({
       title="Approve below minimum cover?"
     >
       <div className="space-y-4">
-        <div className="flex items-start gap-2 rounded-md border border-amber-300 bg-amber-50 px-3 py-2.5 text-sm text-amber-900">
-          <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-amber-600" />
+        <div className="flex items-start gap-2 rounded-md border border-line border-l-[3px] border-l-short bg-paper px-3 py-2.5 text-sm text-slate">
+          <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-short" />
           <div className="min-w-0 flex-1 space-y-1.5">
-            <p className="font-medium">
+            <p className="font-medium text-ink">
               Approving {requesterName}&apos;s leave will leave{" "}
               <strong>{regionName ?? "this location"}</strong> below its minimum
               cover on {conflicts.length} {unit}
@@ -78,9 +78,9 @@ export function ApproveCoverModal({
                   {c.shiftName ? ` · ${c.shiftName}` : ""}: {c.available}/
                   {c.required} available
                   {c.staffOff.length > 0 && (
-                    <span className="text-amber-700">
+                    <span className="text-slate">
                       {" "}
-                      — already off:{" "}
+                      · already off:{" "}
                       {c.staffOff.map((s) => s.name).join(", ")}
                     </span>
                   )}
@@ -94,7 +94,7 @@ export function ApproveCoverModal({
                 </li>
               ))}
               {conflicts.length > 8 && (
-                <li className="text-amber-700">
+                <li className="text-slate">
                   …and {conflicts.length - 8} more.
                 </li>
               )}
@@ -102,7 +102,7 @@ export function ApproveCoverModal({
             )}
           </div>
         </div>
-        <p className="text-xs text-gray-600">
+        <p className="text-xs text-slate">
           Approving anyway will record a cover override against this request.
           The action is logged in your audit history.
         </p>
@@ -113,8 +113,6 @@ export function ApproveCoverModal({
             onHold={onConfirm}
             disabled={loading}
             resetAfter={0}
-            backgroundColor="#e8b94a"
-            textColor="#0a0a0a"
             doneLabel="Approving…"
             className="font-semibold"
           >

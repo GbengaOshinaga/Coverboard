@@ -139,12 +139,12 @@ function PanelBody({ preview }: { preview: PreviewUser | null }) {
   return (
     <aside
       aria-label="Ask Coverboard"
-      className="fixed inset-0 z-40 flex flex-col bg-white md:static md:z-auto md:w-[400px] md:shrink-0 md:border-l md:border-gray-200"
+      className="fixed inset-0 z-40 flex flex-col bg-paper md:static md:z-auto md:w-[400px] md:shrink-0 md:border-l md:border-line"
     >
-      <div className="space-y-1.5 border-b border-gray-200 px-4 py-3">
+      <div className="space-y-1.5 border-b border-line px-4 py-3">
         <div className="flex items-center justify-between gap-2">
-          <h2 className="flex items-center gap-2 text-sm font-semibold text-gray-900">
-            <MessageCircleQuestion className="h-4 w-4 text-brand-600" aria-hidden />
+          <h2 className="flex items-center gap-2 text-sm font-semibold text-ink">
+            <MessageCircleQuestion className="h-4 w-4 text-brand" aria-hidden />
             Ask Coverboard
           </h2>
           <div className="flex items-center gap-1">
@@ -156,7 +156,7 @@ function PanelBody({ preview }: { preview: PreviewUser | null }) {
                   setMessages([]);
                   clearError();
                 }}
-                className="rounded-md p-2 text-gray-400 hover:bg-gray-100 hover:text-gray-600"
+                className="rounded-md p-2 text-stone hover:bg-mist hover:text-slate"
                 aria-label="Start a new conversation"
                 title="New conversation"
               >
@@ -166,18 +166,18 @@ function PanelBody({ preview }: { preview: PreviewUser | null }) {
             <button
               type="button"
               onClick={close}
-              className="rounded-md p-2 text-gray-400 hover:bg-gray-100 hover:text-gray-600"
+              className="rounded-md p-2 text-stone hover:bg-mist hover:text-slate"
               aria-label="Close Ask Coverboard"
             >
               <X className="h-4 w-4" />
             </button>
           </div>
         </div>
-        <p className="text-xs text-gray-500">
-          Answering about <span className="rounded-full border border-gray-200 bg-gray-50 px-2 py-0.5 font-medium text-gray-700">{scopeLabel}</span>
+        <p className="text-xs text-stone">
+          Answering about <span className="rounded-full border border-line bg-mist px-2 py-0.5 font-medium text-slate">{scopeLabel}</span>
         </p>
         {preview && (
-          <div className="flex items-center justify-between gap-2 rounded-md border border-amber-200 bg-amber-50 px-2.5 py-1.5 text-xs text-amber-800">
+          <div className="flex items-center justify-between gap-2 rounded-md border border-rest/25 bg-rest-wash px-2.5 py-1.5 text-xs text-rest">
             <span>Previewing with their records and permissions.</span>
             <button type="button" className="font-medium underline hover:no-underline" onClick={stopPreview}>
               Stop preview
@@ -185,20 +185,20 @@ function PanelBody({ preview }: { preview: PreviewUser | null }) {
           </div>
         )}
         {config.mock && (
-          <p className="rounded-md bg-gray-100 px-2.5 py-1.5 text-xs text-gray-600">Example answers: the AI isn&apos;t connected yet.</p>
+          <p className="rounded-md bg-mist px-2.5 py-1.5 text-xs text-slate">Example answers: the AI isn&apos;t connected yet.</p>
         )}
       </div>
 
       <div ref={threadRef} className="flex-1 space-y-4 overflow-y-auto px-4 py-4" aria-live="polite">
         {messages.length === 0 && (
           <div className="space-y-2">
-            <p className="text-xs font-medium text-gray-500">Try asking</p>
+            <p className="text-xs font-medium text-stone">Try asking</p>
             {suggestions.map((suggestion) => (
               <button
                 key={suggestion.id}
                 type="button"
                 onClick={() => ask(suggestion.text)}
-                className="block w-full rounded-md border border-gray-200 bg-gray-50 px-3 py-2 text-left text-sm text-gray-800 transition-colors hover:border-brand-200 hover:bg-brand-50"
+                className="block w-full rounded-md border border-line bg-mist px-3 py-2 text-left text-sm text-slate transition-colors hover:border-brand/25 hover:bg-brand-wash"
               >
                 {suggestion.text}
               </button>
@@ -209,7 +209,7 @@ function PanelBody({ preview }: { preview: PreviewUser | null }) {
         {messages.map((message, i) => {
           if (message.role === "user") {
             return (
-              <div key={message.id} className="ml-auto w-fit max-w-[85%] rounded-lg rounded-br-sm bg-brand-600 px-3 py-2 text-sm text-white">
+              <div key={message.id} className="ml-auto w-fit max-w-[85%] rounded-md rounded-br-sm bg-brand px-5 py-3 text-sm text-white">
                 {textOf(message)}
               </div>
             );
@@ -234,13 +234,13 @@ function PanelBody({ preview }: { preview: PreviewUser | null }) {
         })}
 
         {status === "submitted" && messages[messages.length - 1]?.role === "user" && (
-          <p className="text-xs text-gray-500">Thinking…</p>
+          <p className="text-xs text-stone">Thinking…</p>
         )}
-        {err && <div className="rounded-md border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-800">{err}</div>}
+        {err && <div className="rounded-md border border-short/25 bg-short-wash px-3 py-2 text-sm text-short">{err}</div>}
       </div>
 
       <form
-        className="flex items-end gap-2 border-t border-gray-200 p-3"
+        className="flex items-end gap-2 border-t border-line p-3"
         onSubmit={(e) => {
           e.preventDefault();
           ask(input);
@@ -263,7 +263,7 @@ function PanelBody({ preview }: { preview: PreviewUser | null }) {
             }
           }}
           placeholder={preview ? `Ask as ${preview.name}…` : "Ask about your leave…"}
-          className="max-h-32 min-h-[40px] flex-1 resize-none rounded-md border border-gray-300 px-3 py-2 text-sm focus:border-brand-500 focus:outline-none focus:ring-1 focus:ring-brand-500"
+          className="max-h-32 min-h-[40px] flex-1 resize-none rounded-md border border-line px-3 py-2 text-sm focus:border-brand focus:outline-none focus:ring-1 focus:ring-brand"
         />
         {busy ? (
           <Button type="button" variant="outline" onClick={() => stop()} aria-label="Stop answering" className="h-10 w-10 px-0">
@@ -275,19 +275,19 @@ function PanelBody({ preview }: { preview: PreviewUser | null }) {
           </Button>
         )}
       </form>
-      <p className={cn("px-4 pb-3 text-[11px] leading-snug text-gray-500")}>
+      <p className={cn("px-4 pb-3 text-xs leading-snug text-stone")}>
         Answers use UK statutory rules, your company&apos;s policy and {preview ? "their" : "your"} own leave record. Guidance only, not legal advice.
       </p>
 
       <Dialog open={!!askHr} onClose={() => setAskHr(null)} title="Ask HR">
         {askHr && (
           <div className="space-y-4">
-            <p className="text-sm text-gray-600">
+            <p className="text-sm text-slate">
               Your question and what Ask Coverboard said go to your team&apos;s admins by email, so they can see what you were told. They&apos;ll reply to your email address.
             </p>
             <div>
-              <p className="text-xs font-medium text-gray-500">Your question</p>
-              <p className="mt-1 rounded-md border border-gray-200 bg-gray-50 px-3 py-2 text-sm text-gray-900">{askHr.question}</p>
+              <p className="text-xs font-medium text-stone">Your question</p>
+              <p className="mt-1 rounded-md border border-line bg-mist px-3 py-2 text-sm text-ink">{askHr.question}</p>
             </div>
             <div className="flex justify-end gap-2">
               <Button variant="outline" onClick={() => setAskHr(null)}>
@@ -297,7 +297,7 @@ function PanelBody({ preview }: { preview: PreviewUser | null }) {
                 {sending ? "Sending…" : "Send to HR"}
               </Button>
             </div>
-            {preview && <p className="text-xs text-gray-500">Sending is off while previewing.</p>}
+            {preview && <p className="text-xs text-stone">Sending is off while previewing.</p>}
           </div>
         )}
       </Dialog>

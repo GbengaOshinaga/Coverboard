@@ -17,7 +17,7 @@ export function AskLink({ question, children, className }: { question: string; c
     <button
       type="button"
       onClick={() => assistant.open(question)}
-      className={cn("inline-flex items-center gap-1 text-sm font-medium text-brand-600 hover:text-brand-700", className)}
+      className={cn("inline-flex items-center gap-1 text-sm font-medium text-brand hover:text-brand-pressed", className)}
     >
       <MessageCircleQuestion className="h-4 w-4 shrink-0" aria-hidden />
       {children ?? question}
@@ -36,8 +36,8 @@ export function AskSuggestions({ ids, title = "Questions about your leave?" }: {
   const picked = ids.map((id) => all.find((q) => q.id === id)).filter((q) => q !== undefined);
   if (picked.length === 0) return null;
   return (
-    <div className="flex flex-wrap items-center gap-x-4 gap-y-2 rounded-lg border border-dashed border-gray-300 bg-white px-4 py-3">
-      <span className="text-sm text-gray-600">{title}</span>
+    <div className="flex flex-wrap items-center gap-x-4 gap-y-2 rounded-lg border border-dashed border-line bg-paper px-4 py-3">
+      <span className="text-sm text-slate">{title}</span>
       {picked.map((q) => (
         <AskLink key={q.id} question={q.text} />
       ))}
@@ -54,7 +54,7 @@ export function AskButton() {
       type="button"
       onClick={() => (assistant.isOpen ? assistant.close() : assistant.open())}
       aria-pressed={assistant.isOpen}
-      className="inline-flex items-center gap-2 rounded-md border border-gray-300 bg-white px-3 py-2 text-sm font-medium text-gray-700 transition-colors hover:bg-gray-50 aria-pressed:border-brand-200 aria-pressed:bg-brand-50 aria-pressed:text-brand-700"
+      className="inline-flex items-center gap-2 rounded-md border border-line bg-paper px-3 py-2 text-sm font-medium text-slate transition-colors hover:bg-mist aria-pressed:border-brand/25 aria-pressed:bg-brand-wash aria-pressed:text-brand-pressed"
     >
       <MessageCircleQuestion className="h-4 w-4" aria-hidden />
       <span className="hidden sm:inline">Ask Coverboard</span>

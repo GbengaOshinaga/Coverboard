@@ -19,8 +19,8 @@ export default function manifest(): MetadataRoute.Manifest {
       "Know who's off, where you're short and who can cover. Staff cover for shift-based teams.",
     start_url: "/",
     display: "standalone",
-    background_color: "#fffaf0",
-    theme_color: "#fffaf0",
+    background_color: "#FFFFFF",
+    theme_color: "#0E7C74",
     icons: [
       { src: "/logo.svg", sizes: "any", type: "image/svg+xml", purpose: "any" },
       { src: "/logo.png", sizes: "512x512", type: "image/png", purpose: "any" },

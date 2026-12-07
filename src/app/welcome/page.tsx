@@ -84,16 +84,16 @@ export default function WelcomePage() {
   if (status === "loading") return null;
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-gray-50 p-4">
+    <div className="flex min-h-screen items-center justify-center bg-linen p-4">
       <div className="w-full max-w-md space-y-6">
         <div className="text-center">
-          <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-xl bg-brand-600 text-white font-bold text-lg">
+          <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-xl bg-brand text-white font-semibold text-lg">
             CB
           </div>
-          <h1 className="mt-4 text-2xl font-bold text-gray-900">
+          <h1 className="mt-4 text-ink text-display-md">
             Create your team
           </h1>
-          <p className="mt-1 text-sm text-gray-500">
+          <p className="mt-1 text-sm text-stone">
             {plan === "free"
               ? "Free for up to 5 employees. No card required."
               : "14-day free trial. No card required."}
@@ -104,18 +104,18 @@ export default function WelcomePage() {
           <CardHeader>
             <CardTitle>Almost there</CardTitle>
             <CardDescription>
-              We&apos;ll set up your organization and make you the admin
+              We&apos;ll set up your organisation and make you the admin
             </CardDescription>
           </CardHeader>
           <CardContent>
             <form onSubmit={handleSubmit} className="space-y-4">
               {error && (
-                <div className="rounded-md bg-red-50 p-3 text-sm text-red-700">
+                <div className="rounded-md bg-short-wash p-3 text-sm text-short">
                   {error}
                 </div>
               )}
               <div>
-                <label className="mb-2 block text-sm font-medium text-gray-700">
+                <label className="mb-2 block text-sm font-medium text-slate">
                   Choose a plan
                 </label>
                 <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
@@ -132,24 +132,24 @@ export default function WelcomePage() {
                         onClick={() => setPlan(k)}
                         className={`rounded-lg border p-3 text-left transition-colors ${
                           selected
-                            ? "border-brand-600 bg-brand-50 ring-2 ring-brand-600"
-                            : "border-gray-200 bg-white hover:bg-gray-50"
+                            ? "border-brand bg-brand-wash ring-2 ring-brand"
+                            : "border-flax bg-paper hover:bg-mist"
                         }`}
                       >
-                        <div className="text-sm font-semibold text-gray-900">
+                        <div className="text-sm font-semibold text-ink">
                           {PLAN_TIER_NAMES[k]}
                         </div>
-                        <div className="text-xs text-gray-500">
+                        <div className="text-xs text-stone">
                           {isFreeTier ? "Free" : `£${tier?.price_monthly}/month`}
                         </div>
-                        <div className="mt-0.5 text-[11px] text-gray-400">
+                        <div className="mt-0.5 text-xs text-stone">
                           {tier?.headcount}
                         </div>
                       </button>
                     );
                   })}
                 </div>
-                <p className="mt-2 text-xs text-gray-400">
+                <p className="mt-2 text-xs text-stone">
                   {plan === "free"
                     ? "Upgrade any time from Settings → Billing."
                     : "Nothing charged during the 14-day trial. Prices shown are exclusive of VAT or local taxes, which we calculate at checkout based on your billing country."}
@@ -175,12 +175,12 @@ export default function WelcomePage() {
               </Button>
             </form>
             {session?.user?.email && (
-              <p className="mt-4 text-center text-xs text-gray-400">
+              <p className="mt-4 text-center text-xs text-stone">
                 Signed in as {session.user.email} ·{" "}
                 <button
                   type="button"
                   onClick={() => signOut({ callbackUrl: "/login" })}
-                  className="font-medium text-brand-600 hover:text-brand-500"
+                  className="font-medium text-brand-pressed hover:underline"
                 >
                   Use a different account
                 </button>

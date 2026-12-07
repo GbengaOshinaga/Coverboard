@@ -1,66 +1,67 @@
 import type { Config } from "tailwindcss";
 import typography from "@tailwindcss/typography";
-import plugin from "tailwindcss/plugin";
-import { channel, surfaceVar, themeVariables } from "./theme/palette";
 
-const vars = themeVariables();
+// The tokens in DESIGN.md, by name. Keep the two in agreement. Use these names
+// (bg-mist, text-stone, text-short) rather than Tailwind's own palettes.
+const tokens = {
+  // Surfaces
+  linen: "#F3F0E8", // marketing canvas, never the app
+  paper: "#FFFFFF", // app canvas, and cards on linen
+  mist: "#F7F6F2", // app soft bands, hovers, table heads
+  sand: "#EBE7DF", // quiet bands, disabled fills, chart tracks
+  harbour: { DEFAULT: "#1B2430", muted: "#9AA3B0" }, // footer, featured plan
+  // Ink
+  ink: "#1C1C19",
+  slate: "#3F3F3A",
+  stone: "#6A6A64",
+  pebble: "#9A978E",
+  flax: "#DDD8CE", // hairlines on linen
+  line: "#E6E4DC", // hairlines in the app
+  // Brand. On linen, text and links use brand-pressed for contrast.
+  brand: { DEFAULT: "#0E7C74", pressed: "#0B5F59", wash: "#EAF7F5" },
+  // Status. Always with a text label.
+  available: { DEFAULT: "#1B7A33", wash: "#E8F7EB" },
+  leave: { DEFAULT: "#4A5D8F", wash: "#EBEEF6" },
+  sick: { DEFAULT: "#9B2C2C", wash: "#F8E8E8" }, // a person or their absence
+  short: { DEFAULT: "#B42318", wash: "#FDECEC" }, // a shift below minimum; errors
+  rest: { DEFAULT: "#8A5A10", wash: "#F8F0D8" }, // the 11-hour rule; cautions
+  pending: { DEFAULT: "#8A5A10", wash: "#F8F0D8" }, // waiting for an answer
+};
 
 const config: Config = {
-  // The <html> class is set before paint from the saved choice or the system
-  // setting (src/components/theme/theme-script.tsx).
-  darkMode: "class",
   content: [
     "./src/app/**/*.{js,ts,jsx,tsx,mdx}",
     "./src/components/**/*.{js,ts,jsx,tsx,mdx}",
   ],
   theme: {
     extend: {
-      // Clay design system (DESIGN.md, from getdesign.md), in light and dark.
-      // Every palette is CSS variables from theme/palette.ts, with separate
-      // background, text and line channels so one class reads right in both
-      // modes. `brand` runs mint -> Clay deep teal -> near-black ink, and
-      // `gray` is a warm neutral ramp, as Clay never uses cool greys.
-      colors: {
-        ...channel("line"),
-        clay: {
-          canvas: surfaceVar("clay-canvas"),
-          "surface-soft": surfaceVar("clay-surface-soft"),
-          "surface-card": surfaceVar("clay-surface-card"),
-          "surface-strong": surfaceVar("clay-surface-strong"),
-          // Saturated card colours stay the same at night; text on them
-          // uses clay-ink, which doesn't flip.
-          ink: "#0a0a0a",
-          pink: "#ff4d8b",
-          teal: "#1a3a3a",
-          lavender: "#b8a4ed",
-          peach: "#ffb084",
-          ochre: "#e8b94a",
-          mint: "#a4d4c5",
-          coral: "#ff6b5a",
-        },
+      colors: tokens,
+      // New names here also need adding to src/lib/utils.ts, or cn() will
+      // mistake them for text colours.
+      fontSize: {
+        "display-xl": ["64px", { lineHeight: "1.05", letterSpacing: "-1.6px", fontWeight: "600" }],
+        "display-lg": ["48px", { lineHeight: "1.1", letterSpacing: "-1.2px", fontWeight: "600" }],
+        "display-md": ["36px", { lineHeight: "1.15", letterSpacing: "-0.8px", fontWeight: "600" }],
+        headline: ["28px", { lineHeight: "1.25", letterSpacing: "-0.4px", fontWeight: "600" }],
+        title: ["20px", { lineHeight: "1.35", letterSpacing: "-0.2px", fontWeight: "600" }],
+        "title-sm": ["16px", { lineHeight: "1.4", fontWeight: "600" }],
+        "body-lg": ["18px", { lineHeight: "1.55" }],
+        caption: ["13px", { lineHeight: "1.4", fontWeight: "500" }],
+        eyebrow: ["13px", { lineHeight: "1.3", letterSpacing: "0.04em", fontWeight: "600" }],
+        button: ["15px", { lineHeight: "1.2", fontWeight: "600" }],
+        // The scale stops at 13px, so text-xs is caption size at body weight.
+        xs: ["13px", { lineHeight: "1.4" }],
       },
-      backgroundColor: {
-        ...channel("bg"),
-        // bg-white is a raised surface: white by day, a step above the page
-        // at night. text-white stays white.
-        white: surfaceVar("surface"),
-      },
-      textColor: channel("text"),
-      ringOffsetColor: {
-        DEFAULT: "rgb(var(--clay-canvas))",
-      },
-      // Clay radii: 12px buttons and inputs, 16px cards, 24px feature cards.
       borderRadius: {
-        sm: "0.375rem",
-        DEFAULT: "0.5rem",
-        md: "0.75rem",
-        lg: "1rem",
-        xl: "1.5rem",
-        "2xl": "2rem",
+        sm: "6px", // rota cells
+        DEFAULT: "4px",
+        md: "8px", // buttons, inputs
+        lg: "12px", // cards
+        xl: "16px", // product mockups
       },
-      // Clay sets display type at weight 500 with tight negative tracking.
-      letterSpacing: {
-        display: "-0.035em",
+      boxShadow: {
+        quiet: "0 1px 2px rgba(28,28,25,0.06)", // popovers, sticky toolbars
+        raised: "0 8px 24px rgba(28,28,25,0.10)", // modals, the mobile drawer
       },
       keyframes: {
         rise: {
@@ -71,17 +72,29 @@ const config: Config = {
       animation: {
         rise: "rise 0.5s ease-out both",
       },
+      typography: {
+        DEFAULT: {
+          css: {
+            "--tw-prose-body": tokens.slate,
+            "--tw-prose-headings": tokens.ink,
+            "--tw-prose-lead": tokens.slate,
+            "--tw-prose-links": tokens.brand.pressed,
+            "--tw-prose-bold": tokens.ink,
+            "--tw-prose-counters": tokens.stone,
+            "--tw-prose-bullets": tokens.pebble,
+            "--tw-prose-hr": tokens.flax,
+            "--tw-prose-quotes": tokens.ink,
+            "--tw-prose-quote-borders": tokens.flax,
+            "--tw-prose-captions": tokens.stone,
+            "--tw-prose-code": tokens.ink,
+            "--tw-prose-th-borders": tokens.flax,
+            "--tw-prose-td-borders": tokens.flax,
+          },
+        },
+      },
     },
   },
-  plugins: [
-    typography,
-    plugin(({ addBase }) => {
-      addBase({
-        ":root": vars.light,
-        ".dark": { ...vars.dark, colorScheme: "dark" },
-      });
-    }),
-  ],
+  plugins: [typography],
 };
 
 export default config;

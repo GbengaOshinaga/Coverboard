@@ -152,26 +152,26 @@ export function RegionShiftsDialog({
       className="max-w-2xl"
     >
       <div className="space-y-4">
-        <p className="text-sm text-gray-600">
+        <p className="text-sm text-slate">
           With shifts, cover is checked per shift using each person&apos;s
           working pattern, instead of one minimum for the whole day. Set a
           minimum of 0 on days a shift doesn&apos;t run.
         </p>
 
         {loading ? (
-          <p className="text-sm text-gray-500">Loading shifts…</p>
+          <p className="text-sm text-stone">Loading shifts…</p>
         ) : shifts.length === 0 && editingId !== "new" ? (
-          <p className="rounded-md border border-dashed border-gray-200 px-3 py-4 text-center text-sm text-gray-500">
+          <p className="rounded-md border border-dashed border-line px-3 py-4 text-center text-sm text-stone">
             No shifts yet. This location uses its single daily minimum.
           </p>
         ) : (
           <ul className="space-y-2">
             {shifts.map((s) => (
-              <li key={s.id} className="rounded-lg border border-gray-100 p-3">
+              <li key={s.id} className="rounded-lg border border-line p-3">
                 <div className="flex flex-wrap items-start justify-between gap-2">
                   <div className="min-w-0">
-                    <p className="text-sm font-medium text-gray-900">{s.name}</p>
-                    <p className="text-xs text-gray-500">
+                    <p className="text-sm font-medium text-ink">{s.name}</p>
+                    <p className="text-xs text-stone">
                       {s.startTime}–{s.endTime}
                       {overnight(s) && " (next day)"} · {s.patternCount} pattern
                       {s.patternCount === 1 ? "" : "s"}
@@ -192,7 +192,7 @@ export function RegionShiftsDialog({
                           variant="outline"
                           onClick={() => setConfirmDeleteId(s.id)}
                           title="Delete"
-                          className="text-red-600 hover:bg-red-50"
+                          className="text-short hover:bg-short-wash"
                         >
                           <Trash2 className="h-3.5 w-3.5" />
                         </Button>
@@ -202,11 +202,11 @@ export function RegionShiftsDialog({
                 </div>
                 <div className="mt-2 grid grid-cols-7 gap-1 text-center">
                   {WEEKDAY_LABELS.map((label, i) => (
-                    <div key={label} className="rounded bg-gray-50 py-1">
-                      <p className="text-[10px] text-gray-400">{label}</p>
+                    <div key={label} className="rounded bg-mist py-1">
+                      <p className="text-xs text-stone">{label}</p>
                       <p
                         className={`text-xs font-medium ${
-                          s.minCoverByWeekday[i] > 0 ? "text-gray-900" : "text-gray-300"
+                          s.minCoverByWeekday[i] > 0 ? "text-ink" : "text-pebble"
                         }`}
                       >
                         {s.minCoverByWeekday[i] > 0 ? s.minCoverByWeekday[i] : "–"}
@@ -220,8 +220,8 @@ export function RegionShiftsDialog({
         )}
 
         {canManage && editingId && (
-          <form onSubmit={save} className="space-y-3 rounded-lg border border-brand-100 bg-brand-50/40 p-3">
-            <p className="text-sm font-medium text-gray-900">
+          <form onSubmit={save} className="space-y-3 rounded-lg border border-brand/25 bg-brand-wash/40 p-3">
+            <p className="text-sm font-medium text-ink">
               {editingId === "new" ? "New shift" : "Edit shift"}
             </p>
             <Input
@@ -252,18 +252,18 @@ export function RegionShiftsDialog({
               />
             </div>
             {overnight(form) && form.startTime !== form.endTime && (
-              <p className="text-xs text-gray-500">
+              <p className="text-xs text-stone">
                 Ends the next morning. It counts on the day it starts.
               </p>
             )}
             <fieldset>
               <div className="mb-1 flex items-center justify-between">
-                <legend className="text-sm font-medium text-gray-700">
+                <legend className="text-sm font-medium text-slate">
                   Minimum staff each day
                 </legend>
                 <button
                   type="button"
-                  className="text-xs font-medium text-brand-600 hover:text-brand-700"
+                  className="text-xs font-medium text-brand hover:text-brand-pressed"
                   onClick={() => setForm({ ...form, mins: Array(7).fill(form.mins[0]) })}
                 >
                   Copy Monday to all
@@ -272,7 +272,7 @@ export function RegionShiftsDialog({
               <div className="grid grid-cols-7 gap-1">
                 {WEEKDAY_LABELS.map((label, i) => (
                   <label key={label} className="text-center">
-                    <span className="block text-[11px] text-gray-500">{label}</span>
+                    <span className="block text-xs text-stone">{label}</span>
                     <input
                       type="number"
                       min={0}
@@ -284,7 +284,7 @@ export function RegionShiftsDialog({
                         mins[i] = e.target.value;
                         setForm({ ...form, mins });
                       }}
-                      className="mt-0.5 w-full rounded-md border border-gray-300 px-1 py-1.5 text-center text-sm focus:border-brand-500 focus:outline-none focus:ring-1 focus:ring-brand-500"
+                      className="mt-0.5 w-full rounded-md border border-line px-1 py-1.5 text-center text-sm focus:border-brand focus:outline-none focus:ring-1 focus:ring-brand"
                       aria-label={`Minimum on ${label}`}
                     />
                   </label>

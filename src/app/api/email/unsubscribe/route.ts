@@ -35,11 +35,11 @@ function renderPage(opts: {
     <title>${opts.title}</title>
     <meta name="robots" content="noindex" />
     <style>
-      body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #f9fafb; color: #111827; }
+      body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #F7F6F2; color: #1C1C19; }
       .wrap { max-width: 480px; margin: 64px auto; padding: 32px 24px; background: #fff; border-radius: 12px; box-shadow: 0 1px 3px rgba(0,0,0,0.06); }
       h1 { margin: 0 0 12px; font-size: 20px; }
-      p { margin: 0 0 12px; font-size: 14px; line-height: 1.6; color: #4b5563; }
-      a { color: #2563eb; text-decoration: none; }
+      p { margin: 0 0 12px; font-size: 14px; line-height: 1.6; color: #3F3F3A; }
+      a { color: #0E7C74; text-decoration: none; }
       a:hover { text-decoration: underline; }
     </style>
   </head>

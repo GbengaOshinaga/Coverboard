@@ -38,11 +38,11 @@ export function SspCalculator() {
   const usesPercentage = aweNum > 0 && weeklyRate < UK_SSP_WEEKLY_RATE;
 
   const inputClass =
-    "w-full rounded-md border border-gray-300 px-3 py-2 text-sm focus:border-brand-500 focus:outline-none focus:ring-1 focus:ring-brand-500";
-  const labelClass = "block text-sm font-medium text-gray-700";
+    "w-full rounded-md border border-flax px-3 py-2 text-sm focus:border-brand focus:outline-none focus:ring-1 focus:ring-brand";
+  const labelClass = "block text-sm font-medium text-slate";
 
   return (
-    <div className="rounded-lg border border-gray-200 bg-white p-5 sm:p-6">
+    <div className="rounded-lg border border-flax bg-paper p-5 sm:p-6">
       <div className="grid gap-4 sm:grid-cols-2">
         <div className="space-y-1">
           <label htmlFor="awe" className={labelClass}>
@@ -58,7 +58,7 @@ export function SspCalculator() {
             onChange={(e) => setAwe(e.target.value)}
             className={inputClass}
           />
-          <p className="text-xs text-gray-400">
+          <p className="text-xs text-stone">
             Gross weekly pay, averaged over the 8 weeks before the sickness.
           </p>
         </div>
@@ -94,38 +94,38 @@ export function SspCalculator() {
             onChange={(e) => setSickDays(e.target.value)}
             className={inputClass}
           />
-          <p className="text-xs text-gray-400">
-            Qualifying days the employee is off — SSP is paid from the first day
+          <p className="text-xs text-stone">
+            Qualifying days the employee is off. SSP is paid from the first day
             (no waiting days from 6 April 2026).
           </p>
         </div>
       </div>
 
       {/* Result */}
-      <div className="mt-6 rounded-lg border border-brand-100 bg-brand-50 p-5">
+      <div className="mt-6 rounded-lg border border-brand/25 bg-brand-wash p-5">
         <div className="grid gap-4 sm:grid-cols-3">
           <div>
-            <p className="text-sm font-medium text-gray-600">Weekly SSP</p>
-            <p className="mt-1 text-2xl font-bold text-gray-900">
+            <p className="text-sm font-medium text-slate">Weekly SSP</p>
+            <p className="mt-1 text-2xl font-semibold text-ink">
               {formatGBP(weeklyRate)}
             </p>
           </div>
           <div>
-            <p className="text-sm font-medium text-gray-600">Daily SSP</p>
-            <p className="mt-1 text-2xl font-bold text-gray-900">
+            <p className="text-sm font-medium text-slate">Daily SSP</p>
+            <p className="mt-1 text-2xl font-semibold text-ink">
               {formatGBP(dailyRate)}
             </p>
           </div>
           <div>
-            <p className="text-sm font-medium text-gray-600">
+            <p className="text-sm font-medium text-slate">
               Total ({payableDays} day{payableDays === 1 ? "" : "s"})
             </p>
-            <p className="mt-1 text-2xl font-bold text-gray-900">
+            <p className="mt-1 text-2xl font-semibold text-ink">
               {formatGBP(total)}
             </p>
           </div>
         </div>
-        <p className="mt-3 border-t border-brand-100 pt-3 text-xs leading-relaxed text-gray-600">
+        <p className="mt-3 border-t border-brand/25 pt-3 text-xs leading-relaxed text-slate">
           {noEarnings ? (
             <>
               No SSP: with £0 earnings in the 8 weeks before the sickness there&apos;s
@@ -153,7 +153,7 @@ export function SspCalculator() {
         </p>
       </div>
 
-      <p className="mt-4 text-xs leading-relaxed text-gray-400">
+      <p className="mt-4 text-xs leading-relaxed text-stone">
         General information, not legal advice. Uses the rules in force from 6
         April 2026 and the 2026/27 flat rate ({formatGBP(UK_SSP_WEEKLY_RATE)}).
         Sickness that started before 6 April 2026 still has 3 unpaid waiting days.

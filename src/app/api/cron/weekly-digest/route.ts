@@ -26,7 +26,7 @@ function formatWeekLabel(monday: Date): string {
   const friday = new Date(monday);
   friday.setDate(friday.getDate() + 4);
   const opts: Intl.DateTimeFormatOptions = { month: "short", day: "numeric" };
-  return `${monday.toLocaleDateString("en-US", opts)} – ${friday.toLocaleDateString("en-US", { ...opts, year: "numeric" })}`;
+  return `${monday.toLocaleDateString("en-GB", opts)} – ${friday.toLocaleDateString("en-GB", { ...opts, year: "numeric" })}`;
 }
 
 export async function POST(request: Request) {

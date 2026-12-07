@@ -27,8 +27,8 @@ export function BalanceIndicator({
 }) {
   if (loading) {
     return (
-      <div className="rounded-lg border border-gray-200 bg-gray-50 p-3">
-        <p className="text-xs text-gray-400">Checking balance...</p>
+      <div className="rounded-lg border border-line bg-mist p-3">
+        <p className="text-xs text-stone">Checking balance...</p>
       </div>
     );
   }
@@ -40,11 +40,11 @@ export function BalanceIndicator({
   // spurious over-balance warning.
   if (balance.allowance === 0) {
     return (
-      <div className="rounded-lg border border-gray-200 bg-gray-50 p-3">
-        <p className="text-sm font-medium text-gray-700">
+      <div className="rounded-lg border border-line bg-mist p-3">
+        <p className="text-sm font-medium text-slate">
           Not tracked against an allowance
         </p>
-        <p className="mt-1 text-xs text-gray-500">
+        <p className="mt-1 text-xs text-stone">
           This leave type isn&apos;t deducted from a set number of days.
           {requestedDays > 0
             ? ` This request: ${requestedDays} day${requestedDays !== 1 ? "s" : ""}.`
@@ -68,40 +68,40 @@ export function BalanceIndicator({
     <div
       className={`rounded-lg border p-3 ${
         wouldExceed
-          ? "border-red-200 bg-red-50"
-          : "border-green-200 bg-green-50"
+          ? "border-short/25 bg-short-wash"
+          : "border-available/25 bg-available-wash"
       }`}
     >
       <div className="flex items-start gap-2">
         {wouldExceed ? (
-          <AlertTriangle className="mt-0.5 h-4 w-4 text-red-500 shrink-0" />
+          <AlertTriangle className="mt-0.5 h-4 w-4 text-short shrink-0" />
         ) : (
-          <CheckCircle className="mt-0.5 h-4 w-4 text-green-500 shrink-0" />
+          <CheckCircle className="mt-0.5 h-4 w-4 text-available shrink-0" />
         )}
         <div className="flex-1">
           <p
             className={`text-sm font-medium ${
-              wouldExceed ? "text-red-700" : "text-green-700"
+              wouldExceed ? "text-short" : "text-available"
             }`}
           >
             {wouldExceed
               ? `Exceeds your remaining balance by ${fmt(Math.abs(afterRequest))}`
               : `${fmt(balance.remaining)} remaining`}
           </p>
-          <div className="mt-1 flex flex-wrap gap-x-4 gap-y-0.5 text-xs text-gray-500">
+          <div className="mt-1 flex flex-wrap gap-x-4 gap-y-0.5 text-xs text-stone">
             <span>Allowance: {fmt(balance.allowance)}</span>
             <span>Used: {fmt(balance.used)}</span>
             {balance.pending > 0 && <span>Pending: {fmt(balance.pending)}</span>}
             <span>This request: {fmt(requested)}</span>
           </div>
           {isHours && (
-            <p className="mt-1.5 text-xs text-gray-500">
+            <p className="mt-1.5 text-xs text-stone">
               Your statutory holiday accrues and is taken in hours (12.07% of
               hours worked).
             </p>
           )}
           {wouldExceed && (
-            <p className="mt-1.5 text-xs text-red-600">
+            <p className="mt-1.5 text-xs text-short">
               You can still submit this request, but it may be rejected by your
               manager.
             </p>

@@ -142,7 +142,7 @@ export function BillingTaxSection({
       </CardHeader>
       <CardContent className="space-y-5">
         <div>
-          <p className="text-xs font-medium uppercase tracking-wide text-gray-500">
+          <p className="text-xs font-medium text-stone">
             Billing country
           </p>
           {countryEditing ? (
@@ -150,7 +150,7 @@ export function BillingTaxSection({
               <select
                 value={pendingCountry}
                 onChange={(e) => setPendingCountry(e.target.value)}
-                className="rounded-md border border-gray-300 bg-white px-3 py-2 text-sm shadow-sm focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500"
+                className="rounded-md border min-h-11 border-line bg-paper px-3.5 py-2 text-sm focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand"
               >
                 {BILLING_COUNTRIES.map((c) => (
                   <option key={c.code} value={c.code}>
@@ -172,41 +172,41 @@ export function BillingTaxSection({
             </div>
           ) : (
             <div className="mt-2 flex items-center gap-3">
-              <p className="text-sm text-gray-900">{currentCountryName}</p>
+              <p className="text-sm text-ink">{currentCountryName}</p>
               <button
                 onClick={beginEditingCountry}
-                className="text-sm font-medium text-brand-600 hover:text-brand-700"
+                className="text-sm font-medium text-brand hover:text-brand-pressed"
               >
                 Change
               </button>
             </div>
           )}
-          <p className="mt-1 text-xs text-gray-500">
+          <p className="mt-1 text-xs text-stone">
             Tax rate is recalculated on your next invoice when you change
             this.
           </p>
         </div>
 
         <div>
-          <p className="text-xs font-medium uppercase tracking-wide text-gray-500">
+          <p className="text-xs font-medium text-stone">
             Tax IDs
           </p>
           {taxIds.length === 0 ? (
-            <p className="mt-2 text-sm text-gray-500">
+            <p className="mt-2 text-sm text-stone">
               No tax IDs added yet. Add your company&rsquo;s VAT number below
               if you&rsquo;re an EU or UK B2B customer.
             </p>
           ) : (
-            <ul className="mt-2 divide-y divide-gray-100">
+            <ul className="mt-2 divide-y divide-line">
               {taxIds.map((t) => (
                 <li
                   key={t.id}
                   className="flex items-center justify-between py-2 text-sm"
                 >
                   <div className="min-w-0">
-                    <p className="font-medium text-gray-900">
+                    <p className="font-medium text-ink">
                       {t.value}{" "}
-                      <span className="ml-1 font-normal text-gray-500">
+                      <span className="ml-1 font-normal text-stone">
                         ({t.typeLabel})
                       </span>
                     </p>
@@ -217,7 +217,7 @@ export function BillingTaxSection({
                   <button
                     onClick={() => removeTaxId(t.id)}
                     disabled={removingId === t.id}
-                    className="rounded p-1 text-red-400 hover:bg-red-50 hover:text-red-600 disabled:opacity-40"
+                    className="rounded p-1 text-short hover:bg-short-wash hover:text-short disabled:opacity-40"
                     title="Remove"
                   >
                     <Trash2 className="h-4 w-4" />
@@ -227,15 +227,15 @@ export function BillingTaxSection({
             </ul>
           )}
 
-          <div className="mt-3 flex flex-wrap items-end gap-2 border-t border-gray-100 pt-3">
+          <div className="mt-3 flex flex-wrap items-end gap-2 border-t border-line pt-3">
             <div>
-              <label className="mb-1 block text-xs font-medium text-gray-700">
+              <label className="mb-1 block text-xs font-medium text-slate">
                 Type
               </label>
               <select
                 value={newType}
                 onChange={(e) => setNewType(e.target.value)}
-                className="rounded-md border border-gray-300 bg-white px-3 py-2 text-sm shadow-sm focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500"
+                className="rounded-md border min-h-11 border-line bg-paper px-3.5 py-2 text-sm focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand"
               >
                 {TAX_ID_TYPE_OPTIONS.map((o) => (
                   <option key={o.type} value={o.type}>
@@ -245,7 +245,7 @@ export function BillingTaxSection({
               </select>
             </div>
             <div className="min-w-[12rem] flex-1">
-              <label className="mb-1 block text-xs font-medium text-gray-700">
+              <label className="mb-1 block text-xs font-medium text-slate">
                 Number
               </label>
               <input
@@ -253,7 +253,7 @@ export function BillingTaxSection({
                 value={newValue}
                 onChange={(e) => setNewValue(e.target.value)}
                 placeholder="GB123456789"
-                className="block w-full rounded-md border border-gray-300 px-3 py-2 text-sm shadow-sm focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500"
+                className="block w-full rounded-md border border-line px-3 py-2 text-sm shadow-quiet focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand"
               />
             </div>
             <Button
@@ -264,7 +264,7 @@ export function BillingTaxSection({
               {adding ? "Adding…" : "Add tax ID"}
             </Button>
           </div>
-          <p className="mt-2 text-xs text-gray-500">
+          <p className="mt-2 text-xs text-stone">
             Stripe validates UK VAT (HMRC) and EU VAT (VIES) numbers when you
             submit. Verification can take a moment.
           </p>

@@ -4,7 +4,6 @@ import { useState, useMemo, useEffect } from "react";
 import { allowanceLabel } from "@/lib/leave-type-labels";
 import { useRouter } from "next/navigation";
 import { Button } from "@/components/ui/button";
-import { StepCheck } from "@/components/motion/step-check";
 import { Input } from "@/components/ui/input";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -206,43 +205,39 @@ export default function OnboardingPage() {
       <div className="flex items-center justify-between">
         {STEPS.map((s, i) => (
           <div key={s.label} className="flex flex-1 items-center">
-            <div className="flex items-center gap-2" aria-current={i === step ? "step" : undefined}>
+            <div className="flex items-center gap-2">
               <div
-                className={`flex h-8 w-8 items-center justify-center rounded-full text-sm font-medium transition-colors duration-200 ${
+                className={`flex h-8 w-8 items-center justify-center rounded-full text-sm font-medium ${
                   i < step
-                    ? "bg-brand-600 text-white"
+                    ? "bg-brand text-white"
                     : i === step
-                      ? "bg-brand-100 text-brand-700 ring-2 ring-brand-600"
-                      : "bg-gray-100 text-gray-400"
+                      ? "bg-brand-wash text-brand-pressed ring-2 ring-brand"
+                      : "bg-mist text-stone"
                 }`}
               >
-                {i < step ? <StepCheck className="h-4 w-4" /> : i + 1}
+                {i < step ? <Check className="h-4 w-4" /> : i + 1}
               </div>
               <span
                 className={`hidden text-sm font-medium sm:block ${
-                  i <= step ? "text-gray-900" : "text-gray-400"
+                  i <= step ? "text-ink" : "text-stone"
                 }`}
               >
                 {s.label}
               </span>
             </div>
             {i < STEPS.length - 1 && (
-              // From React Bits' Stepper: the bar fills from the left with a
-              // slight spring when a step is finished.
-              <div className="mx-3 h-0.5 flex-1 overflow-hidden rounded-full bg-gray-200">
-                <div
-                  className={`h-full origin-left bg-brand-600 transition-transform duration-[560ms] ease-[cubic-bezier(0.34,1.4,0.64,1)] motion-reduce:transition-none ${
-                    i < step ? "scale-x-100" : "scale-x-0"
-                  }`}
-                />
-              </div>
+              <div
+                className={`mx-3 h-0.5 flex-1 ${
+                  i < step ? "bg-brand" : "bg-sand"
+                }`}
+              />
             )}
           </div>
         ))}
       </div>
 
       {error && (
-        <div className="rounded-md bg-red-50 p-3 text-sm text-red-700">
+        <div className="rounded-md bg-short-wash p-3 text-sm text-short">
           {error}
         </div>
       )}
@@ -267,27 +262,27 @@ export default function OnboardingPage() {
                     onClick={() => toggleCountry(country.code)}
                     className={`flex items-center gap-2 rounded-lg border-2 p-3 text-left transition-all ${
                       isSelected
-                        ? "border-brand-600 bg-brand-50"
-                        : "border-gray-200 bg-white hover:border-gray-300"
+                        ? "border-brand bg-brand-wash"
+                        : "border-line bg-paper hover:border-line"
                     }`}
                   >
                     <span className="text-xl">{country.flag}</span>
                     <div>
                       <p
                         className={`text-sm font-medium ${
-                          isSelected ? "text-brand-700" : "text-gray-700"
+                          isSelected ? "text-brand-pressed" : "text-slate"
                         }`}
                       >
                         {country.name}
                       </p>
-                      <p className="text-[10px] text-gray-400">
+                      <p className="text-xs text-stone">
                         {country.code === "GB"
                           ? "Regional bank holidays (by nation)"
                           : `${country.holidays.length} holidays`}
                       </p>
                     </div>
                     {isSelected && (
-                      <Check className="ml-auto h-4 w-4 text-brand-600" />
+                      <Check className="ml-auto h-4 w-4 text-brand" />
                     )}
                   </button>
                 );
@@ -301,14 +296,14 @@ export default function OnboardingPage() {
                 onChange={(e) => setIndustry(e.target.value)}
                 options={INDUSTRY_OPTIONS}
               />
-              <p className="mt-1 text-xs text-gray-500">
+              <p className="mt-1 text-xs text-stone">
                 Helps us tailor features to your team. You can change this later.
               </p>
             </div>
 
             <div className="mt-6 flex flex-wrap items-center justify-end gap-3">
               {selectedCountries.length === 0 && (
-                <p className="text-sm text-gray-500">Choose at least one country to continue.</p>
+                <p className="text-sm text-stone">Choose at least one country to continue.</p>
               )}
               <Button
                 onClick={continueFromCountries}
@@ -332,7 +327,7 @@ export default function OnboardingPage() {
         title="Enable cover by location?"
       >
         <div className="space-y-4">
-          <p className="text-sm text-gray-600">
+          <p className="text-sm text-slate">
             It looks like you work in {industry === "CARE" ? "care" : "healthcare"}. Would you like to set up
             cover by location? This helps you track cover levels when staff
             take leave.
@@ -379,13 +374,13 @@ export default function OnboardingPage() {
           <CardContent>
             {/* Leave types summary */}
             <div className="space-y-3 mb-6">
-              <p className="text-sm font-medium text-gray-700">
+              <p className="text-sm font-medium text-slate">
                 Leave types ({leaveTypes.length})
               </p>
               {leaveTypes.map((lt) => (
                 <div
                   key={lt.name}
-                  className="flex items-center justify-between rounded-lg border border-gray-100 p-3"
+                  className="flex items-center justify-between rounded-lg border border-line p-3"
                 >
                   <div className="flex items-center gap-3">
                     <div
@@ -395,7 +390,7 @@ export default function OnboardingPage() {
                     <span className="text-sm font-medium">{lt.name}</span>
                   </div>
                   <div className="flex items-center gap-2">
-                    <span className="text-xs text-gray-500">
+                    <span className="text-xs text-stone">
                       Default: {allowanceLabel(lt)}
                     </span>
                     <Badge variant={lt.isPaid ? "success" : "outline"}>
@@ -408,7 +403,7 @@ export default function OnboardingPage() {
 
             {/* Country-specific policies */}
             <div className="space-y-4">
-              <p className="text-sm font-medium text-gray-700">
+              <p className="text-sm font-medium text-slate">
                 Country-specific allowances
               </p>
               {selectedCountries.map((code) => {
@@ -423,7 +418,7 @@ export default function OnboardingPage() {
                 return (
                   <div
                     key={code}
-                    className="rounded-lg border border-gray-200 p-3"
+                    className="rounded-lg border border-line p-3"
                   >
                     <p className="mb-2 text-sm font-medium">
                       {country.flag} {country.name}
@@ -432,9 +427,9 @@ export default function OnboardingPage() {
                       {countryRules.map((rule) => (
                         <div
                           key={`${rule.countryCode}-${rule.leaveType}`}
-                          className="rounded bg-gray-50 px-2 py-1.5"
+                          className="rounded bg-mist px-2 py-1.5"
                         >
-                          <p className="text-[11px] text-gray-500 truncate">
+                          <p className="text-xs text-stone truncate">
                             {rule.leaveType.replace(" Leave", "")}
                           </p>
                           <p className="text-sm font-semibold">
@@ -479,7 +474,7 @@ export default function OnboardingPage() {
           </CardHeader>
           <CardContent>
             {!emailVerified ? (
-              <div className="rounded-md border border-amber-200 bg-amber-50 px-3 py-3 text-sm text-amber-900">
+              <div className="rounded-md border border-rest/25 bg-rest-wash px-3 py-3 text-sm text-rest">
                 <p className="flex items-start gap-2">
                   <MailCheck className="mt-0.5 h-4 w-4 shrink-0" />
                   <span>
@@ -492,7 +487,7 @@ export default function OnboardingPage() {
                   type="button"
                   onClick={resendVerification}
                   disabled={verifyResent === "sending" || verifyResent === "sent"}
-                  className="mt-2 font-medium text-amber-900 underline underline-offset-2 disabled:no-underline disabled:opacity-70"
+                  className="mt-2 font-medium text-rest underline underline-offset-2 disabled:no-underline disabled:opacity-70"
                 >
                   {verifyResent === "sent"
                     ? "Sent. Check your inbox."
@@ -503,7 +498,7 @@ export default function OnboardingPage() {
               </div>
             ) : (
             <>
-            <div className="mb-4 flex items-start gap-2.5 rounded-md border border-brand-100 bg-brand-50/60 px-3 py-2.5 text-sm text-brand-800">
+            <div className="mb-4 flex items-start gap-2.5 rounded-md border border-brand/25 bg-brand-wash/60 px-3 py-2.5 text-sm text-brand-pressed">
               <Upload className="mt-0.5 h-4 w-4 shrink-0" />
               <p>
                 Got a lot of people to add? Skip this step and use{" "}
@@ -513,7 +508,7 @@ export default function OnboardingPage() {
             </div>
 
             {inviteLimit && (
-              <p className="mb-3 text-sm text-gray-600">
+              <p className="mb-3 text-sm text-slate">
                 Your plan is for up to {inviteLimit.max} people, including you,
                 so you can invite {inviteLimit.room === 0 ? "no one" : `up to ${inviteLimit.room}`} now.
                 Choose a bigger plan from Billing to add more.
@@ -545,7 +540,7 @@ export default function OnboardingPage() {
                       onChange={(e) =>
                         updateInvite(i, "countryCode", e.target.value)
                       }
-                      className="flex h-10 w-full rounded-md border border-gray-300 bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-transparent"
+                      className="flex h-11 w-full rounded-md border border-line bg-paper px-3.5 py-2 text-sm focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand"
                     >
                       <option value="" disabled>
                         Country
@@ -565,7 +560,7 @@ export default function OnboardingPage() {
                   {invites.length > 1 && (
                     <button
                       onClick={() => removeInvite(i)}
-                      className="mt-2 rounded p-1 text-gray-400 hover:bg-gray-100 hover:text-red-500"
+                      className="mt-2 rounded p-1 text-stone hover:bg-mist hover:text-short"
                     >
                       <Trash2 className="h-4 w-4" />
                     </button>
@@ -577,7 +572,7 @@ export default function OnboardingPage() {
             {!atInviteLimit && (
               <button
                 onClick={addInviteRow}
-                className="mt-3 flex items-center gap-1.5 text-sm font-medium text-brand-600 hover:text-brand-500"
+                className="mt-3 flex items-center gap-1.5 text-sm font-medium text-brand hover:text-brand"
               >
                 <Plus className="h-3.5 w-3.5" />
                 Add another person
@@ -594,10 +589,10 @@ export default function OnboardingPage() {
               <div className="flex items-center gap-3">
                 {loading && (
                   <span
-                    className="flex items-center gap-2 text-sm text-gray-500"
+                    className="flex items-center gap-2 text-sm text-stone"
                     aria-live="polite"
                   >
-                    <Loader2 className="h-4 w-4 animate-spin text-brand-500" />
+                    <Loader2 className="h-4 w-4 animate-spin text-brand" />
                     {setupMessages[setupStep]}
                   </span>
                 )}

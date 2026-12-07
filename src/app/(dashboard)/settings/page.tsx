@@ -28,7 +28,7 @@ import { useToast } from "@/components/ui/toast";
 import { Plus, MessageSquare, CheckCircle, XCircle, User, ChevronRight, SquareKanban, ExternalLink, Unlink, Pencil, Trash2, AlertTriangle, Banknote, MapPin, CreditCard, MessageCircleQuestion } from "lucide-react";
 import { EarningsCoveragePanel } from "@/components/settings/earnings-coverage-panel";
 import { Select } from "@/components/ui/select";
-import { cn } from "@/lib/utils";
+import { cn, enumLabel } from "@/lib/utils";
 
 type LeaveCategory = "PAID" | "UNPAID" | "STATUTORY";
 
@@ -260,9 +260,9 @@ export default function SettingsPage() {
     if (slackError) {
       const messages: Record<string, string> = {
         forbidden: "Only admins can connect Slack",
-        missing_params: "Slack authorization was incomplete",
-        invalid_state: "Slack authorization expired — try again",
-        token_exchange_failed: "Could not complete Slack authorization",
+        missing_params: "Slack authorisation was incomplete",
+        invalid_state: "Slack authorisation expired. Try again",
+        token_exchange_failed: "Could not complete Slack authorisation",
         invalid_response: "Unexpected response from Slack",
         workspace_already_linked:
           "This Slack workspace is already linked to another Coverboard team",
@@ -362,7 +362,7 @@ export default function SettingsPage() {
     try {
       const res = await fetch("/api/account/delete/cancel", { method: "POST" });
       if (res.ok) {
-        toast("Deletion cancelled — your data is safe", "success");
+        toast("Deletion cancelled. Your data is safe", "success");
         await refreshOrgSettings();
       } else if (res.status === 409) {
         // The only 409 is a locked team: its plan has ended, and only paying
@@ -613,29 +613,29 @@ export default function SettingsPage() {
   }
 
   return (
-    <div className="mx-auto max-w-3xl space-y-6">
+    <div className="max-w-3xl space-y-6">
       <div className="mb-6">
-        <h1 className="text-xl font-bold text-gray-900 sm:text-2xl">Settings</h1>
-        <p className="text-sm text-gray-500">
-          Manage your organization and leave policies
+        <h1 className="text-ink text-headline">Settings</h1>
+        <p className="text-sm text-stone">
+          Manage your organisation and leave policies
         </p>
       </div>
 
       {/* Profile link */}
-      <Link href="/settings/profile">
-        <Card className="hover:border-brand-200 hover:shadow-sm transition-all cursor-pointer">
+      <Link href="/settings/profile" className="block">
+        <Card className="cursor-pointer transition-colors hover:bg-mist">
           <CardContent className="py-4">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-3">
-                <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-brand-50 text-brand-600">
+                <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-md bg-brand-wash text-brand">
                   <User size={18} />
                 </div>
                 <div>
-                  <p className="text-sm font-semibold text-gray-900">Profile &amp; account</p>
-                  <p className="text-xs text-gray-500">Edit your name, change your password</p>
+                  <p className="text-sm font-semibold text-ink">Profile &amp; account</p>
+                  <p className="text-xs text-stone">Edit your name, change your password</p>
                 </div>
               </div>
-              <ChevronRight size={18} className="text-gray-400" />
+              <ChevronRight size={18} className="shrink-0 text-stone" />
             </div>
           </CardContent>
         </Card>
@@ -643,20 +643,20 @@ export default function SettingsPage() {
 
       {/* Billing link (admin only) */}
       {isAdmin && (
-        <Link href="/settings/billing">
-          <Card className="hover:border-brand-200 hover:shadow-sm transition-all cursor-pointer">
+        <Link href="/settings/billing" className="block">
+          <Card className="cursor-pointer transition-colors hover:bg-mist">
             <CardContent className="py-4">
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-3">
-                  <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-brand-50 text-brand-600">
+                  <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-md bg-brand-wash text-brand">
                     <CreditCard size={18} />
                   </div>
                   <div>
-                    <p className="text-sm font-semibold text-gray-900">Billing &amp; plan</p>
-                    <p className="text-xs text-gray-500">Manage your subscription, invoices, and payment method</p>
+                    <p className="text-sm font-semibold text-ink">Billing &amp; plan</p>
+                    <p className="text-xs text-stone">Manage your subscription, invoices, and payment method</p>
                   </div>
                 </div>
-                <ChevronRight size={18} className="text-gray-400" />
+                <ChevronRight size={18} className="shrink-0 text-stone" />
               </div>
             </CardContent>
           </Card>
@@ -665,20 +665,20 @@ export default function SettingsPage() {
 
       {/* Ask Coverboard link (admin only) */}
       {isAdmin && (
-        <Link href="/settings/assistant">
-          <Card className="hover:border-brand-200 hover:shadow-sm transition-all cursor-pointer">
+        <Link href="/settings/assistant" className="block">
+          <Card className="cursor-pointer transition-colors hover:bg-mist">
             <CardContent className="py-4">
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-3">
-                  <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-brand-50 text-brand-600">
+                  <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-md bg-brand-wash text-brand">
                     <MessageCircleQuestion size={18} />
                   </div>
                   <div>
-                    <p className="text-sm font-semibold text-gray-900">Ask Coverboard</p>
-                    <p className="text-xs text-gray-500">The leave assistant: turn it on, add your policy, see questions it couldn&apos;t answer</p>
+                    <p className="text-sm font-semibold text-ink">Ask Coverboard</p>
+                    <p className="text-xs text-stone">The leave assistant: turn it on, add your policy, see questions it couldn&apos;t answer</p>
                   </div>
                 </div>
-                <ChevronRight size={18} className="text-gray-400" />
+                <ChevronRight size={18} className="shrink-0 text-stone" />
               </div>
             </CardContent>
           </Card>
@@ -687,20 +687,20 @@ export default function SettingsPage() {
 
       {/* Locations link */}
       {canManage && orgSettings?.regionsEnabled && (
-        <Link href="/settings/regions">
-          <Card className="hover:border-brand-200 hover:shadow-sm transition-all cursor-pointer">
+        <Link href="/settings/regions" className="block">
+          <Card className="cursor-pointer transition-colors hover:bg-mist">
             <CardContent className="py-4">
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-3">
-                  <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-brand-50 text-brand-600">
+                  <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-md bg-brand-wash text-brand">
                     <MapPin size={18} />
                   </div>
                   <div>
-                    <p className="text-sm font-semibold text-gray-900">Locations</p>
-                    <p className="text-xs text-gray-500">Group team members by location and set minimum cover levels</p>
+                    <p className="text-sm font-semibold text-ink">Locations</p>
+                    <p className="text-xs text-stone">Group team members by location and set minimum cover levels</p>
                   </div>
                 </div>
-                <ChevronRight size={18} className="text-gray-400" />
+                <ChevronRight size={18} className="shrink-0 text-stone" />
               </div>
             </CardContent>
           </Card>
@@ -710,19 +710,19 @@ export default function SettingsPage() {
       {/* Organization info */}
       <Card>
         <CardHeader>
-          <CardTitle>Organization</CardTitle>
+          <CardTitle>Organisation</CardTitle>
           <CardDescription>Your team information</CardDescription>
         </CardHeader>
         <CardContent>
           <div className="space-y-2">
             <div className="flex items-center justify-between">
-              <span className="text-sm text-gray-500">Name</span>
+              <span className="text-sm text-stone">Name</span>
               <span className="text-sm font-medium">{orgName ?? "—"}</span>
             </div>
             <div className="flex items-center justify-between">
-              <span className="text-sm text-gray-500">Your role</span>
+              <span className="text-sm text-stone">Your role</span>
               <Badge variant={userRole === "ADMIN" ? "default" : "outline"}>
-                {userRole ?? "—"}
+                {userRole ? enumLabel(userRole) : "Not set"}
               </Badge>
             </div>
           </div>
@@ -734,19 +734,19 @@ export default function SettingsPage() {
           <CardHeader>
             <CardTitle>Optional features</CardTitle>
             <CardDescription>
-              Toggle add-on capabilities for your organization.
+              Toggle add-on capabilities for your organisation.
             </CardDescription>
           </CardHeader>
           <CardContent className="space-y-3">
-            <div className="flex items-start justify-between gap-4 rounded-md border border-gray-100 p-3">
+            <div className="flex items-start justify-between gap-4 rounded-md border border-line p-3">
               <div className="min-w-0 flex-1">
                 <div className="flex items-center gap-2">
-                  <MapPin className="h-4 w-4 text-brand-500" />
-                  <p className="text-sm font-medium text-gray-900">
+                  <MapPin className="h-4 w-4 text-brand" />
+                  <p className="text-sm font-medium text-ink">
                     Cover by location
                   </p>
                 </div>
-                <p className="mt-1 text-xs text-gray-500">
+                <p className="mt-1 text-xs text-stone">
                   Group employees by region, set minimum cover levels, and surface cover warnings on the calendar and leave reviews.
                 </p>
               </div>
@@ -761,7 +761,7 @@ export default function SettingsPage() {
                       saveOrgSettings({ regionsEnabled: false });
                     }
                   }}
-                  className="h-4 w-4 rounded border-gray-300 text-brand-600 focus:ring-brand-500"
+                  className="h-4 w-4 rounded border-line text-brand focus:ring-brand"
                 />
               </label>
             </div>
@@ -770,7 +770,7 @@ export default function SettingsPage() {
       )}
 
       {orgSettings && orgSettings.missingWorkLocationCount > 0 && canManage && (
-        <div className="rounded-md border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-800">
+        <div className="rounded-md border border-rest/25 bg-rest-wash px-4 py-3 text-sm text-rest">
           We&apos;ve added work country to employee profiles. Please update your
           team&apos;s work countries to ensure the right compliance features are
           shown for your account.{" "}
@@ -812,7 +812,7 @@ export default function SettingsPage() {
                 options={Array.from({ length: 28 }, (_, i) => ({ value: String(i + 1), label: String(i + 1) }))}
               />
             </div>
-            <p className="text-xs text-gray-500">
+            <p className="text-xs text-stone">
               Your current leave year: {describeLeaveYear(savedLeaveYear)}.
             </p>
             {leaveYearChanged && !confirmingLeaveYear && (
@@ -831,7 +831,7 @@ export default function SettingsPage() {
               </div>
             )}
             {leaveYearChanged && confirmingLeaveYear && (
-              <div className="space-y-2 rounded-md border border-amber-200 bg-amber-50 p-3 text-sm text-amber-900">
+              <div className="space-y-2 rounded-md border border-rest/25 bg-rest-wash p-3 text-sm text-rest">
                 <p className="font-semibold">Change your leave year?</p>
                 <p>
                   {describeLeaveYear(savedLeaveYear)}
@@ -899,14 +899,14 @@ export default function SettingsPage() {
             <CardDescription>Company-level UK leave and residency controls</CardDescription>
           </CardHeader>
           <CardContent className="space-y-4">
-            <p className="rounded-md bg-gray-50 px-3 py-2 text-xs text-gray-600">
+            <p className="rounded-md bg-mist px-3 py-2 text-xs text-slate">
               Holiday records (leave taken, carry-over and holiday pay) are kept
               for at least 6 years, as employers have had to since 6 April 2026,
               including for people who&apos;ve left. People marked as left are
               removed 6 years after leaving.
             </p>
-            <label className="flex cursor-pointer items-center justify-between gap-4 rounded-lg border border-gray-200 p-4 transition-colors hover:bg-gray-50">
-              <span className="text-sm font-semibold text-gray-900">
+            <label className="flex cursor-pointer items-center justify-between gap-4 rounded-lg border border-line p-4 transition-colors hover:bg-mist">
+              <span className="text-sm font-semibold text-ink">
                 Annual leave includes bank holidays
               </span>
               <span className="relative inline-flex shrink-0">
@@ -916,8 +916,8 @@ export default function SettingsPage() {
                   checked={orgSettings.ukBankHolidayInclusive}
                   onChange={(e) => saveOrgSettings({ ukBankHolidayInclusive: e.target.checked })}
                 />
-                <span className="h-6 w-11 rounded-full bg-gray-300 transition-colors peer-checked:bg-brand-600 peer-focus-visible:ring-2 peer-focus-visible:ring-brand-500 peer-focus-visible:ring-offset-2" />
-                <span className="absolute left-0.5 top-0.5 h-5 w-5 rounded-full bg-white shadow-sm transition-transform peer-checked:translate-x-5" />
+                <span className="h-6 w-11 rounded-full bg-flax transition-colors peer-checked:bg-brand peer-focus-visible:ring-2 peer-focus-visible:ring-brand peer-focus-visible:ring-offset-2" />
+                <span className="absolute left-0.5 top-0.5 h-5 w-5 rounded-full bg-paper shadow-quiet transition-transform peer-checked:translate-x-5" />
               </span>
             </label>
             <Select
@@ -935,23 +935,23 @@ export default function SettingsPage() {
               className={cn(
                 "rounded-lg border transition-colors",
                 orgSettings.ukCarryOverEnabled
-                  ? "border-brand-200 bg-brand-50/40"
-                  : "border-gray-200 bg-gray-50/60"
+                  ? "border-brand/25 bg-brand-wash/40"
+                  : "border-line bg-mist/60"
               )}
             >
               <label
                 className={cn(
                   "flex cursor-pointer items-center justify-between gap-4 rounded-lg p-4 transition-colors",
                   orgSettings.ukCarryOverEnabled
-                    ? "hover:bg-brand-50"
-                    : "hover:bg-gray-100"
+                    ? "hover:bg-brand-wash"
+                    : "hover:bg-mist"
                 )}
               >
                 <div className="space-y-0.5">
-                  <p className="text-sm font-semibold text-gray-900">
+                  <p className="text-sm font-semibold text-ink">
                     Enable carry-over
                   </p>
-                  <p className="text-xs text-gray-500">
+                  <p className="text-xs text-stone">
                     Let employees roll unused annual leave into the next leave
                     year. Turn on to configure the limit and expiry below.
                   </p>
@@ -970,13 +970,13 @@ export default function SettingsPage() {
                       })
                     }
                   />
-                  <span className="h-6 w-11 rounded-full bg-gray-300 transition-colors peer-checked:bg-brand-600 peer-focus-visible:ring-2 peer-focus-visible:ring-brand-500 peer-focus-visible:ring-offset-2" />
-                  <span className="absolute left-0.5 top-0.5 h-5 w-5 rounded-full bg-white shadow-sm transition-transform peer-checked:translate-x-5" />
+                  <span className="h-6 w-11 rounded-full bg-flax transition-colors peer-checked:bg-brand peer-focus-visible:ring-2 peer-focus-visible:ring-brand peer-focus-visible:ring-offset-2" />
+                  <span className="absolute left-0.5 top-0.5 h-5 w-5 rounded-full bg-paper shadow-quiet transition-transform peer-checked:translate-x-5" />
                 </span>
               </label>
 
               {orgSettings.ukCarryOverEnabled && (
-                <div className="space-y-4 border-t border-brand-200/60 p-4">
+                <div className="space-y-4 border-t border-brand/25 p-4">
                   <Input
                     id="carryOverMax"
                     label="Carry-over max days (0-8)"
@@ -1043,7 +1043,7 @@ export default function SettingsPage() {
                       }}
                     />
                   </div>
-                  <p className="text-xs text-gray-500">
+                  <p className="text-xs text-stone">
                     {(() => {
                       const year = leaveYearOf(new Date(), savedLeaveYear);
                       const e = companyCarryOverExpiry(
@@ -1068,7 +1068,7 @@ export default function SettingsPage() {
                     const next = leaveYearLabel(year + 1, savedLeaveYear);
                     if (e.wholeNextYear) {
                       return (
-                        <p className="rounded-md bg-amber-50 px-3 py-2 text-xs text-amber-800">
+                        <p className="rounded-md bg-rest-wash px-3 py-2 text-xs text-rest">
                           Carried days last the whole of {next}. Many teams pick a
                           date a few months into the year, such as{" "}
                           {(() => {
@@ -1083,7 +1083,7 @@ export default function SettingsPage() {
                     }
                     if (e.withinFirstMonth) {
                       return (
-                        <p className="rounded-md bg-amber-50 px-3 py-2 text-xs text-amber-800">
+                        <p className="rounded-md bg-rest-wash px-3 py-2 text-xs text-rest">
                           That&apos;s less than a month into {next}, so people have
                           little time to use carried days.
                         </p>
@@ -1105,12 +1105,12 @@ export default function SettingsPage() {
                 { value: "US", label: "US" },
               ]}
             />
-            <p className="text-xs text-gray-500">
+            <p className="text-xs text-stone">
               Data residency is set for your workspace and cannot be changed
               from this page.
             </p>
             {orgSettings.dataResidency === "UK" && (
-              <div className="rounded bg-green-50 p-2 text-xs font-medium text-green-700">
+              <div className="rounded bg-available-wash p-2 text-xs font-medium text-available">
                 Data stored in UK servers.
               </div>
             )}
@@ -1131,14 +1131,14 @@ export default function SettingsPage() {
               {ukReport && (
                 <Link
                   href="/reports"
-                  className="shrink-0 text-sm font-medium text-brand-600 hover:underline"
+                  className="shrink-0 text-sm font-medium text-brand hover:underline"
                 >
                   Open reports →
                 </Link>
               )}
             </div>
           </CardHeader>
-          <CardContent className="space-y-3 text-sm text-gray-600">
+          <CardContent className="space-y-3 text-sm text-slate">
             {ukReportLoading ? (
               <div className="space-y-2 py-2">
                 <Skeleton className="h-4 w-full" />
@@ -1170,7 +1170,7 @@ export default function SettingsPage() {
             <div className="flex items-start justify-between gap-3">
               <div className="min-w-0 space-y-2">
                 <CardTitle className="flex items-center gap-2">
-                  <Banknote className="h-5 w-5 shrink-0 text-brand-500" />
+                  <Banknote className="h-5 w-5 shrink-0 text-brand" />
                   Holiday pay earnings history
                 </CardTitle>
                 <CardDescription>
@@ -1196,7 +1196,7 @@ export default function SettingsPage() {
             <div className="min-w-0 flex-1 space-y-1.5">
               <CardTitle>Leave types</CardTitle>
               <CardDescription>
-                Configure the types of leave available in your organization
+                Configure the types of leave available in your organisation
               </CardDescription>
             </div>
             <Button
@@ -1215,12 +1215,12 @@ export default function SettingsPage() {
             </Button>
           </div>
           {!canCreateCustomLeaveType && (
-            <p className="mt-2 text-xs text-gray-500">
+            <p className="mt-2 text-xs text-stone">
               Editing the leave types below is available on every plan.
               Creating new custom types is a{" "}
               <Link
                 href="/settings/billing/change-plan"
-                className="font-medium text-brand-600 hover:text-brand-700"
+                className="font-medium text-brand hover:text-brand-pressed"
               >
                 Scale-plan feature
               </Link>
@@ -1230,9 +1230,9 @@ export default function SettingsPage() {
         </CardHeader>
         <CardContent>
           {needsUkStatutorySetup && (
-            <div className="mb-4 flex flex-col gap-3 rounded-md border border-amber-200 bg-amber-50 p-4 text-sm text-amber-900 sm:flex-row sm:items-center sm:justify-between">
+            <div className="mb-4 flex flex-col gap-3 rounded-md border border-rest/25 bg-rest-wash p-4 text-sm text-rest sm:flex-row sm:items-center sm:justify-between">
               <div className="flex gap-3">
-                <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-amber-600" />
+                <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-rest" />
                 <p>
                   UK statutory leave types (SSP, maternity, paternity, and
                   others) are not enabled yet. Enable them to match what you
@@ -1252,7 +1252,7 @@ export default function SettingsPage() {
           {loading ? (
             <div className="space-y-2">
               {Array.from({ length: 3 }).map((_, i) => (
-                <div key={i} className="flex items-center justify-between rounded-lg border border-gray-100 p-3">
+                <div key={i} className="flex items-center justify-between rounded-lg border border-line p-3">
                   <div className="flex items-center gap-3">
                     <Skeleton className="h-4 w-4 rounded-full" />
                     <Skeleton className="h-4 w-28" />
@@ -1265,7 +1265,7 @@ export default function SettingsPage() {
               ))}
             </div>
           ) : leaveTypes.length === 0 ? (
-            <p className="py-4 text-center text-sm text-gray-400">
+            <p className="py-4 text-center text-sm text-stone">
               No leave types configured yet.
             </p>
           ) : (
@@ -1273,7 +1273,7 @@ export default function SettingsPage() {
               {leaveTypes.map((lt) => (
                 <div
                   key={lt.id}
-                  className="flex items-center justify-between rounded-lg border border-gray-100 p-3"
+                  className="flex items-center justify-between rounded-lg border border-line p-3"
                 >
                   <div className="flex items-center gap-3">
                     <div
@@ -1284,7 +1284,7 @@ export default function SettingsPage() {
                     {glossaryKeyForLeaveType(lt.name) && <TermHint term={glossaryKeyForLeaveType(lt.name)!} />}
                   </div>
                   <div className="flex items-center gap-2 sm:gap-3">
-                    <span className="text-xs text-gray-500">
+                    <span className="text-xs text-stone">
                       {allowanceLabel(lt)}
                     </span>
                     <Badge variant={lt.isPaid ? "success" : "outline"}>
@@ -1303,7 +1303,7 @@ export default function SettingsPage() {
                       variant="outline"
                       onClick={() => handleDeleteLeaveType(lt)}
                       title="Delete"
-                      className="text-red-600 hover:bg-red-50"
+                      className="text-short hover:bg-short-wash"
                     >
                       <Trash2 className="h-3.5 w-3.5" />
                     </Button>
@@ -1341,7 +1341,7 @@ export default function SettingsPage() {
           </CardHeader>
           <CardContent>
             {policies.length === 0 ? (
-              <p className="py-4 text-center text-sm text-gray-400">
+              <p className="py-4 text-center text-sm text-stone">
                 No country policies defined. Leave types fall back to their
                 default allowance.
               </p>
@@ -1349,7 +1349,7 @@ export default function SettingsPage() {
               <div className="overflow-x-auto">
                 <table className="w-full text-sm">
                   <thead>
-                    <tr className="border-b border-gray-100 text-left text-xs font-medium uppercase text-gray-500">
+                    <tr className="border-b border-line text-left text-xs font-medium text-stone">
                       <th className="pb-2 pr-4">Leave type</th>
                       <th className="pb-2 pr-4">Country</th>
                       <th className="pb-2 pr-4 text-right">Allowance</th>
@@ -1359,19 +1359,19 @@ export default function SettingsPage() {
                   </thead>
                   <tbody>
                     {policies.map((p) => (
-                      <tr key={p.id} className="border-b border-gray-50">
+                      <tr key={p.id} className="border-b border-line">
                         <td className="py-2.5 pr-4">
                           <div className="flex items-center gap-2">
                             <div
                               className="h-3 w-3 rounded-full"
                               style={{ backgroundColor: p.leaveType.color }}
                             />
-                            <span className="font-medium text-gray-900">
+                            <span className="font-medium text-ink">
                               {p.leaveType.name}
                             </span>
                           </div>
                         </td>
-                        <td className="py-2.5 pr-4 font-mono text-gray-600">
+                        <td className="py-2.5 pr-4 text-slate">
                           {p.countryCode}
                         </td>
                         <td className="py-2.5 pr-4 text-right">
@@ -1393,7 +1393,7 @@ export default function SettingsPage() {
                                 input.value = String(p.annualAllowance);
                               }
                             }}
-                            className="w-20 rounded border border-gray-200 px-2 py-1 text-right font-mono text-sm focus:border-brand-500 focus:outline-none"
+                            className="w-20 rounded border border-line px-2 py-1 text-right tabular-nums text-sm focus:border-brand focus:outline-none"
                           />
                         </td>
                         <td className="py-2.5 pr-4 text-right">
@@ -1415,7 +1415,7 @@ export default function SettingsPage() {
                                 input.value = String(p.carryOverMax);
                               }
                             }}
-                            className="w-20 rounded border border-gray-200 px-2 py-1 text-right font-mono text-sm focus:border-brand-500 focus:outline-none"
+                            className="w-20 rounded border border-line px-2 py-1 text-right tabular-nums text-sm focus:border-brand focus:outline-none"
                           />
                         </td>
                         <td className="py-2.5 text-right">
@@ -1423,7 +1423,7 @@ export default function SettingsPage() {
                             size="sm"
                             variant="outline"
                             onClick={() => handleDeletePolicy(p.id)}
-                            className="text-red-600 hover:bg-red-50"
+                            className="text-short hover:bg-short-wash"
                             title="Delete"
                           >
                             <Trash2 className="h-3.5 w-3.5" />
@@ -1471,24 +1471,24 @@ export default function SettingsPage() {
             {slackStatus?.connected ? (
               <div className="space-y-3">
                 <div className="flex items-center justify-between text-sm">
-                  <span className="text-gray-500">Bot name</span>
+                  <span className="text-stone">Bot name</span>
                   <span className="font-medium">@{slackStatus.botName}</span>
                 </div>
                 {slackStatus.teamName && (
                   <div className="flex items-center justify-between text-sm">
-                    <span className="text-gray-500">Workspace</span>
+                    <span className="text-stone">Workspace</span>
                     <span className="font-medium">{slackStatus.teamName}</span>
                   </div>
                 )}
                 {slackStatus.connectedBy && (
                   <div className="flex items-center justify-between text-sm">
-                    <span className="text-gray-500">Connected by</span>
+                    <span className="text-stone">Connected by</span>
                     <span className="font-medium">{slackStatus.connectedBy}</span>
                   </div>
                 )}
                 {isAdmin ? (
                   <div className="space-y-2">
-                    <label className="block text-sm font-medium text-gray-700">
+                    <label className="block text-sm font-medium text-slate">
                       Notification channel
                     </label>
                     <div className="flex gap-2">
@@ -1529,29 +1529,29 @@ export default function SettingsPage() {
                         {savingSlackChannel ? "Saving…" : "Save"}
                       </Button>
                     </div>
-                    <p className="text-xs text-gray-500">
+                    <p className="text-xs text-stone">
                       Invite the bot to this channel first ({`/invite @${slackStatus.botName}`}).
                     </p>
                   </div>
                 ) : (
                   <div className="flex items-center justify-between text-sm">
-                    <span className="text-gray-500">Notification channel</span>
+                    <span className="text-stone">Notification channel</span>
                     <span className="font-medium">{slackStatus.channel}</span>
                   </div>
                 )}
-                <div className="mt-3 rounded-lg bg-gray-50 p-3">
-                  <p className="text-xs font-medium text-gray-600 mb-2">Available commands:</p>
-                  <div className="space-y-1 text-xs text-gray-500">
-                    <p><code className="rounded bg-gray-200 px-1">/whosout</code> — See who&apos;s off today and this week</p>
-                    <p><code className="rounded bg-gray-200 px-1">/mybalance</code> — Check your leave balance</p>
-                    <p><code className="rounded bg-gray-200 px-1">/requestleave</code> — Submit a leave request from Slack</p>
+                <div className="mt-3 rounded-lg bg-mist p-3">
+                  <p className="text-xs font-medium text-slate mb-2">Available commands:</p>
+                  <div className="space-y-1 text-xs text-stone">
+                    <p><code className="rounded bg-sand px-1">/whosout</code>: see who&apos;s off today and this week</p>
+                    <p><code className="rounded bg-sand px-1">/mybalance</code>: check your leave balance</p>
+                    <p><code className="rounded bg-sand px-1">/requestleave</code>: submit a leave request from Slack</p>
                   </div>
                 </div>
                 {isAdmin && (
                   <Button
                     variant="outline"
                     size="sm"
-                    className="text-red-600 hover:text-red-700 hover:bg-red-50"
+                    className="text-short hover:text-short hover:bg-short-wash"
                     disabled={disconnectingSlack}
                     onClick={async () => {
                       setDisconnectingSlack(true);
@@ -1585,9 +1585,9 @@ export default function SettingsPage() {
             ) : slackStatus?.configured ? (
               <div className="space-y-3">
                 {slackStatus.error && (
-                  <p className="text-sm text-red-700">{slackStatus.error}</p>
+                  <p className="text-sm text-short">{slackStatus.error}</p>
                 )}
-                <p className="text-sm text-gray-500">
+                <p className="text-sm text-stone">
                   Connect your company Slack workspace so your team can use leave commands
                   and receive approval notifications in Slack.
                 </p>
@@ -1601,22 +1601,22 @@ export default function SettingsPage() {
                     >
                       Connect Slack
                     </Button>
-                    <p className="text-xs text-gray-400">
-                      Slack may show a &ldquo;not yet reviewed&rdquo; notice during install — that&apos;s expected and safe to continue.
+                    <p className="text-xs text-stone">
+                      Slack may show a &ldquo;not yet reviewed&rdquo; notice during install. That&apos;s expected and safe to continue.
                     </p>
                   </>
                 ) : (
-                  <p className="text-xs text-gray-400">Ask an admin to connect Slack.</p>
+                  <p className="text-xs text-stone">Ask an admin to connect Slack.</p>
                 )}
               </div>
             ) : (
-              <div className="rounded-lg border border-gray-100 bg-gray-50/80 p-4">
-                <p className="text-sm text-gray-600">
+              <div className="rounded-lg border border-line bg-mist/80 p-4">
+                <p className="text-sm text-slate">
                   Slack isn&apos;t available for your organisation yet.
                 </p>
-                <p className="mt-2 text-xs text-gray-500">
+                <p className="mt-2 text-xs text-stone">
                   If Slack is included in your plan,{" "}
-                  <Link href="/help" className="font-medium text-brand-600 hover:text-brand-700">
+                  <Link href="/help" className="font-medium text-brand hover:text-brand-pressed">
                     contact support
                   </Link>{" "}
                   to request access. Once it&apos;s enabled, an organisation admin can connect your
@@ -1656,24 +1656,24 @@ export default function SettingsPage() {
             {jiraStatus?.connected ? (
               <div className="space-y-3">
                 <div className="flex items-center justify-between text-sm">
-                  <span className="text-gray-500">Jira site</span>
+                  <span className="text-stone">Jira site</span>
                   <a
                     href={jiraStatus.siteUrl ?? "#"}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="font-medium text-brand-600 hover:text-brand-500 flex items-center gap-1"
+                    className="font-medium text-brand hover:text-brand flex items-center gap-1"
                   >
                     {jiraStatus.siteUrl?.replace("https://", "")}
                     <ExternalLink className="h-3 w-3" />
                   </a>
                 </div>
                 <div className="flex items-center justify-between text-sm">
-                  <span className="text-gray-500">Connected by</span>
+                  <span className="text-stone">Connected by</span>
                   <span className="font-medium">{jiraStatus.connectedBy}</span>
                 </div>
-                <div className="mt-3 rounded-lg bg-gray-50 p-3">
-                  <p className="text-xs font-medium text-gray-600 mb-2">What this enables:</p>
-                  <div className="space-y-1 text-xs text-gray-500">
+                <div className="mt-3 rounded-lg bg-mist p-3">
+                  <p className="text-xs font-medium text-slate mb-2">What this enables:</p>
+                  <div className="space-y-1 text-xs text-stone">
                     <p>Coverage warnings when someone goes on leave with open tasks</p>
                     <p>Available teammate suggestions for task reassignment</p>
                     <p>One-click issue reassignment from the leave review screen</p>
@@ -1683,7 +1683,7 @@ export default function SettingsPage() {
                   <Button
                     variant="outline"
                     size="sm"
-                    className="mt-2 text-red-600 hover:text-red-700 hover:bg-red-50"
+                    className="mt-2 text-short hover:text-short hover:bg-short-wash"
                     disabled={disconnectingJira}
                     onClick={async () => {
                       setDisconnectingJira(true);
@@ -1709,7 +1709,7 @@ export default function SettingsPage() {
               </div>
             ) : jiraStatus?.configured ? (
               <div className="space-y-3">
-                <p className="text-sm text-gray-500">
+                <p className="text-sm text-stone">
                   Connect your Jira Cloud site to see coverage warnings when team members go on leave.
                 </p>
                 {isAdmin ? (
@@ -1720,17 +1720,17 @@ export default function SettingsPage() {
                     Connect Jira
                   </Button>
                 ) : (
-                  <p className="text-xs text-gray-400">Ask an admin to connect Jira.</p>
+                  <p className="text-xs text-stone">Ask an admin to connect Jira.</p>
                 )}
               </div>
             ) : (
-              <div className="rounded-lg border border-gray-100 bg-gray-50/80 p-4">
-                <p className="text-sm text-gray-600">
+              <div className="rounded-lg border border-line bg-mist/80 p-4">
+                <p className="text-sm text-slate">
                   Jira isn&apos;t available for your organisation yet.
                 </p>
-                <p className="mt-2 text-xs text-gray-500">
+                <p className="mt-2 text-xs text-stone">
                   If Jira is included in your plan,{" "}
-                  <Link href="/help" className="font-medium text-brand-600 hover:text-brand-700">
+                  <Link href="/help" className="font-medium text-brand hover:text-brand-pressed">
                     contact support
                   </Link>{" "}
                   to request access. Once it&apos;s enabled, an organisation admin can connect your
@@ -1760,17 +1760,17 @@ export default function SettingsPage() {
           />
           <div className="grid grid-cols-2 gap-4">
             <div className="space-y-1">
-              <label className="block text-sm font-medium text-gray-700">
-                Color
+              <label className="block text-sm font-medium text-slate">
+                Colour
               </label>
               <div className="flex items-center gap-2">
                 <input
                   type="color"
                   value={newColor}
                   onChange={(e) => setNewColor(e.target.value)}
-                  className="h-10 w-14 cursor-pointer rounded border border-gray-300"
+                  className="h-10 w-14 cursor-pointer rounded border border-line"
                 />
-                <span className="text-xs text-gray-500">{newColor}</span>
+                <span className="text-xs text-stone">{newColor}</span>
               </div>
             </div>
             <Input
@@ -1788,18 +1788,18 @@ export default function SettingsPage() {
               type="checkbox"
               checked={newIsPaid}
               onChange={(e) => setNewIsPaid(e.target.checked)}
-              className="rounded border-gray-300 text-brand-600 focus:ring-brand-500"
+              className="rounded border-line text-brand focus:ring-brand"
             />
             Paid leave
           </label>
 
-          <div className="space-y-3 rounded-md border border-gray-100 bg-gray-50 p-3">
-            <p className="text-xs font-semibold uppercase tracking-wide text-gray-500">
+          <div className="space-y-3 rounded-md border border-line bg-mist p-3">
+            <p className="text-xs font-semibold text-stone">
               Policy rules
             </p>
             <div className="grid grid-cols-2 gap-3">
               <div>
-                <label className="mb-1 block text-sm font-medium text-gray-700">
+                <label className="mb-1 block text-sm font-medium text-slate">
                   Category
                 </label>
                 <select
@@ -1807,7 +1807,7 @@ export default function SettingsPage() {
                   onChange={(e) =>
                     setNewCategory(e.target.value as LeaveCategory)
                   }
-                  className="block w-full rounded-md border border-gray-300 bg-white px-3 py-2 text-sm shadow-sm focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500"
+                  className="block w-full rounded-md border min-h-11 border-line bg-paper px-3.5 py-2 text-sm focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand"
                 >
                   <option value="PAID">Paid</option>
                   <option value="UNPAID">Unpaid</option>
@@ -1829,7 +1829,7 @@ export default function SettingsPage() {
               label="Restrict to country (ISO 2-letter, optional)"
               value={newCountryCode}
               onChange={(e) => setNewCountryCode(e.target.value)}
-              placeholder="e.g. GB — leave blank for all countries"
+              placeholder="e.g. GB. Leave blank for all countries"
               maxLength={2}
             />
             <div className="space-y-2">
@@ -1838,7 +1838,7 @@ export default function SettingsPage() {
                   type="checkbox"
                   checked={newRequiresEvidence}
                   onChange={(e) => setNewRequiresEvidence(e.target.checked)}
-                  className="rounded border-gray-300 text-brand-600 focus:ring-brand-500"
+                  className="rounded border-line text-brand focus:ring-brand"
                 />
                 Requires evidence (fit note, certificate, etc.)
               </label>
@@ -1847,7 +1847,7 @@ export default function SettingsPage() {
                   type="checkbox"
                   checked={newApplyProRata}
                   onChange={(e) => setNewApplyProRata(e.target.checked)}
-                  className="rounded border-gray-300 text-brand-600 focus:ring-brand-500"
+                  className="rounded border-line text-brand focus:ring-brand"
                 />
                 Pro-rate for part-time and variable-hours
               </label>
@@ -1885,17 +1885,17 @@ export default function SettingsPage() {
           />
           <div className="grid grid-cols-2 gap-4">
             <div className="space-y-1">
-              <label className="block text-sm font-medium text-gray-700">
-                Color
+              <label className="block text-sm font-medium text-slate">
+                Colour
               </label>
               <div className="flex items-center gap-2">
                 <input
                   type="color"
                   value={editColor}
                   onChange={(e) => setEditColor(e.target.value)}
-                  className="h-10 w-14 cursor-pointer rounded border border-gray-300"
+                  className="h-10 w-14 cursor-pointer rounded border border-line"
                 />
-                <span className="text-xs text-gray-500">{editColor}</span>
+                <span className="text-xs text-stone">{editColor}</span>
               </div>
             </div>
             <Input
@@ -1913,18 +1913,18 @@ export default function SettingsPage() {
               type="checkbox"
               checked={editIsPaid}
               onChange={(e) => setEditIsPaid(e.target.checked)}
-              className="rounded border-gray-300 text-brand-600 focus:ring-brand-500"
+              className="rounded border-line text-brand focus:ring-brand"
             />
             Paid leave
           </label>
 
-          <div className="space-y-3 rounded-md border border-gray-100 bg-gray-50 p-3">
-            <p className="text-xs font-semibold uppercase tracking-wide text-gray-500">
+          <div className="space-y-3 rounded-md border border-line bg-mist p-3">
+            <p className="text-xs font-semibold text-stone">
               Policy rules
             </p>
             <div className="grid grid-cols-2 gap-3">
               <div>
-                <label className="mb-1 block text-sm font-medium text-gray-700">
+                <label className="mb-1 block text-sm font-medium text-slate">
                   Category
                 </label>
                 <select
@@ -1932,7 +1932,7 @@ export default function SettingsPage() {
                   onChange={(e) =>
                     setEditCategory(e.target.value as LeaveCategory)
                   }
-                  className="block w-full rounded-md border border-gray-300 bg-white px-3 py-2 text-sm shadow-sm focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500"
+                  className="block w-full rounded-md border min-h-11 border-line bg-paper px-3.5 py-2 text-sm focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand"
                 >
                   <option value="PAID">Paid</option>
                   <option value="UNPAID">Unpaid</option>
@@ -1954,7 +1954,7 @@ export default function SettingsPage() {
               label="Restrict to country (ISO 2-letter, optional)"
               value={editCountryCode}
               onChange={(e) => setEditCountryCode(e.target.value)}
-              placeholder="e.g. GB — leave blank for all countries"
+              placeholder="e.g. GB. Leave blank for all countries"
               maxLength={2}
             />
             <div className="space-y-2">
@@ -1963,7 +1963,7 @@ export default function SettingsPage() {
                   type="checkbox"
                   checked={editRequiresEvidence}
                   onChange={(e) => setEditRequiresEvidence(e.target.checked)}
-                  className="rounded border-gray-300 text-brand-600 focus:ring-brand-500"
+                  className="rounded border-line text-brand focus:ring-brand"
                 />
                 Requires evidence (fit note, certificate, etc.)
               </label>
@@ -1972,7 +1972,7 @@ export default function SettingsPage() {
                   type="checkbox"
                   checked={editApplyProRata}
                   onChange={(e) => setEditApplyProRata(e.target.checked)}
-                  className="rounded border-gray-300 text-brand-600 focus:ring-brand-500"
+                  className="rounded border-line text-brand focus:ring-brand"
                 />
                 Pro-rate for part-time and variable-hours
               </label>
@@ -2066,7 +2066,7 @@ export default function SettingsPage() {
         title="Enable cover by location?"
       >
         <div className="space-y-4">
-          <p className="text-sm text-gray-600">
+          <p className="text-sm text-slate">
             This will add locations to your employee profiles and team
             calendar. You can turn it off at any time.
           </p>
@@ -2093,9 +2093,9 @@ export default function SettingsPage() {
 
       {isAdmin && orgSettings && (
         orgSettings.deletionScheduledFor ? (
-          <Card id="danger-zone" className="border-red-200 scroll-mt-6">
+          <Card id="danger-zone" className="border-short/25 scroll-mt-6">
             <CardHeader>
-              <CardTitle className="text-red-900">
+              <CardTitle className="text-short">
                 Account scheduled for deletion
               </CardTitle>
               <CardDescription>
@@ -2104,7 +2104,7 @@ export default function SettingsPage() {
               </CardDescription>
             </CardHeader>
             <CardContent className="space-y-3">
-              <p className="text-sm text-red-900">
+              <p className="text-sm text-short">
                 Your account is scheduled for permanent deletion on{" "}
                 <strong>
                   {DELETION_DATE_FMT.format(
@@ -2119,7 +2119,7 @@ export default function SettingsPage() {
                 variant="outline"
                 disabled={cancelingDeletion}
                 onClick={handleCancelDeletion}
-                className="border-red-200 text-red-700 hover:bg-red-50"
+                className="border-short/25 text-short hover:bg-short-wash"
               >
                 {cancelingDeletion
                   ? "Cancelling…"
@@ -2128,18 +2128,18 @@ export default function SettingsPage() {
             </CardContent>
           </Card>
         ) : (
-          <Card id="danger-zone" className="border-red-200 scroll-mt-6">
+          <Card id="danger-zone" className="border-short/25 scroll-mt-6">
             <CardHeader>
-              <CardTitle className="text-red-900">Danger zone</CardTitle>
+              <CardTitle className="text-short">Danger zone</CardTitle>
               <CardDescription>
-                Permanently delete your organization and all data. A 30-day grace
+                Permanently delete your organisation and all data. A 30-day grace
                 period applies.
               </CardDescription>
             </CardHeader>
             <CardContent>
               <Link
                 href="/account/delete"
-                className="inline-flex rounded-md border border-red-200 px-4 py-2 text-sm font-medium text-red-700 hover:bg-red-50"
+                className="inline-flex rounded-md border border-short/25 px-4 py-2 text-sm font-medium text-short hover:bg-short-wash"
               >
                 Delete account and all data →
               </Link>

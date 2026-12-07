@@ -18,15 +18,15 @@ const LAST_UPDATED = "7 November 2026";
 
 export default function PrivacyPage() {
   return (
-    <article className="space-y-6 text-gray-800">
+    <article className="space-y-6 text-slate">
       <header>
-        <h1 className="text-3xl font-bold text-gray-900">Privacy Policy</h1>
-        <p className="mt-2 text-sm text-gray-500">
+        <h1 className="text-ink text-display-md">Privacy Policy</h1>
+        <p className="mt-2 text-sm text-stone">
           Last updated: {LAST_UPDATED}
         </p>
       </header>
 
-      <section className="space-y-3 text-sm leading-relaxed text-gray-700">
+      <section className="space-y-3 text-sm leading-relaxed text-slate">
         <p>
           This Privacy Policy explains how {COMPANY.name}
           (&ldquo;Coverboard&rdquo;, &ldquo;we&rdquo;, &ldquo;us&rdquo;)
@@ -298,7 +298,7 @@ export default function PrivacyPage() {
           our data-protection contact at{" "}
           <a
             href="mailto:dpo@coverboard.io"
-            className="text-brand-600 hover:underline"
+            className="text-brand-pressed hover:underline"
           >
             dpo@coverboard.io
           </a>{" "}
@@ -309,7 +309,7 @@ export default function PrivacyPage() {
           Commissioner&rsquo;s Office (ICO) at{" "}
           <a
             href="https://ico.org.uk/"
-            className="text-brand-600 hover:underline"
+            className="text-brand-pressed hover:underline"
             rel="noopener"
           >
             ico.org.uk
@@ -391,7 +391,7 @@ export default function PrivacyPage() {
           data-protection contact at{" "}
           <a
             href="mailto:dpo@coverboard.io"
-            className="text-brand-600 hover:underline"
+            className="text-brand-pressed hover:underline"
           >
             dpo@coverboard.io
           </a>
@@ -399,7 +399,7 @@ export default function PrivacyPage() {
           general or billing questions, use{" "}
           <a
             href="mailto:support@coverboard.io"
-            className="text-brand-600 hover:underline"
+            className="text-brand-pressed hover:underline"
           >
             support@coverboard.io
           </a>
@@ -419,8 +419,8 @@ function Section({
 }) {
   return (
     <section className="space-y-3">
-      <h2 className="text-lg font-semibold text-gray-900">{title}</h2>
-      <div className="space-y-2 text-sm leading-relaxed text-gray-700">
+      <h2 className="text-lg font-semibold text-ink">{title}</h2>
+      <div className="space-y-2 text-sm leading-relaxed text-slate">
         {children}
       </div>
     </section>

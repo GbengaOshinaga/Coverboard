@@ -4,7 +4,7 @@ export function Skeleton({ className }: { className?: string }) {
   return (
     <div
       className={cn(
-        "animate-pulse rounded-md bg-gray-200/70",
+        "animate-pulse rounded-md bg-sand/70",
         className
       )}
     />
@@ -13,7 +13,7 @@ export function Skeleton({ className }: { className?: string }) {
 
 export function CardSkeleton() {
   return (
-    <div className="rounded-lg border border-gray-200 bg-white p-4 space-y-3">
+    <div className="rounded-lg border border-line bg-paper p-4 space-y-3">
       <div className="flex items-center gap-3">
         <Skeleton className="h-10 w-10 rounded-full" />
         <div className="flex-1 space-y-2">
@@ -39,7 +39,7 @@ export function TableSkeleton({ rows = 5 }: { rows?: number }) {
 
 export function StatCardSkeleton() {
   return (
-    <div className="rounded-lg border border-gray-200 bg-white p-4 space-y-2">
+    <div className="rounded-lg border border-line bg-paper p-4 space-y-2">
       <Skeleton className="h-3 w-20" />
       <Skeleton className="h-7 w-12" />
     </div>
@@ -56,7 +56,7 @@ export function CalendarSkeleton() {
           <Skeleton className="h-8 w-16 rounded-md" />
         </div>
       </div>
-      <div className="grid grid-cols-7 gap-px rounded-lg border border-gray-200 overflow-hidden">
+      <div className="grid grid-cols-7 gap-px rounded-lg border border-line overflow-hidden">
         {Array.from({ length: 7 }).map((_, i) => (
           <Skeleton key={`h-${i}`} className="h-8 rounded-none" />
         ))}

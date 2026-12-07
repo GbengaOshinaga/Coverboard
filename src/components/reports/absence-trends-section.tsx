@@ -80,9 +80,9 @@ function Sparkline({
             width={Math.max(2, barWidth - padding * 2)}
             height={h}
             rx={1}
-            fill={heavy ? "#dc2626" : m.days > 0 ? "#f59e0b" : "#e5e7eb"}
+            fill={heavy ? "#9B2C2C" : m.days > 0 ? "#D9A3A3" : "#EBE7DF"}
           >
-            <title>{`${MONTH_SHORT.format(new Date(m.monthStart))} — ${m.days} day${m.days === 1 ? "" : "s"}, ${m.spells} spell${m.spells === 1 ? "" : "s"}`}</title>
+            <title>{`${MONTH_SHORT.format(new Date(m.monthStart))}: ${m.days} day${m.days === 1 ? "" : "s"}, ${m.spells} spell${m.spells === 1 ? "" : "s"}`}</title>
           </rect>
         );
       })}
@@ -155,8 +155,8 @@ export function AbsenceTrendsSection() {
     <Card>
       <CardHeader>
         <CardTitle className="flex items-center gap-2 text-base">
-          <TrendingUp className="h-4 w-4 text-brand-600" />
-          Absence trends — last 12 months
+          <TrendingUp className="h-4 w-4 text-brand" />
+          Absence trends, last 12 months
         </CardTitle>
         <CardDescription>
           Sickness days per employee, month by month. Heavier months show in
@@ -166,21 +166,21 @@ export function AbsenceTrendsSection() {
       </CardHeader>
       <CardContent>
         {loading && (
-          <p className="text-sm text-gray-500">Loading trends…</p>
+          <p className="text-sm text-stone">Loading trends…</p>
         )}
         {error && (
-          <p className="text-sm text-red-700">{error}</p>
+          <p className="text-sm text-short">{error}</p>
         )}
         {!loading && !error && data && data.users.length === 0 && (
-          <p className="text-sm text-gray-500">
+          <p className="text-sm text-stone">
             No sickness absence recorded in the last 12 months. Quiet is
             good.
           </p>
         )}
         {!loading && !error && data && data.users.length > 0 && (
-          <div className="overflow-x-auto rounded-md border border-gray-100">
+          <div className="overflow-x-auto rounded-md border border-line">
             <table className="w-full text-sm">
-              <thead className="bg-gray-50 text-left text-xs uppercase tracking-wide text-gray-500">
+              <thead className="bg-mist text-left text-xs text-stone">
                 <tr>
                   <th className="px-3 py-2">Employee</th>
                   <th className="px-3 py-2 text-right">Days (12mo)</th>
@@ -194,15 +194,15 @@ export function AbsenceTrendsSection() {
                 {data.users.map((u) => (
                   <tr
                     key={u.userId}
-                    className="border-t border-gray-100 hover:bg-gray-50"
+                    className="border-t border-line hover:bg-mist"
                   >
-                    <td className="px-3 py-2 font-medium text-gray-900">
+                    <td className="px-3 py-2 font-medium text-ink">
                       {u.name}
                     </td>
-                    <td className="px-3 py-2 text-right text-gray-900">
+                    <td className="px-3 py-2 text-right text-ink">
                       {u.totalDaysLast12Months}
                     </td>
-                    <td className="px-3 py-2 text-right text-gray-900">
+                    <td className="px-3 py-2 text-right text-ink">
                       {u.totalSpellsLast12Months}
                     </td>
                     <td className="px-3 py-2">
@@ -211,7 +211,7 @@ export function AbsenceTrendsSection() {
                     <td className="px-3 py-2">
                       <DirectionBadge direction={u.direction} />
                     </td>
-                    <td className="px-3 py-2 text-right text-gray-900">
+                    <td className="px-3 py-2 text-right text-ink">
                       {Math.round(u.currentBradfordScore)}
                     </td>
                   </tr>

@@ -70,7 +70,7 @@ export function AddPaymentForm({
         <Header updateMode={false} isUpgrade={false} />
         <Card>
           <CardContent className="pt-6">
-            <div className="flex items-start gap-3 rounded-md bg-emerald-50 p-4 text-sm text-emerald-800">
+            <div className="flex items-start gap-3 rounded-md bg-available-wash p-4 text-sm text-available">
               <CheckCircle size={18} className="mt-0.5 shrink-0" />
               <div>
                 <p className="font-semibold">Your card is on file</p>
@@ -83,13 +83,13 @@ export function AddPaymentForm({
             <div className="mt-4 flex flex-wrap justify-end gap-2">
               <Link
                 href="/settings/billing/add-payment?update=1"
-                className="rounded-md border border-gray-200 px-4 py-2 text-sm font-medium text-gray-700 hover:bg-gray-50"
+                className="rounded-md border border-line px-4 py-2 text-sm font-medium text-slate hover:bg-mist"
               >
                 Update payment method
               </Link>
               <Link
                 href="/settings/billing"
-                className="rounded-md bg-brand-600 px-4 py-2 text-sm font-medium text-white hover:bg-brand-700"
+                className="rounded-md bg-brand px-5 py-3 text-sm font-semibold text-white hover:bg-brand-pressed"
               >
                 Back to billing
               </Link>
@@ -105,7 +105,7 @@ export function AddPaymentForm({
       <>
         <Header updateMode={false} isUpgrade={isUpgrade} planName={planName} />
         <Card>
-          <CardContent className="pt-6 text-sm text-gray-700">
+          <CardContent className="pt-6 text-sm text-slate">
             Billing is not configured. Set NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY and
             try again.
           </CardContent>
@@ -119,7 +119,7 @@ export function AddPaymentForm({
       <>
         <Header updateMode={false} isUpgrade={isUpgrade} planName={planName} />
         <Card>
-          <CardContent className="pt-6 text-sm text-red-700">
+          <CardContent className="pt-6 text-sm text-short">
             {initError}
           </CardContent>
         </Card>
@@ -141,7 +141,7 @@ export function AddPaymentForm({
           </CardTitle>
           <CardDescription>
             {isUpgrade
-              ? `Your card will be charged £${planPriceGbp}/month (excl. VAT). No trial — Free customers go straight to paid.`
+              ? `Your card will be charged £${planPriceGbp}/month (excl. VAT). No trial: Free customers go straight to paid.`
               : updateMode
               ? "Enter new card details. Future invoices will use this card."
               : trialEndFormatted
@@ -162,9 +162,9 @@ export function AddPaymentForm({
               />
             </Elements>
           ) : (
-            <p className="text-sm text-gray-500">Loading secure payment form…</p>
+            <p className="text-sm text-stone">Loading secure payment form…</p>
           )}
-          <div className="mt-4 flex items-center gap-2 text-xs text-gray-400">
+          <div className="mt-4 flex items-center gap-2 text-xs text-stone">
             <Lock size={12} />
             <span>Secured by Stripe. Coverboard never sees your card details.</span>
           </div>
@@ -197,13 +197,13 @@ function Header({
     <div className="mb-6 flex items-center gap-3">
       <Link
         href="/settings/billing"
-        className="rounded-md p-1.5 text-gray-400 hover:bg-gray-100 hover:text-gray-600"
+        className="rounded-md p-1.5 text-stone hover:bg-mist hover:text-slate"
       >
         <ArrowLeft size={18} />
       </Link>
       <div>
-        <h1 className="text-xl font-bold text-gray-900 sm:text-2xl">{title}</h1>
-        <p className="text-sm text-gray-500">{subtitle}</p>
+        <h1 className="text-ink text-headline">{title}</h1>
+        <p className="text-sm text-stone">{subtitle}</p>
       </div>
     </div>
   );
@@ -282,7 +282,7 @@ function InnerForm({
   if (success) {
     return (
       <div className="space-y-4">
-        <div className="flex items-start gap-3 rounded-md bg-emerald-50 p-4 text-sm text-emerald-800">
+        <div className="flex items-start gap-3 rounded-md bg-available-wash p-4 text-sm text-available">
           <CheckCircle size={18} className="mt-0.5 shrink-0" />
           <p>
             {isUpgrade
@@ -294,7 +294,7 @@ function InnerForm({
         </div>
         <Link
           href="/settings/billing"
-          className="inline-flex rounded-md bg-brand-600 px-4 py-2 text-sm font-medium text-white hover:bg-brand-700"
+          className="inline-flex rounded-md bg-brand px-5 py-3 text-sm font-semibold text-white hover:bg-brand-pressed"
         >
           Back to billing
         </Link>
@@ -306,7 +306,7 @@ function InnerForm({
     <form onSubmit={handleSubmit} className="space-y-4">
       <PaymentElement />
       {error && (
-        <div className="rounded-md bg-red-50 p-3 text-sm text-red-700">{error}</div>
+        <div className="rounded-md bg-short-wash p-3 text-sm text-short">{error}</div>
       )}
       <Button type="submit" disabled={submitting || !stripe} className="w-full">
         {submitting

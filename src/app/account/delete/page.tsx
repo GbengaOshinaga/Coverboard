@@ -62,39 +62,39 @@ export default function DeleteAccountPage() {
   }
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-gray-50 p-4">
+    <div className="flex min-h-screen items-center justify-center bg-linen p-4">
       <div className="w-full max-w-xl">
-        <Card className="border-red-200">
+        <Card className="border-short/25">
           <CardHeader>
-            <div className="mx-auto mb-2 flex h-12 w-12 items-center justify-center rounded-full bg-red-100">
-              <AlertTriangle className="h-6 w-6 text-red-600" />
+            <div className="mx-auto mb-2 flex h-12 w-12 items-center justify-center rounded-full bg-short-wash">
+              <AlertTriangle className="h-6 w-6 text-short" />
             </div>
-            <CardTitle className="text-center text-red-900">
+            <CardTitle className="text-center text-short">
               Delete account and all data
             </CardTitle>
             <CardDescription className="text-center">
-              This will permanently delete your organization, all team members,
+              This will permanently delete your organisation, all team members,
               and every leave record.
             </CardDescription>
           </CardHeader>
           <CardContent className="space-y-4">
-            <div className="rounded-md border border-amber-200 bg-amber-50 p-4 text-sm text-amber-900">
+            <div className="rounded-md border border-rest/25 bg-rest-wash p-4 text-sm text-rest">
               <p className="font-semibold">Download your holiday records first</p>
-              <p className="mt-1 text-amber-800">
+              <p className="mt-1 text-rest">
                 As an employer you must keep records of holiday taken, carried
                 over and holiday pay for 6 years. Deleting your account here
                 doesn&apos;t remove that duty, so keep a copy.
               </p>
               <a
                 href={holidayRecordsHref()}
-                className="mt-2 inline-block font-medium text-amber-900 underline hover:no-underline"
+                className="mt-2 inline-block font-medium text-rest underline hover:no-underline"
               >
                 Download leave and pay records for the last 6 years (Excel)
               </a>
             </div>
-            <div className="rounded-md border border-red-200 bg-red-50 p-4 text-sm text-red-900">
+            <div className="rounded-md border border-short/25 bg-short-wash p-4 text-sm text-short">
               <p className="font-semibold">What happens next</p>
-              <ul className="mt-2 list-disc space-y-1 pl-5 text-red-800">
+              <ul className="mt-2 list-disc space-y-1 pl-5 text-short">
                 <li>Your subscription will be cancelled immediately.</li>
                 <li>Your data will be scheduled for deletion in 30 days.</li>
                 <li>
@@ -110,7 +110,7 @@ export default function DeleteAccountPage() {
             </div>
             <form onSubmit={handleSubmit} className="space-y-4">
               {error && (
-                <div className="rounded-md bg-red-50 p-3 text-sm text-red-700">
+                <div className="rounded-md bg-short-wash p-3 text-sm text-short">
                   {error}
                 </div>
               )}
@@ -127,13 +127,13 @@ export default function DeleteAccountPage() {
               <div className="flex gap-3">
                 <Link
                   href="/settings/billing"
-                  className="flex-1 rounded-md border border-gray-200 px-4 py-2 text-center text-sm font-medium text-gray-700 hover:bg-gray-50"
+                  className="flex-1 rounded-md border border-flax px-4 py-2 text-center text-sm font-medium text-slate hover:bg-mist"
                 >
                   Cancel
                 </Link>
                 <Button
                   type="submit"
-                  className="flex-1 bg-red-600 hover:bg-red-700"
+                  className="flex-1 bg-short hover:bg-sick"
                   disabled={submitting || confirmation !== "DELETE"}
                 >
                   {submitting ? "Scheduling deletion..." : "Delete my account"}

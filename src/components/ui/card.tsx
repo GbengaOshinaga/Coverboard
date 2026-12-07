@@ -8,7 +8,7 @@ export function Card({
   return (
     <div
       className={cn(
-        "rounded-lg border border-gray-200 bg-white",
+        "rounded-lg border border-line bg-paper",
         className
       )}
       {...props}
@@ -35,7 +35,7 @@ export function CardTitle({
   return (
     <h3
       className={cn(
-        "text-lg font-semibold leading-snug tracking-tight",
+        "text-title font-semibold text-ink",
         className
       )}
       {...props}
@@ -49,7 +49,7 @@ export function CardDescription({
 }: HTMLAttributes<HTMLParagraphElement>) {
   return (
     <p
-      className={cn("text-sm leading-relaxed text-gray-500", className)}
+      className={cn("text-sm leading-relaxed text-stone", className)}
       {...props}
     />
   );

@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import { AnimatedList, AnimatedListItem } from "@/components/motion/animated-list";
 import type { CoverCandidate, CoverOfferSummary, RuledOutMember } from "@/lib/shiftCover";
 
 const CONTRACT_LABELS: Record<string, string> = {
@@ -18,7 +17,7 @@ const MAX_RULED_OUT = 3;
  * 17-week average and people can opt out, so it's a check, not a bar.
  */
 export function over48Label(hoursIfCovered: number): string {
-  return `Would be ${hoursIfCovered}h this week (over 48) — check their average and any opt-out`;
+  return `Would be ${hoursIfCovered}h this week (over 48). Check their average and any opt-out`;
 }
 
 /** Scheduled (from their working pattern) in the week of the short shift. */
@@ -102,13 +101,13 @@ export function CoverOptions({
     const offer = offerFor(userId);
     if (offer?.status === "PENDING") {
       return (
-        <span className="flex shrink-0 items-center gap-2 text-[11px]">
-          <span className="rounded bg-amber-50 px-1.5 py-0.5 font-medium text-amber-800">Asked</span>
+        <span className="flex shrink-0 items-center gap-2 text-xs">
+          <span className="rounded-full bg-pending-wash px-2 py-0.5 font-medium text-pending">Asked</span>
           <button
             type="button"
             onClick={() => withdraw(offer.id)}
             disabled={busy === offer.id}
-            className="text-gray-500 hover:text-gray-800"
+            className="text-stone hover:text-slate"
           >
             Withdraw
           </button>
@@ -117,13 +116,13 @@ export function CoverOptions({
     }
     if (offer?.status === "ACCEPTED") {
       return (
-        <span className="flex shrink-0 items-center gap-2 text-[11px]">
-          <span className="rounded bg-emerald-50 px-1.5 py-0.5 font-medium text-emerald-700">Covering</span>
+        <span className="flex shrink-0 items-center gap-2 text-xs">
+          <span className="rounded-full bg-available-wash px-2 py-0.5 font-medium text-available">Covering</span>
           <button
             type="button"
             onClick={() => (confirmPull === offer.id ? withdraw(offer.id) : setConfirmPull(offer.id))}
             disabled={busy === offer.id}
-            className={confirmPull === offer.id ? "font-medium text-red-700" : "text-gray-500 hover:text-gray-800"}
+            className={confirmPull === offer.id ? "font-medium text-short" : "text-stone hover:text-slate"}
           >
             {confirmPull === offer.id ? "Take them off? (emails them)" : "Withdraw"}
           </button>
@@ -132,7 +131,7 @@ export function CoverOptions({
     }
     if (offer?.status === "DECLINED") {
       return (
-        <span className="shrink-0 rounded bg-gray-50 px-1.5 py-0.5 text-[11px] font-medium text-gray-500">
+        <span className="shrink-0 rounded-full bg-mist px-2 py-0.5 text-xs font-medium text-stone">
           Declined
         </span>
       );
@@ -143,30 +142,30 @@ export function CoverOptions({
           type="button"
           onClick={() => ask(userId)}
           disabled={busy === userId}
-          className="shrink-0 rounded-md border border-brand-600 px-2 py-0.5 text-xs font-medium text-brand-700 hover:bg-brand-50 disabled:opacity-50"
+          className="shrink-0 min-h-10 rounded-md border border-line bg-paper px-3.5 text-sm font-semibold text-ink hover:bg-mist disabled:bg-mist disabled:text-pebble [@media(pointer:coarse)]:min-h-11"
         >
           {busy === userId ? "Asking…" : "Ask"}
         </button>
       );
     }
     return (
-      <span className="shrink-0 rounded bg-emerald-50 px-1.5 py-0.5 text-[11px] font-medium text-emerald-700">
+      <span className="shrink-0 rounded-full bg-available-wash px-2 py-0.5 text-xs font-medium text-available">
         Free
       </span>
     );
   }
 
   return (
-    <div className="mt-1.5 rounded-md border border-gray-200 bg-white px-2.5 py-1 text-gray-900">
-      <p className="pt-1 text-[11px] font-medium uppercase tracking-wide text-gray-500">
+    <div className="mt-1.5 rounded-md border border-line bg-paper px-2.5 py-1 text-ink">
+      <p className="pt-1 text-xs font-medium text-stone">
         {candidates.length > 0 ? "Could cover" : "No one free to cover"}
       </p>
-      <AnimatedList className="divide-y divide-gray-100">
+      <ul className="divide-y divide-line">
         {candidates.map((c) => (
-          <AnimatedListItem key={c.id} className="flex items-center justify-between gap-3 py-1.5">
+          <li key={c.id} className="flex items-center justify-between gap-3 py-1.5">
             <div className="min-w-0">
               <p className="text-sm font-medium">{c.name}</p>
-              <p className="text-xs text-gray-500">
+              <p className="text-xs text-stone">
                 {[
                   c.employmentType ? CONTRACT_LABELS[c.employmentType] : null,
                   weekHoursLabel(c.weekHours),
@@ -175,35 +174,43 @@ export function CoverOptions({
                   .join(" · ")}
               </p>
               {c.hoursIfCovered !== undefined && (
-                <p className="text-xs font-medium text-amber-700">
+                <p className="text-xs font-medium text-rest">
                   {over48Label(c.hoursIfCovered)}
                 </p>
               )}
             </div>
             {candidateAction(c.id)}
-          </AnimatedListItem>
+          </li>
         ))}
         {ruledOut.slice(0, MAX_RULED_OUT).map((o) => (
-          <AnimatedListItem key={o.id} className="flex items-center justify-between gap-3 py-1.5">
+          <li key={o.id} className="flex items-center justify-between gap-3 py-1.5">
             <div className="min-w-0">
-              <p className="text-sm text-gray-400 line-through">{o.name}</p>
-              {o.note && <p className="truncate text-xs text-gray-500">{o.note}</p>}
+              <p className="text-sm text-stone line-through">{o.name}</p>
+              {o.note && <p className="truncate text-xs text-stone">{o.note}</p>}
             </div>
-            <span className="shrink-0 rounded bg-gray-50 px-1.5 py-0.5 text-[11px] font-medium text-gray-500">
+            <span
+              className={`shrink-0 rounded-full px-2 py-0.5 text-caption ${
+                o.reason !== "rest"
+                  ? "bg-leave-wash text-leave"
+                  : o.coverClash
+                    ? "bg-sand text-slate"
+                    : "bg-rest-wash text-rest"
+              }`}
+            >
               {o.reason === "rest" ? (o.coverClash ? "Already covering" : "Needs 11h rest") : "On leave"}
             </span>
-          </AnimatedListItem>
+          </li>
         ))}
-      </AnimatedList>
+      </ul>
       {canAsk && candidates.length > 0 && (
-        <p className="pb-1 text-[11px] text-gray-500">
+        <p className="pb-1 text-xs text-stone">
           Ask sends them a request to accept or decline. The first to accept
           takes the shift.
         </p>
       )}
-      {error && <p className="pb-1 text-xs text-red-700">{error}</p>}
+      {error && <p className="pb-1 text-xs text-short">{error}</p>}
       {hidden > 0 && (
-        <p className="pb-1 text-xs text-gray-500">
+        <p className="pb-1 text-xs text-stone">
           …and {hidden} more who can&apos;t cover.
         </p>
       )}

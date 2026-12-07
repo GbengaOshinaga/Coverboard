@@ -12,6 +12,7 @@ import {
   Loader2,
 } from "lucide-react";
 import { normalizeEmploymentType } from "@/lib/employment-types";
+import { enumLabel } from "@/lib/utils";
 
 const TEMPLATE_HEADERS = [
   "name",
@@ -257,7 +258,7 @@ export function BulkImportDialog({
   async function handlePreview() {
     const rows = normalizeRows(csvText);
     if (rows.length === 0) {
-      toast("No rows found — check the header row and content", "error");
+      toast("No rows found. Check the header row and content", "error");
       return;
     }
     setParsing(true);
@@ -344,13 +345,13 @@ export function BulkImportDialog({
       <div className="space-y-4">
         {!preview && (
           <>
-            <div className="rounded-md border border-gray-200 bg-gray-50 p-3 text-sm text-gray-600">
+            <div className="rounded-md border border-line bg-mist p-3 text-sm text-slate">
               Upload a CSV to invite up to 100 team members at once. Each
               person receives an invite email with a temporary password.{" "}
               <button
                 type="button"
                 onClick={downloadTemplate}
-                className="inline-flex items-center gap-1 font-medium text-brand-600 hover:text-brand-700"
+                className="inline-flex items-center gap-1 font-medium text-brand hover:text-brand-pressed"
               >
                 <Download className="h-3.5 w-3.5" />
                 Download template
@@ -358,7 +359,7 @@ export function BulkImportDialog({
             </div>
 
             <div>
-              <label className="block text-sm font-medium text-gray-700">
+              <label className="block text-sm font-medium text-slate">
                 CSV file
               </label>
               <div className="mt-1 flex items-center gap-2">
@@ -370,7 +371,7 @@ export function BulkImportDialog({
                     const f = e.target.files?.[0];
                     if (f) handleFile(f);
                   }}
-                  className="block w-full text-sm text-gray-600 file:mr-3 file:rounded-md file:border-0 file:bg-brand-50 file:px-3 file:py-2 file:text-sm file:font-medium file:text-brand-700 hover:file:bg-brand-100"
+                  className="block w-full text-sm text-slate file:mr-3 file:rounded-md file:border-0 file:bg-brand-wash file:px-3 file:py-2 file:text-sm file:font-medium file:text-brand-pressed hover:file:bg-brand-wash"
                 />
               </div>
             </div>
@@ -378,7 +379,7 @@ export function BulkImportDialog({
             <div>
               <label
                 htmlFor="bulk-csv-text"
-                className="block text-sm font-medium text-gray-700"
+                className="block text-sm font-medium text-slate"
               >
                 Or paste CSV content
               </label>
@@ -388,14 +389,14 @@ export function BulkImportDialog({
                 onChange={(e) => setCsvText(e.target.value)}
                 placeholder={`${TEMPLATE_HEADERS.join(",")}\nAlice Smith,alice@example.com,MEMBER,EMPLOYEE,FULL_TIME,5,1,Engineering,GB,GB,yes\nCara Patel,cara@example.com,MEMBER,EMPLOYEE,zero hours,0,0,Healthcare,GB,GB,no`}
                 rows={6}
-                className="mt-1 w-full rounded-md border border-gray-300 px-3 py-2 font-mono text-xs text-gray-800 focus:border-brand-500 focus:outline-none focus:ring-1 focus:ring-brand-500"
+                className="mt-1 w-full rounded-md border border-line px-3 py-2 font-mono text-xs text-slate focus:border-brand focus:outline-none focus:ring-1 focus:ring-brand"
               />
-              <p className="mt-1 text-xs text-gray-500">
+              <p className="mt-1 text-xs text-stone">
                 First row must be a header. Required columns:{" "}
-                <code className="text-[11px]">name</code>,{" "}
-                <code className="text-[11px]">email</code>,{" "}
-                <code className="text-[11px]">countryCode</code>, and{" "}
-                <code className="text-[11px]">workCountry</code>. Other columns
+                <code className="text-xs">name</code>,{" "}
+                <code className="text-xs">email</code>,{" "}
+                <code className="text-xs">countryCode</code>, and{" "}
+                <code className="text-xs">workCountry</code>. Other columns
                 are optional and fall back to sensible defaults.
               </p>
             </div>
@@ -428,24 +429,24 @@ export function BulkImportDialog({
         {preview && (
           <>
             <div className="flex flex-wrap items-center gap-3 text-sm">
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 px-3 py-1 font-medium text-emerald-700">
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-available-wash px-3 py-1 font-medium text-available">
                 <CheckCircle2 className="h-4 w-4" />
                 {preview.valid} ready to invite
               </span>
               {preview.invalid > 0 && (
-                <span className="inline-flex items-center gap-1.5 rounded-full bg-red-50 px-3 py-1 font-medium text-red-700">
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-short-wash px-3 py-1 font-medium text-short">
                   <AlertCircle className="h-4 w-4" />
                   {preview.invalid} with errors
                 </span>
               )}
-              <span className="text-gray-500">
+              <span className="text-stone">
                 {preview.rows.length} total row
                 {preview.rows.length === 1 ? "" : "s"}
               </span>
             </div>
 
             {batchErrors.length > 0 && (
-              <div className="rounded-md border border-red-200 bg-red-50 p-3 text-sm text-red-800">
+              <div className="rounded-md border border-short/25 bg-short-wash p-3 text-sm text-short">
                 {batchErrors.map((e, i) => (
                   <div key={i} className="flex items-start gap-2">
                     <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
@@ -455,9 +456,9 @@ export function BulkImportDialog({
               </div>
             )}
 
-            <div className="max-h-80 overflow-auto rounded-md border border-gray-200">
+            <div className="max-h-80 overflow-auto rounded-md border border-line">
               <table className="w-full text-sm">
-                <thead className="sticky top-0 bg-gray-50 text-left text-xs font-medium uppercase text-gray-500">
+                <thead className="sticky top-0 bg-mist text-left text-xs font-medium text-stone">
                   <tr>
                     <th className="px-3 py-2">#</th>
                     <th className="px-3 py-2">Status</th>
@@ -467,37 +468,37 @@ export function BulkImportDialog({
                     <th className="px-3 py-2">Country</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-gray-100">
+                <tbody className="divide-y divide-line">
                   {preview.rows.map((row, i) => {
                     const issues = rowErrorsByIndex.get(i) ?? [];
                     const ok = issues.length === 0;
                     return (
                       <tr
                         key={i}
-                        className={ok ? "bg-white" : "bg-red-50/40"}
+                        className={ok ? "bg-paper" : "bg-short-wash/40"}
                       >
-                        <td className="px-3 py-2 text-gray-500">{i + 1}</td>
+                        <td className="px-3 py-2 text-stone">{i + 1}</td>
                         <td className="px-3 py-2">
                           {ok ? (
-                            <span className="inline-flex items-center gap-1 text-xs font-medium text-emerald-700">
+                            <span className="inline-flex items-center gap-1 text-xs font-medium text-available">
                               <CheckCircle2 className="h-3.5 w-3.5" />
                               Ready
                             </span>
                           ) : (
-                            <span className="inline-flex items-start gap-1 text-xs font-medium text-red-700">
+                            <span className="inline-flex items-start gap-1 text-xs font-medium text-short">
                               <AlertCircle className="mt-0.5 h-3.5 w-3.5 shrink-0" />
                               <span>{issues.join("; ")}</span>
                             </span>
                           )}
                         </td>
-                        <td className="px-3 py-2 text-gray-800">
-                          {row.name || <em className="text-gray-400">—</em>}
+                        <td className="px-3 py-2 text-slate">
+                          {row.name || <em className="text-stone">—</em>}
                         </td>
-                        <td className="px-3 py-2 text-gray-800">
-                          {row.email || <em className="text-gray-400">—</em>}
+                        <td className="px-3 py-2 text-slate">
+                          {row.email || <em className="text-stone">—</em>}
                         </td>
-                        <td className="px-3 py-2 text-gray-600">{row.role}</td>
-                        <td className="px-3 py-2 text-gray-600">
+                        <td className="px-3 py-2 text-slate">{enumLabel(row.role)}</td>
+                        <td className="px-3 py-2 text-slate">
                           {row.countryCode}
                         </td>
                       </tr>

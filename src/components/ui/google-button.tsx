@@ -15,7 +15,7 @@ export function GoogleButton({ label, onClick, disabled, className }: GoogleButt
       onClick={onClick}
       disabled={disabled}
       className={cn(
-        "flex h-10 w-full items-center justify-center gap-2 rounded-md border border-gray-300 bg-white px-3 text-sm font-medium text-gray-700 transition-colors hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-brand-500 disabled:cursor-not-allowed disabled:opacity-50",
+        "flex h-10 w-full items-center justify-center gap-2 rounded-md border border-line bg-paper px-3 text-sm font-medium text-slate transition-colors hover:bg-mist focus:outline-none focus:ring-2 focus:ring-brand disabled:cursor-not-allowed disabled:opacity-50",
         className
       )}
     >

@@ -27,21 +27,21 @@ export function TrialBanner({
 
   const { daysLeft, tone, endsAt } = state;
 
-  let bg = "bg-blue-50 border-blue-200 text-blue-900";
-  let linkCls = "text-blue-700 hover:text-blue-900";
+  let bg = "bg-brand-wash border-brand/25 text-brand-pressed";
+  let linkCls = "text-brand-pressed hover:underline";
   let label: string;
 
   if (tone === "ended") {
-    bg = "bg-red-50 border-red-200 text-red-900";
-    linkCls = "text-red-700 hover:text-red-900";
+    bg = "bg-short-wash border-short/25 text-short";
+    linkCls = "text-short hover:text-short";
     label = `Your trial ended on ${DATE_FMT.format(endsAt)}. Add your card now to continue using Coverboard.`;
   } else if (tone === "danger") {
-    bg = "bg-red-50 border-red-200 text-red-900";
-    linkCls = "text-red-700 hover:text-red-900";
+    bg = "bg-short-wash border-short/25 text-short";
+    linkCls = "text-short hover:text-short";
     label = "Your trial ends today. Add your card now to continue using Coverboard.";
   } else if (tone === "warn") {
-    bg = "bg-amber-50 border-amber-200 text-amber-900";
-    linkCls = "text-amber-800 hover:text-amber-950";
+    bg = "bg-rest-wash border-rest/25 text-rest";
+    linkCls = "text-rest hover:text-rest";
     label = `Your trial ends in ${daysLeft} ${
       daysLeft === 1 ? "day" : "days"
     }. Add your card now to avoid losing access.`;
@@ -56,12 +56,12 @@ export function TrialBanner({
       <span>
         {label}{" "}
         <span className="opacity-80">
-          Your data is always safe —{" "}
+          Your data is always safe.{" "}
           <Link
             href="/settings/billing"
             className={`underline underline-offset-2 ${linkCls}`}
           >
-            learn about data deletion
+            Learn about data deletion
           </Link>
           .
         </span>

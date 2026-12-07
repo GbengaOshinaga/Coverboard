@@ -88,14 +88,14 @@ function CoverRow({
   return (
     <li className="flex items-start justify-between gap-3 py-1.5">
       <div className="min-w-0 flex-1">
-        <p className="text-gray-700">{label}</p>
+        <p className="text-slate">{label}</p>
         {staffOff.length > 0 && (
-          <p className="mt-0.5 text-[11px] text-gray-500">
+          <p className="mt-0.5 text-xs text-stone">
             Off: {staffOff.map((s) => s.name).join(", ")}
           </p>
         )}
         {coveredBy.length > 0 && (
-          <p className="mt-0.5 text-[11px] text-emerald-700">
+          <p className="mt-0.5 text-xs text-available">
             Covered by {coveredBy.join(", ")}
           </p>
         )}
@@ -111,8 +111,8 @@ function CoverRow({
         )}
       </div>
       <span
-        className={`shrink-0 rounded px-1.5 py-0.5 text-[11px] font-medium ${
-          ok ? "bg-emerald-50 text-emerald-700" : "bg-amber-50 text-amber-800"
+        className={`shrink-0 rounded-full px-2 py-0.5 text-caption tabular-nums ${
+          ok ? "bg-available-wash text-available" : "bg-short-wash text-short"
         }`}
       >
         {available}/{required}
@@ -177,7 +177,7 @@ export function RegionalCoverPanel({
 
   if (loading) {
     return (
-      <div className="rounded-md border border-gray-200 bg-gray-50 px-3 py-2 text-xs text-gray-500">
+      <div className="rounded-md border border-line bg-mist px-3 py-2 text-xs text-stone">
         Loading cover…
       </div>
     );
@@ -185,8 +185,8 @@ export function RegionalCoverPanel({
 
   if (!check || !check.regionId) {
     return (
-      <div className="rounded-md border border-gray-200 bg-gray-50 px-3 py-2.5 text-xs text-gray-600">
-        <p className="font-medium text-gray-700">No location assigned</p>
+      <div className="rounded-md border border-line bg-mist px-3 py-2.5 text-xs text-slate">
+        <p className="font-medium text-slate">No location assigned</p>
         <p className="mt-0.5">
           This person isn&apos;t assigned to a location, so cover is not tracked for
           their absences.
@@ -215,28 +215,28 @@ export function RegionalCoverPanel({
           : "ok";
 
   return (
-    <div className="space-y-2 rounded-md border border-gray-200 bg-white px-3 py-3 text-xs">
+    <div className="space-y-2 rounded-md border border-line bg-paper px-3 py-3 text-xs">
       <div className="flex items-center justify-between gap-2">
-        <div className="flex items-center gap-2 text-sm font-medium text-gray-900">
-          <MapPin className="h-3.5 w-3.5 text-gray-500" />
+        <div className="flex items-center gap-2 text-sm font-medium text-ink">
+          <MapPin className="h-3.5 w-3.5 text-stone" />
           {check.regionName}
           {!check.usesShifts && (
-            <span className="text-xs font-normal text-gray-500">
+            <span className="text-xs font-normal text-stone">
               min cover {check.minCover}
             </span>
           )}
         </div>
         {coverState === "ok" ? (
-          <span className="inline-flex items-center gap-1 rounded bg-emerald-50 px-2 py-0.5 text-[11px] font-medium text-emerald-700">
+          <span className="inline-flex items-center gap-1 rounded-full bg-available-wash px-2 py-0.5 text-xs font-medium text-available">
             <ShieldCheck className="h-3 w-3" />
             Cover OK
           </span>
         ) : coverState === "not_scheduled" ? (
-          <span className="inline-flex items-center gap-1 rounded bg-gray-100 px-2 py-0.5 text-[11px] font-medium text-gray-600">
+          <span className="inline-flex items-center gap-1 rounded-full bg-mist px-2 py-0.5 text-xs font-medium text-slate">
             Not on any shift
           </span>
         ) : (
-          <span className="inline-flex items-center gap-1 rounded bg-amber-50 px-2 py-0.5 text-[11px] font-medium text-amber-800">
+          <span className="inline-flex items-center gap-1 rounded-full bg-short-wash px-2 py-0.5 text-xs font-medium text-short">
             <AlertTriangle className="h-3 w-3" />
             {coverState === "conflict" ? "Below minimum" : "Already short"}
           </span>
@@ -244,34 +244,34 @@ export function RegionalCoverPanel({
       </div>
 
       {coverOverride && (
-        <div className="rounded border border-amber-200 bg-amber-50 px-2 py-1.5 text-[11px] text-amber-900">
-          Cover override applied — recorded in the audit log.
+        <div className="rounded border border-rest/25 bg-rest-wash px-2 py-1.5 text-xs text-rest">
+          Cover override applied and recorded in the audit log.
         </div>
       )}
 
       {notScheduled && (
-        <p className="text-gray-600">
+        <p className="text-slate">
           This person has no shifts in their working pattern on these dates, so
           their absence doesn&apos;t change cover.{" "}
-          <Link href="/team" className="font-medium text-brand-600 hover:underline">
+          <Link href="/team" className="font-medium text-brand hover:underline">
             Set working patterns on the Team page
           </Link>{" "}
           so cover counts are accurate.
         </p>
       )}
       {coverState === "already_short" && (
-        <p className="text-amber-800">
+        <p className="text-slate">
           These shifts are short whether or not this person is off. Often that
           means people in this location don&apos;t have working patterns yet.
         </p>
       )}
 
       {workingDays.length === 0 ? (
-        <p className="text-gray-500">
+        <p className="text-stone">
           Cover isn&apos;t required on any day in this range.
         </p>
       ) : (
-        <ul className="divide-y divide-gray-100">
+        <ul className="divide-y divide-line">
           {workingDays.flatMap((d) => {
             if (d.shifts.length > 0) {
               return d.shifts

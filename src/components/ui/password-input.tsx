@@ -23,7 +23,7 @@ const PasswordInput = forwardRef<HTMLInputElement, PasswordInputProps>(
     return (
       <div className="space-y-1">
         {label && (
-          <label htmlFor={id} className="block text-sm font-medium text-gray-700">
+          <label htmlFor={id} className="block text-sm font-medium text-slate">
             {label}
           </label>
         )}
@@ -34,8 +34,8 @@ const PasswordInput = forwardRef<HTMLInputElement, PasswordInputProps>(
             type={visible ? "text" : "password"}
             autoComplete={autoComplete}
             className={cn(
-              "flex h-11 w-full rounded-md border border-gray-300 bg-white px-4 py-2 pr-10 text-base sm:text-sm placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-transparent disabled:cursor-not-allowed disabled:opacity-50",
-              error && "border-red-500 focus:ring-red-500",
+              "flex h-11 w-full rounded-md border border-line bg-paper px-4 py-2 pr-10 text-base sm:text-sm placeholder:text-stone focus:outline-none focus:ring-2 focus:ring-brand focus:border-transparent disabled:cursor-not-allowed disabled:opacity-50",
+              error && "border-short focus:ring-short",
               className
             )}
             {...props}
@@ -45,12 +45,12 @@ const PasswordInput = forwardRef<HTMLInputElement, PasswordInputProps>(
             onClick={() => setVisible((v) => !v)}
             tabIndex={-1}
             aria-label={visible ? "Hide password" : "Show password"}
-            className="absolute inset-y-0 right-0 flex items-center pr-3 text-gray-400 hover:text-gray-600 focus:outline-none"
+            className="absolute inset-y-0 right-0 flex items-center pr-3 text-stone hover:text-slate focus:outline-none"
           >
             {visible ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
           </button>
         </div>
-        {error && <p className="text-sm text-red-600">{error}</p>}
+        {error && <p className="text-sm text-short">{error}</p>}
       </div>
     );
   }

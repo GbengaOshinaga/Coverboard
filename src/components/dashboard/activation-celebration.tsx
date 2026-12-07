@@ -32,19 +32,19 @@ export function ActivationCelebration() {
   if (!show) return null;
 
   return (
-    <Card className="border-brand-200 bg-brand-50/60">
+    <Card className="border-brand/25 bg-brand-wash/60">
       <CardContent className="flex items-start justify-between gap-4 py-4">
         <div className="flex items-start gap-3">
           <PartyPopper
-            className="mt-0.5 h-5 w-5 shrink-0 text-brand-600"
+            className="mt-0.5 h-5 w-5 shrink-0 text-brand"
             aria-hidden
           />
           <div>
-            <p className="text-sm font-semibold text-gray-900">
+            <p className="text-sm font-semibold text-ink">
               You&apos;re all set 🎉
             </p>
-            <p className="text-sm text-gray-600">
-              Your team&apos;s in, a request has been made and approved —
+            <p className="text-sm text-slate">
+              Your team&apos;s in, a request has been made and approved.
               Coverboard is doing the work now. Nicely done.
             </p>
           </div>
@@ -52,7 +52,7 @@ export function ActivationCelebration() {
         <button
           onClick={() => setShow(false)}
           aria-label="Dismiss"
-          className="rounded-md p-2 text-gray-400 hover:bg-gray-100 hover:text-gray-600"
+          className="rounded-md p-2 text-stone hover:bg-mist hover:text-slate"
         >
           <X className="h-4 w-4" />
         </button>

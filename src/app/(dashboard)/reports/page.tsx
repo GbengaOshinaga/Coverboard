@@ -545,10 +545,10 @@ export default function ReportsPage() {
     <div className="space-y-6">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
         <div className="space-y-2">
-          <h1 className="text-xl font-bold text-gray-900 sm:text-2xl">
+          <h1 className="text-ink text-headline">
             Reports
           </h1>
-          <p className="text-sm leading-relaxed text-gray-500">
+          <p className="text-sm leading-relaxed text-stone">
             Workforce analytics
             {hasUkWorkforce
               ? " and UK compliance reporting"
@@ -572,15 +572,15 @@ export default function ReportsPage() {
       {hasUkWorkforce && report && (
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
           <Card
-            className="cursor-pointer hover:border-brand-200"
+            className="cursor-pointer hover:border-brand/25"
             onClick={() => setActiveTab("bradford")}
           >
             <CardContent className="py-4">
               <div className="flex items-center gap-3">
-                <Activity className="h-5 w-5 text-orange-500" />
+                <Activity className="h-5 w-5 text-rest" />
                 <div>
-                  <p className="text-2xl font-bold">{flaggedCount}</p>
-                  <p className="text-xs text-gray-500">
+                  <p className="text-2xl font-semibold">{flaggedCount}</p>
+                  <p className="text-xs text-stone">
                     Bradford triggers (&ge;{threshold})
                   </p>
                 </div>
@@ -589,53 +589,53 @@ export default function ReportsPage() {
           </Card>
 
           <Card
-            className="cursor-pointer hover:border-brand-200"
+            className="cursor-pointer hover:border-brand/25"
             onClick={() => setActiveTab("right-to-work")}
           >
             <CardContent className="py-4">
               <div className="flex items-center gap-3">
                 {rtwUnverified > 0 ? (
-                  <ShieldAlert className="h-5 w-5 text-amber-500" />
+                  <ShieldAlert className="h-5 w-5 text-rest" />
                 ) : (
-                  <ShieldCheck className="h-5 w-5 text-green-500" />
+                  <ShieldCheck className="h-5 w-5 text-available" />
                 )}
                 <div>
-                  <p className="text-2xl font-bold">{rtwUnverified}</p>
-                  <p className="text-xs text-gray-500">Unverified right to work</p>
+                  <p className="text-2xl font-semibold">{rtwUnverified}</p>
+                  <p className="text-xs text-stone">Unverified right to work</p>
                 </div>
               </div>
             </CardContent>
           </Card>
 
           <Card
-            className="cursor-pointer hover:border-brand-200"
+            className="cursor-pointer hover:border-brand/25"
             onClick={() => setActiveTab("ssp")}
           >
             <CardContent className="py-4">
               <div className="flex items-center gap-3">
-                <Clock className="h-5 w-5 text-blue-500" />
+                <Clock className="h-5 w-5 text-brand-pressed" />
                 <div>
-                  <p className="text-2xl font-bold">
+                  <p className="text-2xl font-semibold">
                     {peopleOnSspToday(report.sspLiability)}
                   </p>
-                  <p className="text-xs text-gray-500">On SSP today</p>
+                  <p className="text-xs text-stone">On SSP today</p>
                 </div>
               </div>
             </CardContent>
           </Card>
 
           <Card
-            className="cursor-pointer hover:border-brand-200"
+            className="cursor-pointer hover:border-brand/25"
             onClick={() => setActiveTab("parental")}
           >
             <CardContent className="py-4">
               <div className="flex items-center gap-3">
-                <AlertTriangle className="h-5 w-5 text-purple-500" />
+                <AlertTriangle className="h-5 w-5 text-leave" />
                 <div>
-                  <p className="text-2xl font-bold">
+                  <p className="text-2xl font-semibold">
                     {report.parentalTracker.length}
                   </p>
-                  <p className="text-xs text-gray-500">Active parental leave</p>
+                  <p className="text-xs text-stone">Active parental leave</p>
                 </div>
               </div>
             </CardContent>
@@ -647,16 +647,16 @@ export default function ReportsPage() {
         <TableSkeleton rows={6} />
       ) : (
         <>
-          <div className="flex flex-wrap gap-1.5 border-b border-gray-200 pb-2">
+          <div className="flex flex-wrap gap-1.5 border-b border-line pb-2">
             {tabs.map((tab) => (
               <button
                 key={tab.id}
                 type="button"
                 onClick={() => setActiveTab(tab.id)}
-                className={`rounded-md px-3 py-1 text-xs font-medium transition-colors ${
+                className={`min-h-10 rounded-md px-3 text-sm font-medium transition-colors ${
                   activeTab === tab.id
-                    ? "bg-brand-600 text-white"
-                    : "bg-gray-100 text-gray-600 hover:bg-gray-200"
+                    ? "bg-brand-wash text-brand-pressed"
+                    : "text-slate hover:bg-mist"
                 }`}
               >
                 {tab.label}
@@ -664,12 +664,12 @@ export default function ReportsPage() {
             ))}
           </div>
           {userPlan && !hasGrowthReports && (
-            <p className="text-xs text-gray-500">
+            <p className="text-xs text-stone">
               {hasFeatureForEnum((userPlan as AnyPlan | undefined) ?? null, "ssp_tracking")
                 ? "Bradford Factor, parental leave, right to work and the payroll report with statutory pay are on the Growth plan."
                 : "SSP is on the Starter plan; Bradford Factor, parental leave, right to work and the payroll report with statutory pay are on Growth."}{" "}
               {isAdmin ? (
-                <Link href="/settings/billing/change-plan" className="font-medium text-brand-600 hover:text-brand-700">
+                <Link href="/settings/billing/change-plan" className="font-medium text-brand hover:text-brand-pressed">
                   See plans
                 </Link>
               ) : (
@@ -685,12 +685,12 @@ export default function ReportsPage() {
                   <CardHeaderIntro>
                     <CardTitle className="flex items-center gap-1">Bradford Factor scores <TermHint term="bradford" /></CardTitle>
                     <CardDescription>
-                      S&sup2; &times; D — higher scores indicate frequent
+                      S&sup2; &times; D. Higher scores indicate frequent
                       short-term absences. The formula uses sickness spells (S)
                       and total sick days (D) over the last 12 months.
                     </CardDescription>
                     {ukOnlyNote && (
-                      <p className="text-xs text-gray-500">{ukOnlyNote}</p>
+                      <p className="text-xs text-stone">{ukOnlyNote}</p>
                     )}
                   </CardHeaderIntro>
                   <div className="flex items-end gap-2">
@@ -708,7 +708,7 @@ export default function ReportsPage() {
                     </Button>
                     <a
                       href={complianceCsvHref("bradford")}
-                      className="inline-flex shrink-0 items-center whitespace-nowrap rounded-md border border-gray-300 px-2.5 py-1 text-sm font-medium text-gray-700 hover:bg-gray-50"
+                      className="inline-flex shrink-0 items-center whitespace-nowrap rounded-md border border-line px-2.5 py-1 text-sm font-medium text-slate hover:bg-mist"
                     >
                       <Download className="mr-1.5 h-3.5 w-3.5" />
                       CSV
@@ -721,8 +721,8 @@ export default function ReportsPage() {
                   <div
                     className={`mb-4 rounded-lg border p-3 text-sm ${
                       flaggedCount > 0
-                        ? "border-amber-200 bg-amber-50 text-amber-900"
-                        : "border-green-200 bg-green-50 text-green-900"
+                        ? "border-rest/25 bg-rest-wash text-rest"
+                        : "border-available/25 bg-available-wash text-available"
                     }`}
                   >
                     {flaggedCount > 0 ? (
@@ -735,7 +735,7 @@ export default function ReportsPage() {
                         A high score usually points to a pattern of frequent
                         short absences rather than one long illness. Most
                         managers find it helpful to have a supportive, informal
-                        return-to-work chat at this point — not a disciplinary
+                        return-to-work chat at this point, not a disciplinary
                         one. Open someone&apos;s profile to see the breakdown
                         before the conversation.
                       </>
@@ -744,21 +744,21 @@ export default function ReportsPage() {
                         <span className="font-medium">
                           Nobody is above your threshold of {threshold}.
                         </span>{" "}
-                        Your team&apos;s short-term absence is in a healthy range
-                        — nothing needs your attention right now.
+                        Your team&apos;s short-term absence is in a healthy range.
+                        Nothing needs your attention right now.
                       </>
                     )}
                   </div>
                 )}
                 {sortedBradford.length === 0 ? (
-                  <p className="py-4 text-center text-sm text-gray-400">
+                  <p className="py-4 text-center text-sm text-stone">
                     No UK employees found.
                   </p>
                 ) : (
                   <div className="overflow-x-auto">
                     <table className="w-full text-sm">
                       <thead>
-                        <tr className="border-b border-gray-100 text-left text-xs font-medium uppercase text-gray-500">
+                        <tr className="border-b border-line text-left text-xs font-medium text-stone">
                           <th className="pb-2 pr-4">Employee</th>
                           <th className="pb-2 pr-4 text-right">Spells</th>
                           <th className="pb-2 pr-4 text-right">Days</th>
@@ -770,18 +770,18 @@ export default function ReportsPage() {
                         {sortedBradford.map((row) => (
                           <tr
                             key={row.userId}
-                            className="border-b border-gray-50"
+                            className="border-b border-line"
                           >
-                            <td className="py-2.5 pr-4 font-medium text-gray-900">
+                            <td className="py-2.5 pr-4 font-medium text-ink">
                               {row.name}
                             </td>
-                            <td className="py-2.5 pr-4 text-right text-gray-600">
+                            <td className="py-2.5 pr-4 text-right text-slate">
                               {row.spells}
                             </td>
-                            <td className="py-2.5 pr-4 text-right text-gray-600">
+                            <td className="py-2.5 pr-4 text-right text-slate">
                               {row.days}
                             </td>
-                            <td className="py-2.5 pr-4 text-right font-mono font-medium">
+                            <td className="py-2.5 pr-4 text-right tabular-nums font-medium">
                               {row.score}
                             </td>
                             <td className="py-2.5">
@@ -832,12 +832,12 @@ export default function ReportsPage() {
                         : ""}
                     </CardDescription>
                     {ukOnlyNote && (
-                      <p className="text-xs text-gray-500">{ukOnlyNote}</p>
+                      <p className="text-xs text-stone">{ukOnlyNote}</p>
                     )}
                   </CardHeaderIntro>
                   <a
                     href={complianceCsvHref("right-to-work")}
-                    className="inline-flex shrink-0 items-center whitespace-nowrap rounded-md border border-gray-300 px-2.5 py-1 text-sm font-medium text-gray-700 hover:bg-gray-50"
+                    className="inline-flex shrink-0 items-center whitespace-nowrap rounded-md border border-line px-2.5 py-1 text-sm font-medium text-slate hover:bg-mist"
                   >
                     <Download className="mr-1.5 h-3.5 w-3.5" />
                     CSV
@@ -846,14 +846,14 @@ export default function ReportsPage() {
               </CardHeader>
               <CardContent>
                 {rtwRows.length === 0 ? (
-                  <p className="py-4 text-center text-sm text-gray-400">
+                  <p className="py-4 text-center text-sm text-stone">
                     No UK employees found.
                   </p>
                 ) : (
                   <div className="overflow-x-auto">
                     <table className="w-full text-sm">
                       <thead>
-                        <tr className="border-b border-gray-100 text-left text-xs font-medium uppercase text-gray-500">
+                        <tr className="border-b border-line text-left text-xs font-medium text-stone">
                           <th className="pb-2 pr-4">Employee</th>
                           <th className="pb-2 pr-4">Email</th>
                           <th className="pb-2 pr-4">Last checked</th>
@@ -864,15 +864,15 @@ export default function ReportsPage() {
                         {rtwRows.map((row) => (
                           <tr
                             key={row.id}
-                            className="border-b border-gray-50"
+                            className="border-b border-line"
                           >
-                            <td className="py-2.5 pr-4 font-medium text-gray-900">
+                            <td className="py-2.5 pr-4 font-medium text-ink">
                               {row.name}
                             </td>
-                            <td className="py-2.5 pr-4 text-gray-600">
+                            <td className="py-2.5 pr-4 text-slate">
                               {row.email}
                             </td>
-                            <td className="py-2.5 pr-4 text-gray-600">
+                            <td className="py-2.5 pr-4 text-slate">
                               {row.checkedOn
                                 ? new Date(`${row.checkedOn}T00:00:00Z`).toLocaleDateString("en-GB", { timeZone: "UTC" })
                                 : "—"}
@@ -941,7 +941,7 @@ export default function ReportsPage() {
                 />
 
                 {variableUsers.length === 0 && (
-                  <p className="text-sm text-gray-400">
+                  <p className="text-sm text-stone">
                     No variable-hours or zero-hours employees found. Set an
                     employee&apos;s employment type on the Team page first.
                   </p>
@@ -954,7 +954,7 @@ export default function ReportsPage() {
                     .sort(([a], [b]) => a.localeCompare(b));
                   if (missing.length === 0) return null;
                   return (
-                    <div className="rounded-md border border-amber-200 bg-amber-50 px-3 py-2 text-sm text-amber-900">
+                    <div className="rounded-md border border-rest/25 bg-rest-wash px-3 py-2 text-sm text-rest">
                       Accepted cover in weeks with no hours logged yet:{" "}
                       {missing
                         .map(([week, h]) => `w/c ${new Date(`${week}T00:00:00Z`).toLocaleDateString("en-GB", { day: "numeric", month: "short", timeZone: "UTC" })} (${h}h)`)
@@ -965,7 +965,7 @@ export default function ReportsPage() {
                 })()}
 
                 {selectedUser && weeklyHours.length === 0 && (
-                  <p className="py-4 text-center text-sm text-gray-400">
+                  <p className="py-4 text-center text-sm text-stone">
                     No weekly hours recorded yet for this employee.
                   </p>
                 )}
@@ -974,7 +974,7 @@ export default function ReportsPage() {
                   <div className="overflow-x-auto">
                     <table className="w-full text-sm">
                       <thead>
-                        <tr className="border-b border-gray-100 text-left text-xs font-medium uppercase text-gray-500">
+                        <tr className="border-b border-line text-left text-xs font-medium text-stone">
                           <th className="pb-2 pr-4">Week starting</th>
                           <th className="pb-2 pr-4 text-right">Accepted cover</th>
                           <th className="pb-2 text-right">Hours worked</th>
@@ -984,9 +984,9 @@ export default function ReportsPage() {
                         {weeklyHours.map((entry) => (
                           <tr
                             key={entry.id}
-                            className="border-b border-gray-50"
+                            className="border-b border-line"
                           >
-                            <td className="py-2.5 pr-4 text-gray-900">
+                            <td className="py-2.5 pr-4 text-ink">
                               {new Date(entry.weekStartDate).toLocaleDateString(
                                 "en-GB",
                                 {
@@ -996,19 +996,19 @@ export default function ReportsPage() {
                                 }
                               )}
                             </td>
-                            <td className="py-2.5 pr-4 text-right font-mono text-emerald-700">
+                            <td className="py-2.5 pr-4 text-right tabular-nums text-available">
                               {coverHoursByWeek.get(entry.weekStartDate.slice(0, 10))
                                 ? `${coverHoursByWeek.get(entry.weekStartDate.slice(0, 10))}h`
                                 : "—"}
                             </td>
-                            <td className="py-2.5 text-right font-mono text-gray-600">
+                            <td className="py-2.5 text-right tabular-nums text-slate">
                               {entry.hoursWorked}h
                             </td>
                           </tr>
                         ))}
                       </tbody>
                     </table>
-                    <p className="mt-2 text-xs text-gray-400">
+                    <p className="mt-2 text-xs text-stone">
                       Showing up to 52 most recent weeks. Average:{" "}
                       <strong>
                         {(
@@ -1044,12 +1044,12 @@ export default function ReportsPage() {
                       dates you need.
                     </CardDescription>
                     {ukOnlyNote && (
-                      <p className="text-xs text-gray-500">{ukOnlyNote}</p>
+                      <p className="text-xs text-stone">{ukOnlyNote}</p>
                     )}
                   </CardHeaderIntro>
                   <a
                     href={complianceCsvHref("holiday-usage")}
-                    className="inline-flex shrink-0 items-center whitespace-nowrap rounded-md border border-gray-300 px-2.5 py-1 text-sm font-medium text-gray-700 hover:bg-gray-50"
+                    className="inline-flex shrink-0 items-center whitespace-nowrap rounded-md border border-line px-2.5 py-1 text-sm font-medium text-slate hover:bg-mist"
                   >
                     <Download className="mr-1.5 h-3.5 w-3.5" />
                     CSV
@@ -1058,14 +1058,14 @@ export default function ReportsPage() {
               </CardHeader>
               <CardContent>
                 {(report?.holidayUsage.length ?? 0) === 0 ? (
-                  <p className="py-4 text-center text-sm text-gray-400">
+                  <p className="py-4 text-center text-sm text-stone">
                     No holiday usage data.
                   </p>
                 ) : (
                   <div className="overflow-x-auto">
                     <table className="w-full text-sm">
                       <thead>
-                        <tr className="border-b border-gray-100 text-left text-xs font-medium uppercase text-gray-500">
+                        <tr className="border-b border-line text-left text-xs font-medium text-stone">
                           <th className="pb-2 pr-4">Employee</th>
                           <th className="pb-2 pr-4">Department</th>
                           <th className="pb-2 pr-4">Contract</th>
@@ -1076,18 +1076,18 @@ export default function ReportsPage() {
                         {report!.holidayUsage.map((row) => (
                           <tr
                             key={row.userId}
-                            className="border-b border-gray-50"
+                            className="border-b border-line"
                           >
-                            <td className="py-2.5 pr-4 font-medium text-gray-900">
+                            <td className="py-2.5 pr-4 font-medium text-ink">
                               {row.name}
                             </td>
-                            <td className="py-2.5 pr-4 text-gray-600">
+                            <td className="py-2.5 pr-4 text-slate">
                               {row.department ?? "—"}
                             </td>
-                            <td className="py-2.5 pr-4 text-gray-600">
+                            <td className="py-2.5 pr-4 text-slate">
                               {row.contractType.replace("_", " ").toLowerCase()}
                             </td>
-                            <td className="py-2.5 text-right font-mono font-medium">
+                            <td className="py-2.5 text-right tabular-nums font-medium">
                               {row.unit === "hours"
                                 ? `${row.taken} hrs`
                                 : row.taken}
@@ -1116,12 +1116,12 @@ export default function ReportsPage() {
                       less between absences).
                     </CardDescription>
                     {ukOnlyNote && (
-                      <p className="text-xs text-gray-500">{ukOnlyNote}</p>
+                      <p className="text-xs text-stone">{ukOnlyNote}</p>
                     )}
                   </CardHeaderIntro>
                   <a
                     href={complianceCsvHref("ssp")}
-                    className="inline-flex shrink-0 items-center whitespace-nowrap rounded-md border border-gray-300 px-2.5 py-1 text-sm font-medium text-gray-700 hover:bg-gray-50"
+                    className="inline-flex shrink-0 items-center whitespace-nowrap rounded-md border border-line px-2.5 py-1 text-sm font-medium text-slate hover:bg-mist"
                   >
                     <Download className="mr-1.5 h-3.5 w-3.5" />
                     CSV
@@ -1130,14 +1130,14 @@ export default function ReportsPage() {
               </CardHeader>
               <CardContent>
                 {(report?.sspLiability.length ?? 0) === 0 ? (
-                  <p className="py-4 text-center text-sm text-gray-400">
+                  <p className="py-4 text-center text-sm text-stone">
                     No current or upcoming SSP absences.
                   </p>
                 ) : (
                   <div className="overflow-x-auto">
                     <table className="w-full text-sm">
                       <thead>
-                        <tr className="border-b border-gray-100 text-left text-xs font-medium uppercase text-gray-500">
+                        <tr className="border-b border-line text-left text-xs font-medium text-stone">
                           <th className="pb-2 pr-4">Employee</th>
                           <th className="pb-2 pr-4">Dates</th>
                           <th className="pb-2 pr-4 text-right">SSP days</th>
@@ -1155,51 +1155,51 @@ export default function ReportsPage() {
                       <tbody>
                         {report!.sspLiability.map((row) => (
                           <Fragment key={row.userId + row.startDate}>
-                          <tr className={row.ssp1 ? "" : "border-b border-gray-50"}>
-                            <td className="py-2.5 pr-4 font-medium text-gray-900">
+                          <tr className={row.ssp1 ? "" : "border-b border-line"}>
+                            <td className="py-2.5 pr-4 font-medium text-ink">
                               {row.name}
                             </td>
-                            <td className="py-2.5 pr-4 text-gray-600">
+                            <td className="py-2.5 pr-4 text-slate">
                               {new Date(row.startDate).toLocaleDateString("en-GB")}
                               {" – "}
                               {new Date(row.endDate).toLocaleDateString("en-GB")}
                               {!sspStarted(row) && (
-                                <span className="ml-2 rounded bg-gray-100 px-1.5 py-0.5 text-[10px] font-medium text-gray-600">
+                                <span className="ml-2 rounded-full bg-mist px-2 py-0.5 text-xs font-medium text-slate">
                                   Upcoming
                                 </span>
                               )}
                             </td>
                             <td
-                              className="py-2.5 pr-4 text-right text-gray-600"
+                              className="py-2.5 pr-4 text-right text-slate"
                               title={`Counted on the ${row.qualifyingDaysPerWeek} days a week they work`}
                             >
                               {row.sspDaysPaid}
                             </td>
-                            <td className="py-2.5 pr-4 text-right font-mono text-gray-600">
+                            <td className="py-2.5 pr-4 text-right tabular-nums text-slate">
                               <span title={row.rateBasis}>{formatGBP(row.dailyRate)}</span>
                               {(row.averageWeeklyEarnings === null || row.dailyRate === 0) && row.ssp1?.kind !== "noEarnings" && (
-                                <span className="block max-w-56 text-[11px] font-sans text-amber-700">
+                                <span className="block max-w-56 text-xs font-sans text-rest">
                                   {row.rateBasis}
                                 </span>
                               )}
                             </td>
-                            <td className="py-2.5 pr-4 text-right font-mono text-gray-600">
+                            <td className="py-2.5 pr-4 text-right tabular-nums text-slate">
                               {formatGBP(row.estimatedCostToDate)}
                             </td>
-                            <td className="py-2.5 pr-4 text-right font-mono font-medium">
+                            <td className="py-2.5 pr-4 text-right tabular-nums font-medium">
                               {formatGBP(row.estimatedTotalCost)}
                             </td>
                             <td
-                              className="py-2.5 text-right font-mono text-gray-600"
+                              className="py-2.5 text-right tabular-nums text-slate"
                               title={`Of ${row.maxDays} (28 weeks of the ${row.qualifyingDaysPerWeek} days a week they work)`}
                             >
                               {row.remainingDays}
                             </td>
                           </tr>
                           {row.ssp1 && (
-                            <tr className="border-b border-gray-50">
+                            <tr className="border-b border-line">
                               <td colSpan={7} className="pb-2.5">
-                                <p className="rounded-md border border-amber-200 bg-amber-50 px-3 py-1.5 text-xs text-amber-900">
+                                <p className="rounded-md border border-rest/25 bg-rest-wash px-3 py-1.5 text-xs text-rest">
                                   {ssp1Summary(row.ssp1)} Tick &ldquo;{row.ssp1.reason}&rdquo;{" "}
                                   <a href={SSP1_FORM_URL} target="_blank" rel="noopener noreferrer" className="font-medium underline">
                                     Form SSP1 on GOV.UK
@@ -1230,12 +1230,12 @@ export default function ReportsPage() {
                       Touch) day usage. Click a KIT cell to edit.
                     </CardDescription>
                     {ukOnlyNote && (
-                      <p className="text-xs text-gray-500">{ukOnlyNote}</p>
+                      <p className="text-xs text-stone">{ukOnlyNote}</p>
                     )}
                   </CardHeaderIntro>
                   <a
                     href={complianceCsvHref("parental")}
-                    className="inline-flex shrink-0 items-center whitespace-nowrap rounded-md border border-gray-300 px-2.5 py-1 text-sm font-medium text-gray-700 hover:bg-gray-50"
+                    className="inline-flex shrink-0 items-center whitespace-nowrap rounded-md border border-line px-2.5 py-1 text-sm font-medium text-slate hover:bg-mist"
                   >
                     <Download className="mr-1.5 h-3.5 w-3.5" />
                     CSV
@@ -1244,14 +1244,14 @@ export default function ReportsPage() {
               </CardHeader>
               <CardContent>
                 {(report?.parentalTracker.length ?? 0) === 0 ? (
-                  <p className="py-4 text-center text-sm text-gray-400">
+                  <p className="py-4 text-center text-sm text-stone">
                     No active parental leave cases.
                   </p>
                 ) : (
                   <div className="overflow-x-auto">
                     <table className="w-full text-sm">
                       <thead>
-                        <tr className="border-b border-gray-100 text-left text-xs font-medium uppercase text-gray-500">
+                        <tr className="border-b border-line text-left text-xs font-medium text-stone">
                           <th className="pb-2 pr-4">Employee</th>
                           <th className="pb-2 pr-4">Leave type</th>
                           <th className="pb-2 pr-4">Expected return</th>
@@ -1265,15 +1265,15 @@ export default function ReportsPage() {
                         {report!.parentalTracker.map((row) => (
                           <tr
                             key={row.requestId}
-                            className="border-b border-gray-50"
+                            className="border-b border-line"
                           >
-                            <td className="py-2.5 pr-4 font-medium text-gray-900">
+                            <td className="py-2.5 pr-4 font-medium text-ink">
                               {row.name}
                             </td>
-                            <td className="py-2.5 pr-4 text-gray-600">
+                            <td className="py-2.5 pr-4 text-slate">
                               {row.leaveType}
                               {row.neonatal && (
-                                <span className="block text-[11px] text-gray-500">
+                                <span className="block text-xs text-stone">
                                   {row.neonatal.weeklyRate !== null
                                     ? `Neonatal care pay ${formatGBP(row.neonatal.weeklyRate)} a week`
                                     : "No neonatal care pay (see the request)"}
@@ -1281,7 +1281,7 @@ export default function ReportsPage() {
                                 </span>
                               )}
                               {row.shpp && (
-                                <span className="block text-[11px] text-gray-500">
+                                <span className="block text-xs text-stone">
                                   {row.shpp.claimed
                                     ? row.shpp.weeklyRate !== null
                                       ? `ShPP ${formatGBP(row.shpp.weeklyRate)} a week`
@@ -1290,27 +1290,27 @@ export default function ReportsPage() {
                                 </span>
                               )}
                               {row.smp && row.smp.phase1WeeklyRate !== null && (
-                                <span className="block text-[11px] text-gray-500">
+                                <span className="block text-xs text-stone">
                                   {row.smp.kind} {formatGBP(row.smp.phase1WeeklyRate)} a week for 6 weeks, then{" "}
                                   {row.smp.phase2WeeklyRate !== null ? formatGBP(row.smp.phase2WeeklyRate) : "—"} · {row.smp.label}
                                 </span>
                               )}
                             </td>
-                            <td className="py-2.5 pr-4 text-gray-600">
+                            <td className="py-2.5 pr-4 text-slate">
                               {new Date(
                                 row.expectedReturnDate
                               ).toLocaleDateString("en-GB")}
                             </td>
-                            <td className="py-2.5 pr-4 text-right text-gray-600">
+                            <td className="py-2.5 pr-4 text-right text-slate">
                               {row.leaveWeeks} week{row.leaveWeeks === 1 ? "" : "s"}
-                              <span className="block text-[11px] text-gray-500">
+                              <span className="block text-xs text-stone">
                                 {row.leaveDays} of their working days
                               </span>
                             </td>
                             {row.keepingInTouch ? (
                               <>
                                 <td className="py-2.5 pr-4 text-right">
-                                  <span className="mr-1.5 text-[10px] font-medium text-gray-500">
+                                  <span className="mr-1.5 text-xs font-medium text-stone">
                                     {row.keepingInTouch.kind}
                                   </span>
                                   <input
@@ -1350,20 +1350,20 @@ export default function ReportsPage() {
                                         toast(data?.error ?? "Failed to update", "error");
                                       }
                                     }}
-                                    className="w-16 rounded border border-gray-200 px-2 py-1 text-right font-mono text-sm focus:border-brand-500 focus:outline-none"
+                                    className="w-16 rounded border border-line px-2 py-1 text-right tabular-nums text-sm focus:border-brand focus:outline-none"
                                   />
                                 </td>
-                                <td className="py-2.5 pr-4 text-right font-mono">
+                                <td className="py-2.5 pr-4 text-right tabular-nums">
                                   {row.keepingInTouch.remaining}
                                 </td>
-                                <td className="py-2.5 text-right font-mono text-gray-500">
+                                <td className="py-2.5 text-right tabular-nums text-stone">
                                   {row.keepingInTouch.allowed}
                                 </td>
                               </>
                             ) : (
                               <td
                                 colSpan={3}
-                                className="py-2.5 text-right text-xs text-gray-400"
+                                className="py-2.5 text-right text-xs text-stone"
                               >
                                 No KIT or SPLIT days for this leave
                               </td>
@@ -1383,7 +1383,7 @@ export default function ReportsPage() {
             <div className="space-y-6">
               {!analytics ? (
                 <Card>
-                  <CardContent className="py-8 text-center text-sm text-gray-400">
+                  <CardContent className="py-8 text-center text-sm text-stone">
                     Loading analytics...
                   </CardContent>
                 </Card>
@@ -1392,52 +1392,52 @@ export default function ReportsPage() {
                   <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
                     <Card>
                       <CardContent className="py-4">
-                        <p className="text-xs text-gray-500">
+                        <p className="text-xs text-stone">
                           Total absence days ({analytics.year})
                         </p>
-                        <p className="mt-1 text-2xl font-bold">
+                        <p className="mt-1 text-2xl font-semibold">
                           {analytics.totalDays}
                         </p>
                       </CardContent>
                     </Card>
                     <Card>
                       <CardContent className="py-4">
-                        <p className="text-xs text-gray-500">
+                        <p className="text-xs text-stone">
                           Avg per employee
                         </p>
-                        <p className="mt-1 text-2xl font-bold">
+                        <p className="mt-1 text-2xl font-semibold">
                           {analytics.avgDaysPerEmployee}
                         </p>
                       </CardContent>
                     </Card>
                     <Card>
                       <CardContent className="py-4">
-                        <p className="text-xs text-gray-500">
+                        <p className="text-xs text-stone">
                           Previous year ({analytics.year - 1})
                         </p>
-                        <p className="mt-1 text-2xl font-bold">
+                        <p className="mt-1 text-2xl font-semibold">
                           {analytics.yearOverYear.previousYearDays}
                         </p>
                       </CardContent>
                     </Card>
                     <Card>
                       <CardContent className="py-4">
-                        <p className="text-xs text-gray-500">
+                        <p className="text-xs text-stone">
                           Year-on-year change
                         </p>
                         <p
-                          className={`mt-1 text-2xl font-bold ${
+                          className={`mt-1 text-2xl font-semibold ${
                             analytics.yearOverYear.changeDays > 0
-                              ? "text-red-600"
+                              ? "text-short"
                               : analytics.yearOverYear.changeDays < 0
-                                ? "text-green-600"
-                                : "text-gray-900"
+                                ? "text-available"
+                                : "text-ink"
                           }`}
                         >
                           {analytics.yearOverYear.changeDays > 0 ? "+" : ""}
                           {analytics.yearOverYear.changeDays}{" "}
                           {analytics.yearOverYear.changePercent !== null && (
-                            <span className="text-sm font-normal text-gray-500">
+                            <span className="text-sm font-normal text-stone">
                               (
                               {analytics.yearOverYear.changePercent > 0
                                 ? "+"
@@ -1453,7 +1453,7 @@ export default function ReportsPage() {
                   <Card>
                     <CardHeader>
                       <CardTitle className="flex items-center gap-2">
-                        <TrendingUp className="h-5 w-5 text-brand-500" />
+                        <TrendingUp className="h-5 w-5 text-brand" />
                         Monthly absence trend
                       </CardTitle>
                       <CardDescription>
@@ -1469,25 +1469,25 @@ export default function ReportsPage() {
                         return (
                           // Columns stretch to the chart's height so each
                           // bar's percentage height has something to fill.
-                          <div className="flex h-48 gap-2">
+                          <div className="flex h-48 gap-0.5 sm:gap-2">
                             {analytics.monthlyTrend.map((m) => (
                               <div
                                 key={m.month}
-                                className="flex flex-1 flex-col items-center gap-1"
+                                className="flex min-w-0 flex-1 flex-col items-center gap-1"
                               >
-                                <div className="text-xs font-medium text-gray-600">
+                                <div className="text-[10px] sm:text-xs font-medium text-slate">
                                   {m.days || ""}
                                 </div>
                                 <div className="flex w-full flex-1 items-end">
                                   <div
-                                    className="w-full rounded-t bg-brand-500 transition-all"
+                                    className="w-full rounded-t bg-brand transition-all"
                                     style={{
                                       height: `${(m.days / max) * 100}%`,
                                       minHeight: m.days > 0 ? "4px" : "0",
                                     }}
                                   />
                                 </div>
-                                <div className="text-[10px] uppercase text-gray-500">
+                                <div className="text-[10px] sm:text-xs text-stone">
                                   {m.month}
                                 </div>
                               </div>
@@ -1508,7 +1508,7 @@ export default function ReportsPage() {
                       </CardHeader>
                       <CardContent>
                         {analytics.leaveTypeBreakdown.length === 0 ? (
-                          <p className="py-4 text-center text-sm text-gray-400">
+                          <p className="py-4 text-center text-sm text-stone">
                             No data
                           </p>
                         ) : (
@@ -1523,14 +1523,14 @@ export default function ReportsPage() {
                               return analytics.leaveTypeBreakdown.map((lt) => (
                                 <div key={lt.name}>
                                   <div className="flex items-center justify-between text-xs">
-                                    <span className="font-medium text-gray-700">
+                                    <span className="font-medium text-slate">
                                       {lt.name}
                                     </span>
-                                    <span className="font-mono text-gray-500">
+                                    <span className="tabular-nums text-stone">
                                       {lt.days}
                                     </span>
                                   </div>
-                                  <div className="mt-1 h-2 w-full overflow-hidden rounded bg-gray-100">
+                                  <div className="mt-1 h-2 w-full overflow-hidden rounded bg-sand">
                                     <div
                                       className="h-full"
                                       style={{
@@ -1554,7 +1554,7 @@ export default function ReportsPage() {
                       </CardHeader>
                       <CardContent>
                         {analytics.departmentBreakdown.length === 0 ? (
-                          <p className="py-4 text-center text-sm text-gray-400">
+                          <p className="py-4 text-center text-sm text-stone">
                             No data
                           </p>
                         ) : (
@@ -1569,16 +1569,16 @@ export default function ReportsPage() {
                               return analytics.departmentBreakdown.map((d) => (
                                 <div key={d.department}>
                                   <div className="flex items-center justify-between text-xs">
-                                    <span className="font-medium text-gray-700">
+                                    <span className="font-medium text-slate">
                                       {d.department}
                                     </span>
-                                    <span className="font-mono text-gray-500">
+                                    <span className="tabular-nums text-stone">
                                       {d.days}
                                     </span>
                                   </div>
-                                  <div className="mt-1 h-2 w-full overflow-hidden rounded bg-gray-100">
+                                  <div className="mt-1 h-2 w-full overflow-hidden rounded bg-sand">
                                     <div
-                                      className="h-full bg-brand-500"
+                                      className="h-full bg-brand"
                                       style={{
                                         width: `${(d.days / max) * 100}%`,
                                       }}
@@ -1611,16 +1611,16 @@ export default function ReportsPage() {
                             return analytics.topAbsenceUsers.map((u, i) => (
                               <div key={i}>
                                 <div className="flex items-center justify-between text-xs">
-                                  <span className="font-medium text-gray-700">
+                                  <span className="font-medium text-slate">
                                     {u.name}
                                   </span>
-                                  <span className="font-mono text-gray-500">
+                                  <span className="tabular-nums text-stone">
                                     {u.days}
                                   </span>
                                 </div>
-                                <div className="mt-1 h-2 w-full overflow-hidden rounded bg-gray-100">
+                                <div className="mt-1 h-2 w-full overflow-hidden rounded bg-sand">
                                   <div
-                                    className="h-full bg-orange-400"
+                                    className="h-full bg-rest"
                                     style={{ width: `${(u.days / max) * 100}%` }}
                                   />
                                 </div>
@@ -1660,7 +1660,7 @@ export default function ReportsPage() {
                         <a
                           key={f}
                           href={payrollExportHref(payrollReport, f)}
-                          className="inline-flex items-center whitespace-nowrap rounded-md border border-gray-300 px-2.5 py-1 font-medium text-gray-700 hover:bg-gray-50"
+                          className="inline-flex items-center whitespace-nowrap rounded-md border border-line px-2.5 py-1 font-medium text-slate hover:bg-mist"
                         >
                           <Download className="mr-1.5 h-3.5 w-3.5" />
                           {f === "csv" ? "CSV" : "Excel"}
@@ -1699,38 +1699,38 @@ export default function ReportsPage() {
 
                 {payrollReport && (
                   <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-5">
-                    <div className="rounded-md border border-gray-100 bg-gray-50 p-3">
-                      <p className="text-xs text-gray-500">Rows</p>
-                      <p className="text-lg font-semibold text-gray-900">
+                    <div className="rounded-md border border-line bg-mist p-3">
+                      <p className="text-xs text-stone">Rows</p>
+                      <p className="text-lg font-semibold text-ink">
                         {payrollReport.totals.rowCount}
                       </p>
                     </div>
-                    <div className="rounded-md border border-gray-100 bg-gray-50 p-3">
-                      <p className="text-xs text-gray-500">Total days</p>
-                      <p className="text-lg font-semibold text-gray-900">
+                    <div className="rounded-md border border-line bg-mist p-3">
+                      <p className="text-xs text-stone">Total days</p>
+                      <p className="text-lg font-semibold text-ink">
                         {payrollReport.totals.totalDays}
                       </p>
                     </div>
-                    <div className="rounded-md border border-gray-100 bg-gray-50 p-3">
-                      <p className="text-xs text-gray-500">Total hours</p>
-                      <p className="text-lg font-semibold text-gray-900">
+                    <div className="rounded-md border border-line bg-mist p-3">
+                      <p className="text-xs text-stone">Total hours</p>
+                      <p className="text-lg font-semibold text-ink">
                         {payrollReport.totals.totalHours}
                       </p>
                     </div>
-                    <div className="rounded-md border border-gray-100 bg-gray-50 p-3">
-                      <p className="text-xs text-gray-500">
+                    <div className="rounded-md border border-line bg-mist p-3">
+                      <p className="text-xs text-stone">
                         Holiday pay (£)
                       </p>
-                      <p className="text-lg font-semibold text-gray-900">
+                      <p className="text-lg font-semibold text-ink">
                         {payrollReport.totals.totalEstimatedPay.toLocaleString(
                           "en-GB",
                           { minimumFractionDigits: 2, maximumFractionDigits: 2 }
                         )}
                       </p>
                     </div>
-                    <div className="rounded-md border border-gray-100 bg-gray-50 p-3">
-                      <p className="text-xs text-gray-500">Statutory pay (£)</p>
-                      <p className="text-lg font-semibold text-gray-900">
+                    <div className="rounded-md border border-line bg-mist p-3">
+                      <p className="text-xs text-stone">Statutory pay (£)</p>
+                      <p className="text-lg font-semibold text-ink">
                         {(
                           payrollReport.totals.totalSspPay +
                           payrollReport.totals.totalSppPay +
@@ -1743,7 +1743,7 @@ export default function ReportsPage() {
                           maximumFractionDigits: 2,
                         })}
                       </p>
-                      <p className="text-[11px] text-gray-500">
+                      <p className="text-xs text-stone">
                         SSP {formatGBP(payrollReport.totals.totalSspPay)} · SPP{" "}
                         {formatGBP(payrollReport.totals.totalSppPay)} · SMP{" "}
                         {formatGBP(payrollReport.totals.totalSmpPay)}
@@ -1758,7 +1758,7 @@ export default function ReportsPage() {
                 {payrollLoading ? (
                   <TableSkeleton rows={5} />
                 ) : payrollReport && payrollReport.rows.length === 0 ? (
-                  <p className="py-4 text-center text-sm text-gray-400">
+                  <p className="py-4 text-center text-sm text-stone">
                     No approved leave in these dates
                     {payrollReport.leavers.length > 0 ? " (leavers are below)" : ", so there's nothing to export"}.
                     Change the dates and press Refresh.
@@ -1767,7 +1767,7 @@ export default function ReportsPage() {
                   <div className="overflow-x-auto">
                     <table className="w-full text-sm">
                       <thead>
-                        <tr className="border-b border-gray-100 text-left text-xs font-medium uppercase text-gray-500">
+                        <tr className="border-b border-line text-left text-xs font-medium text-stone">
                           <th className="pb-2 pr-4">Employee</th>
                           <th className="pb-2 pr-4">Leave type</th>
                           <th className="pb-2 pr-4">Dates</th>
@@ -1782,25 +1782,25 @@ export default function ReportsPage() {
                         {payrollReport.rows.map((row) => (
                           <tr
                             key={row.leaveRequestId}
-                            className="border-b border-gray-50"
+                            className="border-b border-line"
                           >
                             <td className="py-2 pr-4">
-                              <div className="font-medium text-gray-900">
+                              <div className="font-medium text-ink">
                                 {row.name}
                               </div>
-                              <div className="text-[11px] text-gray-500">
+                              <div className="text-xs text-stone">
                                 {row.email}
                               </div>
                             </td>
-                            <td className="py-2 pr-4 text-gray-700">
+                            <td className="py-2 pr-4 text-slate">
                               {row.leaveType}
                               {!row.isPaid && (
-                                <span className="ml-1 text-[10px] text-gray-500">
+                                <span className="ml-1 text-xs text-stone">
                                   (unpaid)
                                 </span>
                               )}
                             </td>
-                            <td className="py-2 pr-4 whitespace-nowrap text-xs text-gray-600">
+                            <td className="py-2 pr-4 whitespace-nowrap text-xs text-slate">
                               {new Date(row.startDate).toLocaleDateString(
                                 "en-GB"
                               )}{" "}
@@ -1809,13 +1809,13 @@ export default function ReportsPage() {
                                 "en-GB"
                               )}
                             </td>
-                            <td className="py-2 pr-4 text-right text-gray-700">
+                            <td className="py-2 pr-4 text-right text-slate">
                               {row.hoursTaken != null
                                 ? `${row.hoursTaken} hrs`
                                 : row.daysTaken}
                             </td>
-                            <td className="py-2 pr-4 text-right text-gray-500">{row.calendarDays}</td>
-                            <td className="py-2 pr-4 text-right text-gray-700">
+                            <td className="py-2 pr-4 text-right text-stone">{row.calendarDays}</td>
+                            <td className="py-2 pr-4 text-right text-slate">
                               {row.smp
                                 ? row.smp.weeklyRate == null
                                   ? "—"
@@ -1844,7 +1844,7 @@ export default function ReportsPage() {
                                     ? "—"
                                     : formatGBP(row.dailyHolidayPayRate)}
                             </td>
-                            <td className="py-2 pr-4 text-right font-medium text-gray-900">
+                            <td className="py-2 pr-4 text-right font-medium text-ink">
                               {row.smp
                                 ? row.smp.pay == null
                                   ? "—"
@@ -1869,31 +1869,31 @@ export default function ReportsPage() {
                                   ? "—"
                                   : formatGBP(row.estimatedPay)}
                               {row.smp && (
-                                <div className="max-w-56 text-[11px] font-normal text-gray-500">
+                                <div className="max-w-56 text-xs font-normal text-stone">
                                   {row.smp.daysInPeriod} days of {row.smp.kind} · {row.smp.label}
                                 </div>
                               )}
                               {row.neonatal && (
-                                <div className="max-w-56 text-[11px] font-normal text-gray-500">
+                                <div className="max-w-56 text-xs font-normal text-stone">
                                   {row.neonatal.weeklyRate == null
                                     ? row.neonatal.basis
                                     : `${row.neonatal.calendarDays} days of neonatal care pay`}
                                 </div>
                               )}
                               {row.shpp && (
-                                <div className="max-w-56 text-[11px] font-normal text-gray-500">
+                                <div className="max-w-56 text-xs font-normal text-stone">
                                   {row.shpp.weeklyRate == null ? row.shpp.basis : `${row.shpp.calendarDays} days of ShPP`}
                                 </div>
                               )}
                               {row.spp && (
-                                <div className="max-w-56 text-[11px] font-normal text-gray-500">
+                                <div className="max-w-56 text-xs font-normal text-stone">
                                   {row.spp.weeklyRate == null
                                     ? row.spp.basis
                                     : `${row.spp.calendarDays} days of SPP`}
                                 </div>
                               )}
                               {row.ssp && (
-                                <div className="max-w-56 text-[11px] font-normal text-gray-500">
+                                <div className="max-w-56 text-xs font-normal text-stone">
                                   {row.ssp.daysInPeriod} SSP day{row.ssp.daysInPeriod === 1 ? "" : "s"}
                                   {row.ssp.averageWeeklyEarnings === null || row.ssp.dailyRate === 0
                                     ? ` · ${row.ssp.basis}`
@@ -1904,7 +1904,7 @@ export default function ReportsPage() {
                             <td className="py-2">
                               <Badge
                                 variant="outline"
-                                className="font-mono text-[10px]"
+                                className="font-mono text-xs"
                               >
                                 {row.rateSource ?? "not_applicable"}
                               </Badge>
@@ -1921,8 +1921,8 @@ export default function ReportsPage() {
                   <div className="mt-6">
                     <div className="flex items-start justify-between gap-3">
                       <div>
-                        <h3 className="text-sm font-semibold text-gray-900">Leavers in these dates</h3>
-                        <p className="text-xs text-gray-500">
+                        <h3 className="text-sm font-semibold text-ink">Leavers in these dates</h3>
+                        <p className="text-xs text-stone">
                           Untaken holiday built up by their last day goes in their final pay
                           {payrollReport.totals.totalLeaverHolidayPay > 0
                             ? ` (${formatGBP(payrollReport.totals.totalLeaverHolidayPay)} in all)`
@@ -1933,7 +1933,7 @@ export default function ReportsPage() {
                       </div>
                       <a
                         href={`${payrollExportHref(payrollReport, "csv")}&table=leavers`}
-                        className="inline-flex shrink-0 items-center whitespace-nowrap rounded-md border border-gray-300 px-2.5 py-1 text-sm font-medium text-gray-700 hover:bg-gray-50"
+                        className="inline-flex shrink-0 items-center whitespace-nowrap rounded-md border border-line px-2.5 py-1 text-sm font-medium text-slate hover:bg-mist"
                       >
                         Leavers CSV
                       </a>
@@ -1941,7 +1941,7 @@ export default function ReportsPage() {
                     <div className="mt-2 overflow-x-auto">
                       <table className="w-full text-sm">
                         <thead>
-                          <tr className="border-b border-gray-100 text-left text-xs font-medium uppercase text-gray-500">
+                          <tr className="border-b border-line text-left text-xs font-medium text-stone">
                             <th className="pb-2 pr-4">Employee</th>
                             <th className="pb-2 pr-4">Last day</th>
                             <th className="pb-2 pr-4 text-right">Built up</th>
@@ -1954,47 +1954,47 @@ export default function ReportsPage() {
                           {payrollReport.leavers.map((l) => {
                             const u = l.unit === "hours" ? "h" : "d";
                             return (
-                              <tr key={l.userId} className="border-b border-gray-50">
-                                <td className="py-2 pr-4 font-medium text-gray-900">
+                              <tr key={l.userId} className="border-b border-line">
+                                <td className="py-2 pr-4 font-medium text-ink">
                                   <a href={`/team/${l.userId}`} className="hover:underline">
                                     {l.name}
                                   </a>
                                 </td>
-                                <td className="py-2 pr-4 text-gray-600">
+                                <td className="py-2 pr-4 text-slate">
                                   {new Date(`${l.lastDay}T00:00:00Z`).toLocaleDateString("en-GB", { timeZone: "UTC" })}
                                 </td>
-                                <td className="py-2 pr-4 text-right font-mono text-gray-600">
+                                <td className="py-2 pr-4 text-right tabular-nums text-slate">
                                   {Math.round((l.accrued + l.carriedOver) * 100) / 100}
                                   {u}
                                   {l.carriedOver > 0 && (
-                                    <span className="block text-[11px] font-sans text-gray-400">
+                                    <span className="block text-xs font-sans text-stone">
                                       incl. {l.carriedOver}
                                       {u} carried over
                                     </span>
                                   )}
                                 </td>
-                                <td className="py-2 pr-4 text-right font-mono text-gray-600">
+                                <td className="py-2 pr-4 text-right tabular-nums text-slate">
                                   {l.taken}
                                   {u}
                                 </td>
-                                <td className="py-2 pr-4 text-right font-mono">
+                                <td className="py-2 pr-4 text-right tabular-nums">
                                   {l.owed >= 0 ? (
                                     <>
                                       {l.owed}
                                       {u}
                                     </>
                                   ) : (
-                                    <span className="text-amber-700">
+                                    <span className="text-rest">
                                       {Math.abs(l.owed)}
                                       {u} over
                                     </span>
                                   )}
                                 </td>
-                                <td className="py-2 text-right font-medium text-gray-900">
+                                <td className="py-2 text-right font-medium text-ink">
                                   {l.pay !== null
                                     ? formatGBP(l.pay)
                                     : l.owed > 0
-                                      ? <span className="text-xs font-normal text-gray-500">Add earnings for the rate</span>
+                                      ? <span className="text-xs font-normal text-stone">Add earnings for the rate</span>
                                       : "—"}
                                 </td>
                               </tr>
@@ -2018,41 +2018,41 @@ export default function ReportsPage() {
             <Card>
               <CardHeader>
                 <CardTitle className="flex items-center gap-2">
-                  <CalendarClock className="h-5 w-5 text-brand-500" />
+                  <CalendarClock className="h-5 w-5 text-brand" />
                   Year-end carry-over rollover
                 </CardTitle>
                 <CardDescription>
                   Process the end of a UK leave year. Unused Annual Leave
                   carries into the next year:
                 </CardDescription>
-                <ul className="mt-1 list-disc space-y-0.5 pl-5 text-xs text-gray-600">
+                <ul className="mt-1 list-disc space-y-0.5 pl-5 text-xs text-slate">
                   <li>
-                    <strong>After sickness</strong> — the untaken part of the
+                    <strong>After sickness</strong>: the untaken part of the
                     4 weeks (all untaken leave for irregular-hours staff), no
                     more than the days they were off, to use within 18 months
                     of the year end. Required by law.
                   </li>
                   <li>
                     <strong>After family leave</strong> (maternity, paternity,
-                    adoption, shared parental, bereavement, neonatal) — all the
+                    adoption, shared parental, bereavement, neonatal): all the
                     statutory leave they couldn&apos;t take, including the
                     extra 1.6 weeks (up to 28 days), into next year. Required by
                     law.
                   </li>
                   <li>
-                    <strong>When you didn&apos;t give them the chance</strong> —
+                    <strong>When you didn&apos;t give them the chance</strong>:
                     if you didn&apos;t give a reasonable chance to take leave,
                     encourage it, or warn that it would be lost, the untaken
                     part of the 4 weeks carries to the end of next year. Tick it
                     for that person. Required by law.
                   </li>
                   <li>
-                    <strong>Company carry-over</strong> — from what&apos;s
+                    <strong>Company carry-over</strong>: from what&apos;s
                     left, up to your cap, expiring on the date set in
                     Settings.
                   </li>
                 </ul>
-                <p className="mt-1 text-xs text-gray-500">
+                <p className="mt-1 text-xs text-stone">
                   The law covers leave people couldn&apos;t take because they
                   were off. Untick anyone whose absence didn&apos;t stop them
                   taking it, then preview again.
@@ -2074,7 +2074,7 @@ export default function ReportsPage() {
                     className="w-32"
                   />
                   {report && rolloverYear > 2000 && (
-                    <p className="pb-2 text-xs text-gray-500">
+                    <p className="pb-2 text-xs text-stone">
                       {(() => {
                         const [, m, d] = report.leaveYear.start.split("-").map(Number);
                         const start = { month: m, day: d };
@@ -2103,7 +2103,7 @@ export default function ReportsPage() {
                 </div>
 
                 {rolloverPreview && rolloverPreview.length === 0 && (
-                  <p className="text-sm text-gray-500">
+                  <p className="text-sm text-stone">
                     No employees have unused leave eligible for carry-over.
                   </p>
                 )}
@@ -2112,7 +2112,7 @@ export default function ReportsPage() {
                   <div className="overflow-x-auto">
                     <table className="w-full text-sm">
                       <thead>
-                        <tr className="border-b border-gray-100 text-left text-xs font-medium uppercase text-gray-500">
+                        <tr className="border-b border-line text-left text-xs font-medium text-stone">
                           <th className="pb-2 pr-4">Employee</th>
                           <th className="pb-2 pr-4 text-right">Unused</th>
                           <th className="pb-2 pr-4">Couldn&apos;t take it</th>
@@ -2125,16 +2125,16 @@ export default function ReportsPage() {
                           const unit = row.unit === "hours" ? "h" : " days";
                           const off = row.sicknessDays + row.familyLeaveDays > 0;
                           return (
-                            <tr key={row.userId} className="border-b border-gray-50 align-top">
+                            <tr key={row.userId} className="border-b border-line align-top">
                               <td className="py-2.5 pr-4">
-                                <div className="font-medium text-gray-900">{row.name}</div>
-                                <div className="text-[11px] text-gray-500">{row.email}</div>
+                                <div className="font-medium text-ink">{row.name}</div>
+                                <div className="text-xs text-stone">{row.email}</div>
                               </td>
-                              <td className="py-2.5 pr-4 text-right font-mono text-gray-600">
+                              <td className="py-2.5 pr-4 text-right tabular-nums text-slate">
                                 {row.unusedDays}
                                 {unit}
                               </td>
-                              <td className="py-2.5 pr-4 text-xs text-gray-600">
+                              <td className="py-2.5 pr-4 text-xs text-slate">
                                 {off ? (
                                   <label className="flex items-start gap-1.5">
                                     <input
@@ -2154,7 +2154,7 @@ export default function ReportsPage() {
                                       {row.sicknessDays > 0 && row.familyLeaveDays > 0 && " · "}
                                       {row.familyLeaveDays > 0 &&
                                         `${row.familyLeaveDays} day${row.familyLeaveDays === 1 ? "" : "s"} family leave`}
-                                      <span className="block text-gray-400">
+                                      <span className="block text-stone">
                                         Carry over what they couldn&apos;t take
                                       </span>
                                     </span>
@@ -2175,22 +2175,22 @@ export default function ReportsPage() {
                                     />
                                     <span>
                                       We didn&apos;t give them the chance to take it
-                                      <span className="block text-gray-400">
+                                      <span className="block text-stone">
                                         Or didn&apos;t warn it would be lost: the untaken 4 weeks carry to the end of next year
                                       </span>
                                     </span>
                                   </label>
                                 )}
-                                {!off && row.unusedDays <= 0 && <span className="text-gray-400">—</span>}
+                                {!off && row.unusedDays <= 0 && <span className="text-stone">—</span>}
                               </td>
-                              <td className="py-2.5 pr-4 text-xs text-gray-700">
+                              <td className="py-2.5 pr-4 text-xs text-slate">
                                 {row.rows.length === 0 ? (
-                                  <span className="text-gray-400">Nothing</span>
+                                  <span className="text-stone">Nothing</span>
                                 ) : (
                                   <ul className="space-y-0.5">
                                     {row.rows.map((r, k) => (
                                       <li key={k}>
-                                        <span className="font-mono">
+                                        <span className="tabular-nums">
                                           {r.carried}
                                           {unit}
                                         </span>{" "}
@@ -2198,7 +2198,7 @@ export default function ReportsPage() {
                                         {r.source === "brought_forward" ? " (brought forward)" : ""}
                                         <span
                                           className={
-                                            new Date(r.expiresAt) < new Date() ? "text-red-700" : "text-gray-400"
+                                            new Date(r.expiresAt) < new Date() ? "text-short" : "text-stone"
                                           }
                                         >
                                           {" "}
@@ -2211,7 +2211,7 @@ export default function ReportsPage() {
                                   </ul>
                                 )}
                               </td>
-                              <td className="py-2.5 text-right font-mono font-medium">
+                              <td className="py-2.5 text-right tabular-nums font-medium">
                                 {row.daysCarried}
                                 {unit}
                               </td>
@@ -2221,7 +2221,7 @@ export default function ReportsPage() {
                       </tbody>
                     </table>
                     {(rolloverExcluded.size > 0 || rolloverPrevented.size > 0) && (
-                      <p className="mt-2 text-xs text-amber-700">
+                      <p className="mt-2 text-xs text-rest">
                         Changed who gets carry-over? Preview again before
                         running.
                       </p>
@@ -2261,7 +2261,7 @@ export default function ReportsPage() {
             required
           />
           {newWeekDate && (coverHoursByWeek.get(mondayOf(newWeekDate)) ?? 0) > 0 && (
-            <p className="text-xs text-emerald-800">
+            <p className="text-xs text-available">
               They accepted {coverHoursByWeek.get(mondayOf(newWeekDate))}h of cover that week.
               Include it if your figure doesn&apos;t already.
             </p>

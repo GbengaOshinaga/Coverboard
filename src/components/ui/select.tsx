@@ -29,7 +29,7 @@ const Select = forwardRef<HTMLSelectElement, SelectProps>(
         {label && (
           <label
             htmlFor={id}
-            className="block text-sm font-medium text-gray-700"
+            className="block text-sm font-medium text-ink"
           >
             {label}
           </label>
@@ -38,8 +38,8 @@ const Select = forwardRef<HTMLSelectElement, SelectProps>(
           ref={ref}
           id={id}
           className={cn(
-            "flex h-11 w-full rounded-md border border-gray-300 bg-white px-4 py-2 text-base sm:text-sm focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-transparent disabled:cursor-not-allowed disabled:opacity-50",
-            error && "border-red-500 focus:ring-red-500",
+            "flex h-11 w-full rounded-md border border-line bg-paper px-3.5 py-2 text-base sm:text-sm focus:outline-none focus:ring-2 focus:ring-brand focus:border-brand disabled:cursor-not-allowed disabled:bg-mist disabled:text-pebble",
+            error && "border-short focus:border-short focus:ring-short",
             className
           )}
           {...props}
@@ -67,7 +67,7 @@ const Select = forwardRef<HTMLSelectElement, SelectProps>(
             )
           )}
         </select>
-        {error && <p className="text-sm text-red-600">{error}</p>}
+        {error && <p className="text-sm text-short">{error}</p>}
       </div>
     );
   }

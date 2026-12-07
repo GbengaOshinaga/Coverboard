@@ -1,6 +1,5 @@
 "use client";
 
-import { ThemeToggle } from "@/components/theme/theme-toggle";
 import Link from "next/link";
 import { useState } from "react";
 import { Menu, X } from "lucide-react";
@@ -9,57 +8,53 @@ export function LandingNavbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
 
   return (
-    <header className="fixed top-0 left-0 right-0 z-50 bg-clay-canvas/80 backdrop-blur-md border-b border-gray-200">
-      <nav className="mx-auto max-w-6xl flex items-center justify-between px-6 py-4">
+    <header className="sticky top-0 z-50 border-b border-flax bg-linen">
+      <nav className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6">
         <Link href="/" className="flex items-center gap-2">
-          <div className="h-8 w-8 rounded-lg bg-brand-600 flex items-center justify-center text-white font-bold text-sm">
+          <div className="h-8 w-8 rounded-md bg-brand flex items-center justify-center text-white font-semibold text-sm">
             CB
           </div>
-          <span className="font-semibold text-gray-900 text-lg">Coverboard</span>
+          <span className="font-semibold text-ink text-lg">Coverboard</span>
         </Link>
 
-        <div className="hidden md:flex items-center gap-8 text-sm text-gray-600">
-          <a href="/#features" className="hover:text-gray-900 transition-colors">Features</a>
-          <a href="/#how-it-works" className="hover:text-gray-900 transition-colors">How it works</a>
-          <a href="/pricing" className="hover:text-gray-900 transition-colors">Pricing</a>
-          <Link href="/guides" className="hover:text-gray-900 transition-colors">Guides</Link>
+        <div className="hidden items-center gap-8 text-sm font-medium text-ink md:flex">
+          <a href="/#features" className="transition-colors hover:text-brand-pressed">Features</a>
+          <a href="/#how-it-works" className="transition-colors hover:text-brand-pressed">How it works</a>
+          <a href="/pricing" className="transition-colors hover:text-brand-pressed">Pricing</a>
+          <Link href="/guides" className="transition-colors hover:text-brand-pressed">Guides</Link>
         </div>
 
-        <div className="hidden md:flex items-center gap-3">
-          <ThemeToggle />
+        <div className="flex items-center gap-1 sm:gap-3">
           <Link
             href="/login"
-            className="text-sm font-medium text-gray-700 hover:text-gray-900 px-4 py-2 transition-colors"
+            className="hidden px-4 py-3 text-sm font-medium text-ink transition-colors hover:text-brand-pressed md:block"
           >
             Log in
           </Link>
           <Link
             href="/signup"
-            className="text-sm font-semibold text-white bg-brand-600 hover:bg-brand-700 px-5 py-2.5 rounded-md transition-colors"
+            className="inline-flex h-11 items-center rounded-md bg-brand px-4 text-sm font-semibold text-white transition-colors hover:bg-brand-pressed sm:px-5"
           >
-            Get started free
+            Get started<span className="hidden sm:inline">&nbsp;free</span>
           </Link>
+          <button
+            className="-mr-2 p-3 text-ink md:hidden"
+            onClick={() => setMobileOpen(!mobileOpen)}
+            aria-label="Toggle menu"
+            aria-expanded={mobileOpen}
+          >
+            {mobileOpen ? <X size={20} /> : <Menu size={20} />}
+          </button>
         </div>
-
-        <button
-          className="md:hidden p-2 text-gray-600"
-          onClick={() => setMobileOpen(!mobileOpen)}
-          aria-label="Toggle menu"
-        >
-          {mobileOpen ? <X size={20} /> : <Menu size={20} />}
-        </button>
       </nav>
 
       {mobileOpen && (
-        <div className="md:hidden border-t border-gray-200 bg-clay-canvas px-6 py-4 space-y-3">
-          <a href="/#features" onClick={() => setMobileOpen(false)} className="block text-sm text-gray-600 py-2">Features</a>
-          <a href="/#how-it-works" onClick={() => setMobileOpen(false)} className="block text-sm text-gray-600 py-2">How it works</a>
-          <a href="/pricing" onClick={() => setMobileOpen(false)} className="block text-sm text-gray-600 py-2">Pricing</a>
-          <Link href="/guides" onClick={() => setMobileOpen(false)} className="block text-sm text-gray-600 py-2">Guides</Link>
-          <div className="flex flex-col gap-2 pt-2">
-            <Link href="/login" className="text-sm font-medium text-gray-700 text-center py-2">Log in</Link>
-            <Link href="/signup" className="text-sm font-semibold text-white bg-brand-600 text-center py-2.5 rounded-md">Get started free</Link>
-          </div>
+        <div className="md:hidden border-t border-flax bg-linen px-4 py-2">
+          <a href="/#features" onClick={() => setMobileOpen(false)} className="block py-3 text-sm font-medium text-ink">Features</a>
+          <a href="/#how-it-works" onClick={() => setMobileOpen(false)} className="block py-3 text-sm font-medium text-ink">How it works</a>
+          <a href="/pricing" onClick={() => setMobileOpen(false)} className="block py-3 text-sm font-medium text-ink">Pricing</a>
+          <Link href="/guides" onClick={() => setMobileOpen(false)} className="block py-3 text-sm font-medium text-ink">Guides</Link>
+          <Link href="/login" className="block py-3 text-sm font-medium text-ink">Log in</Link>
         </div>
       )}
     </header>

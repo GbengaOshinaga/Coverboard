@@ -86,7 +86,7 @@ export function RegionalCoverWarning({
 
   if (loading) {
     return (
-      <div className="rounded-md border border-gray-200 bg-gray-50 px-3 py-2 text-xs text-gray-500">
+      <div className="rounded-md border border-line bg-mist px-3 py-2 text-xs text-stone">
         Checking cover…
       </div>
     );
@@ -96,7 +96,7 @@ export function RegionalCoverWarning({
 
   if (result.usesShifts && !result.requesterScheduled) {
     return (
-      <div className="rounded-md border border-gray-200 bg-gray-50 px-3 py-2 text-xs text-gray-600">
+      <div className="rounded-md border border-line bg-mist px-3 py-2 text-xs text-slate">
         No shifts in the working pattern fall on these dates, so cover in{" "}
         <strong>{result.regionName}</strong> isn&apos;t affected.
       </div>
@@ -105,7 +105,7 @@ export function RegionalCoverWarning({
 
   if (!result.hasConflict) {
     return (
-      <div className="flex items-start gap-2 rounded-md border border-emerald-200 bg-emerald-50 px-3 py-2 text-xs text-emerald-900">
+      <div className="flex items-start gap-2 rounded-md border border-available/25 bg-available-wash px-3 py-2 text-xs text-available">
         <ShieldCheck className="mt-0.5 h-3.5 w-3.5 shrink-0" />
         <span>
           {logged ? "Cover is still OK" : "Cover OK"} in{" "}
@@ -122,11 +122,11 @@ export function RegionalCoverWarning({
   }
 
   return (
-    <div className="rounded-md border border-amber-300 bg-amber-50 px-3 py-2.5 text-xs text-amber-900">
+    <div className="rounded-md border border-line border-l-[3px] border-l-short bg-paper px-3 py-2.5 text-xs text-slate">
       <div className="flex items-start gap-2">
-        <AlertTriangle className="mt-0.5 h-3.5 w-3.5 shrink-0 text-amber-600" />
+        <AlertTriangle className="mt-0.5 h-3.5 w-3.5 shrink-0 text-short" />
         <div className="min-w-0 flex-1 space-y-1.5">
-          <p className="font-medium">
+          <p className="font-medium text-ink">
             {logged ? "Now short on" : "Cover would drop below minimum on"}{" "}
             {result.conflicts.length}{" "}
             {result.usesShifts ? "shift" : "day"}
@@ -136,16 +136,16 @@ export function RegionalCoverWarning({
           {result.usesShifts && result.conflicts.length > 1 ? (
             <CoverByPerson conflicts={result.conflicts} leaveRequestId={excludeRequestId} />
           ) : (
-          <ul className="space-y-0.5 text-amber-900">
+          <ul className="space-y-0.5 text-slate">
             {result.conflicts.slice(0, 5).map((c) => (
               <li key={`${c.date}:${c.shiftId ?? ""}`}>
                 {formatDay(c.date)}
                 {c.shiftName ? ` · ${c.shiftName}` : ""}: {c.available}/
                 {c.required} available
                 {c.staffOff.length > 0 && (
-                  <span className="text-amber-700">
+                  <span className="text-slate">
                     {" "}
-                    — off: {c.staffOff.map((s) => s.name).join(", ")}
+                    · off: {c.staffOff.map((s) => s.name).join(", ")}
                   </span>
                 )}
                 <CoverOptions
@@ -159,15 +159,15 @@ export function RegionalCoverWarning({
               </li>
             ))}
             {result.conflicts.length > 5 && (
-              <li className="text-amber-700">
+              <li className="text-slate">
                 …and {result.conflicts.length - 5} more.
               </li>
             )}
           </ul>
           )}
           {!logged && (
-            <p className="text-amber-700">
-              You can still submit — a manager will need to override cover when
+            <p className="text-slate">
+              You can still submit. A manager will need to override cover when
               approving.
             </p>
           )}

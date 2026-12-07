@@ -13,13 +13,13 @@ export function Badge({
   return (
     <span
       className={cn(
-        "inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium",
+        "inline-flex items-center rounded-full px-2 py-0.5 text-caption",
         {
-          "bg-gray-100 text-gray-950": variant === "default",
-          "border border-gray-300 text-gray-700": variant === "outline",
-          "bg-green-100 text-green-700": variant === "success",
-          "bg-yellow-100 text-yellow-700": variant === "warning",
-          "bg-red-100 text-red-700": variant === "error",
+          "bg-sand text-slate": variant === "default",
+          "border border-line text-slate": variant === "outline",
+          "bg-available-wash text-available": variant === "success",
+          "bg-rest-wash text-rest": variant === "warning",
+          "bg-short-wash text-short": variant === "error",
         },
         className
       )}

@@ -153,12 +153,12 @@ export function RequestForm({
   const sensitiveTone = useMemo(() => {
     const n = selectedLeaveType?.name?.toLowerCase() ?? "";
     if (n.includes("bereavement"))
-      return "We're sorry for your loss. Take the time you need — submit what you can now and adjust the dates later if things change.";
+      return "We're sorry for your loss. Take the time you need. Submit what you can now and adjust the dates later if things change.";
     if (n.includes("compassionate"))
-      return "We hope everything's okay. Just the essentials below — you can add more later if you need to.";
+      return "We hope everything's okay. Just the essentials below. You can add more later if you need to.";
     if (n.includes("ssp") || n.includes("sick"))
       return forSomeoneElse
-        ? "Hope they feel better soon. Only the essentials below — no diagnosis needed."
+        ? "Hope they feel better soon. Only the essentials below, no diagnosis needed."
         : "Hope you feel better soon. This is recorded straight away and your managers are told; you don't need to share a diagnosis.";
     return null;
   }, [selectedLeaveType, forSomeoneElse]);
@@ -431,12 +431,12 @@ export function RequestForm({
   return (
     <form onSubmit={handleSubmit} className="space-y-6">
       {initial?.fromAssistant && (
-        <div className="rounded-md border border-brand-100 bg-brand-50/60 p-3 text-sm text-gray-700">
+        <div className="rounded-md border border-brand/25 bg-brand-wash/60 p-3 text-sm text-slate">
           Filled in from Ask Coverboard. Check the details, then submit.
         </div>
       )}
       {error && (
-        <div className="rounded-md bg-red-50 p-3 text-sm text-red-700">
+        <div className="rounded-md bg-short-wash p-3 text-sm text-short">
           {error}
         </div>
       )}
@@ -459,7 +459,7 @@ export function RequestForm({
             }}
           />
           {forSomeoneElse && (
-            <p className="text-xs text-gray-500">
+            <p className="text-xs text-stone">
               Recorded as approved for {subjectName}, for leave already agreed
               with them; notice periods don&apos;t apply. They&apos;ll get an email,
               and it&apos;s in the audit log as recorded by you.
@@ -489,7 +489,7 @@ export function RequestForm({
       </div>
 
       {startDate && endDate && requestedDays > 0 && (
-        <p className="text-xs text-gray-500">
+        <p className="text-xs text-stone">
           {selectedLeaveType?.allowanceUnit === "WEEKS" && `${weeksShown} week${weeksShown === 1 ? "" : "s"} · `}
           {requestedDays} working day{requestedDays !== 1 ? "s" : ""}
           {workingWeek && workingWeek.daysPerWeek !== 5
@@ -512,7 +512,7 @@ export function RequestForm({
           type="button"
           onClick={() => setShowFamilyLeave((v) => !v)}
           aria-expanded={showFamilyLeave}
-          className="-mt-4 text-xs font-medium text-brand-600 hover:underline"
+          className="-mt-4 text-xs font-medium text-brand hover:underline"
         >
           {showFamilyLeave
             ? "Hide family leave types"
@@ -520,8 +520,8 @@ export function RequestForm({
         </button>
       )}
       {selectedTypeMeaning && (
-        <p className="-mt-4 text-xs text-gray-500">
-          <span className="font-medium text-gray-700">{selectedTypeMeaning.term}:</span> {selectedTypeMeaning.meaning}
+        <p className="-mt-4 text-xs text-stone">
+          <span className="font-medium text-slate">{selectedTypeMeaning.term}:</span> {selectedTypeMeaning.meaning}
         </p>
       )}
       {selectedLeaveType && startDate && endDate && !forSomeoneElse && (
@@ -549,12 +549,12 @@ export function RequestForm({
             />
           )}
           {children?.find((c) => c.id === childId) && (
-            <p className="text-xs text-gray-500">
+            <p className="text-xs text-stone">
               {usageLine(children.find((c) => c.id === childId)!)}
             </p>
           )}
           {children && children.length === 0 && !addingChild && (
-            <p className="text-sm text-gray-600">
+            <p className="text-sm text-slate">
               Unpaid parental leave is per child (up to 18 weeks each, at most 4 a year). Add
               the child it&apos;s for.
             </p>
@@ -573,7 +573,7 @@ export function RequestForm({
             <button
               type="button"
               onClick={() => setAddingChild(true)}
-              className="text-sm font-medium text-brand-700 hover:underline"
+              className="text-sm font-medium text-brand-pressed hover:underline"
             >
               + Add a child
             </button>
@@ -591,7 +591,7 @@ export function RequestForm({
             value={expectedDueDate}
             onChange={(e) => setExpectedDueDate(e.target.value)}
           />
-          <p className="text-xs text-gray-500">
+          <p className="text-xs text-stone">
             Used to check Statutory Maternity Pay eligibility (26 weeks&apos;
             service by the qualifying week). Optional.
           </p>
@@ -608,7 +608,7 @@ export function RequestForm({
             value={matchedDate}
             onChange={(e) => setMatchedDate(e.target.value)}
           />
-          <p className="text-xs text-gray-500">
+          <p className="text-xs text-stone">
             For a UK adoption: the date the agency told them they&apos;d been
             matched with the child. Statutory Adoption Pay needs 26 weeks&apos;
             service by that week, and is worked out from pay in the 8 weeks up
@@ -621,7 +621,7 @@ export function RequestForm({
 
       {/* Shared parental leave: the child (birth or adoption) and whether pay is claimed */}
       {asksChildDate && (
-        <div className="space-y-3 rounded-lg border border-gray-200 p-3">
+        <div className="space-y-3 rounded-lg border border-line p-3">
           <Select
             id="splFor"
             label={
@@ -680,7 +680,7 @@ export function RequestForm({
                   onChange={(e) => setCareLastDay(e.target.value)}
                 />
               </div>
-              <p className="text-xs text-gray-500">
+              <p className="text-xs text-stone">
                 One week of leave and pay for every 7 full days in neonatal care
                 in a row, up to 12, taken within 68 weeks of the birth. Pay is
                 the lower of {formatGBP(SMP_FLAT_RATE)} or 90% of their average
@@ -700,7 +700,7 @@ export function RequestForm({
                 value={childBirthDate}
                 onChange={(e) => setChildBirthDate(e.target.value)}
               />
-              <p className="text-xs text-gray-500">
+              <p className="text-xs text-stone">
                 Paternity pay is the lower of {formatGBP(SMP_FLAT_RATE)} or 90% of their
                 average weekly earnings, worked out from pay in the 8 weeks up to the{" "}
                 {splFor === "birth" ? "15th week before the due week" : "week they were matched"},
@@ -710,10 +710,10 @@ export function RequestForm({
             </>
           )}
           {isSplLeave && (
-          <label className="flex items-start gap-2 text-sm text-gray-700">
+          <label className="flex items-start gap-2 text-sm text-slate">
             <input
               type="checkbox"
-              className="mt-0.5 h-4 w-4 rounded border-gray-300 text-brand-600 focus:ring-brand-500"
+              className="mt-0.5 h-4 w-4 rounded border-line text-brand focus:ring-brand"
               checked={shppClaimed}
               onChange={(e) => setShppClaimed(e.target.checked)}
             />
@@ -721,7 +721,7 @@ export function RequestForm({
           </label>
           )}
           {isSplLeave && (
-          <p className="text-xs text-gray-500">
+          <p className="text-xs text-stone">
             Shared Parental Pay is the lower of {formatGBP(SMP_FLAT_RATE)} or 90% of their average
             weekly earnings, for up to 37 weeks between both parents. It&apos;s
             worked out from pay in the 8 weeks up to the{" "}
@@ -748,19 +748,19 @@ export function RequestForm({
               setHoursDraft(e.target.value);
             }}
           />
-          <p className="text-xs text-gray-500">
+          <p className="text-xs text-stone">
             Your holiday is tracked in hours. We&apos;ve estimated{" "}
             {defaultHours} hours ({requestedDays} day
             {requestedDays !== 1 ? "s" : ""} ×{" "}
-            {selectedBalance?.avgHoursPerDay?.toFixed(1)}h average) — adjust if
+            {selectedBalance?.avgHoursPerDay?.toFixed(1)}h average). Adjust if
             this leave covers different hours.
           </p>
         </div>
       )}
 
       {sensitiveTone && (
-        <div className="flex items-start gap-2 rounded-lg border border-brand-100 bg-brand-50/60 p-3 text-sm text-gray-700">
-          <Heart className="mt-0.5 h-4 w-4 shrink-0 text-brand-500" aria-hidden />
+        <div className="flex items-start gap-2 rounded-lg border border-brand/25 bg-brand-wash/60 p-3 text-sm text-slate">
+          <Heart className="mt-0.5 h-4 w-4 shrink-0 text-brand" aria-hidden />
           <span>{sensitiveTone}</span>
         </div>
       )}
@@ -773,7 +773,7 @@ export function RequestForm({
           (() => {
             if (!careFirstDay) {
               return (
-                <div className="rounded-lg border border-gray-200 bg-gray-50 p-3 text-xs text-gray-600">
+                <div className="rounded-lg border border-line bg-mist p-3 text-xs text-slate">
                   Add the days in neonatal care to see how many weeks of leave they give.
                 </div>
               );
@@ -792,7 +792,7 @@ export function RequestForm({
             return (
               <div
                 className={`rounded-lg border p-3 text-xs ${
-                  over || e.weeks === 0 ? "border-amber-200 bg-amber-50 text-amber-900" : "border-green-200 bg-green-50 text-green-900"
+                  over || e.weeks === 0 ? "border-rest/25 bg-rest-wash text-rest" : "border-available/25 bg-available-wash text-available"
                 }`}
               >
                 {e.daysInCare} full day{e.daysInCare === 1 ? "" : "s"} in neonatal care
@@ -819,14 +819,14 @@ export function RequestForm({
       <div className="space-y-1">
         <label
           htmlFor="note"
-          className="block text-sm font-medium text-gray-700"
+          className="block text-sm font-medium text-slate"
         >
           Note (optional)
         </label>
         <textarea
           id="note"
           rows={3}
-          className="w-full rounded-md border border-gray-300 px-3 py-2 text-base sm:text-sm placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-transparent"
+          className="w-full min-h-11 rounded-md border border-line bg-paper px-3.5 py-2.5 text-base sm:text-sm placeholder:text-stone focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand"
           placeholder="Reason for leave..."
           value={note}
           onChange={(e) => setNote(e.target.value)}
@@ -835,18 +835,18 @@ export function RequestForm({
 
       {isSickness && (
         <div className="space-y-1">
-          <label htmlFor="sicknessNote" className="block text-sm font-medium text-gray-700">
+          <label htmlFor="sicknessNote" className="block text-sm font-medium text-slate">
             Note for your manager (optional)
           </label>
           <textarea
             id="sicknessNote"
             rows={2}
-            className="w-full rounded-md border border-gray-300 px-3 py-2 text-base sm:text-sm placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-transparent"
+            className="w-full min-h-11 rounded-md border border-line bg-paper px-3.5 py-2.5 text-base sm:text-sm placeholder:text-stone focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand"
             placeholder="e.g. Expect to be back Thursday"
             value={sicknessNote}
             onChange={(e) => setSicknessNote(e.target.value)}
           />
-          <p className="text-xs text-gray-500">
+          <p className="text-xs text-stone">
             You don&apos;t need a fit note for the first 7 days, or to give a
             diagnosis. If you&apos;re off longer, your manager will ask for one.
             Only you and your admin can see this note.
@@ -855,17 +855,17 @@ export function RequestForm({
       )}
 
       {selectedLeaveType?.requiresEvidence && !isSickness && (
-        <div className="space-y-3 rounded-lg border border-amber-200 bg-amber-50 p-4">
-          <p className="text-sm font-medium text-amber-900">
+        <div className="space-y-3 rounded-lg border border-rest/25 bg-rest-wash p-4">
+          <p className="text-sm font-medium text-rest">
             Evidence required
           </p>
-          <p className="text-xs text-amber-800">
+          <p className="text-xs text-rest">
             This leave type requires supporting documentation (e.g. medical or statutory evidence).
           </p>
-          <label className="flex items-start gap-2 text-sm text-gray-700">
+          <label className="flex items-start gap-2 text-sm text-slate">
             <input
               type="checkbox"
-              className="mt-0.5 h-4 w-4 rounded border-gray-300 text-brand-600 focus:ring-brand-500"
+              className="mt-0.5 h-4 w-4 rounded border-line text-brand focus:ring-brand"
               checked={evidenceProvided}
               onChange={(e) => setEvidenceProvided(e.target.checked)}
             />
@@ -877,7 +877,7 @@ export function RequestForm({
       )}
 
       {selectedLeaveType && selectedLeaveType.minNoticeDays > 0 && !forSomeoneElse && (
-        <p className="text-xs text-gray-500">
+        <p className="text-xs text-stone">
           This leave type requires at least {selectedLeaveType.minNoticeDays}{" "}
           day{selectedLeaveType.minNoticeDays !== 1 ? "s" : ""} notice before the
           start date.

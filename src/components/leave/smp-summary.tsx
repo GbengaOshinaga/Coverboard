@@ -101,8 +101,8 @@ export function SmpSummary({
         : `less than 26 weeks' service by the ${weekName}; ${noPayHelp}`;
 
   return (
-    <div className="mt-2 rounded-md border border-purple-100 bg-purple-50/50 px-3 py-2 text-xs text-gray-700">
-      <p className="font-medium text-gray-900">{adoption ? "Statutory Adoption Pay" : "Statutory Maternity Pay"}</p>
+    <div className="mt-2 rounded-md border border-leave/25 bg-leave-wash/50 px-3 py-2 text-xs text-slate">
+      <p className="font-medium text-ink">{adoption ? "Statutory Adoption Pay" : "Statutory Maternity Pay"}</p>
       {qw ? (
         <p>
           {adoption ? "Matching week" : "Qualifying week"} {fmt(qw.start)} – {fmt(qw.end)}
@@ -110,7 +110,7 @@ export function SmpSummary({
         </p>
       ) : (
         <div className="space-y-1">
-          <p className="text-amber-700">
+          <p className="text-rest">
             {adoption
               ? "No matching date recorded, so earnings are taken from before the leave starts. Add the date they were told of the match, from the matching certificate."
               : "No due date recorded, so earnings are taken from before the leave starts. Add the due date from the MATB1."}
@@ -121,18 +121,18 @@ export function SmpSummary({
               aria-label={adoption ? "Date they were told of the match" : "Expected due date"}
               value={dateDraft}
               onChange={(e) => setDateDraft(e.target.value)}
-              className="rounded border border-gray-300 bg-white px-2 py-1 text-xs"
+              className="rounded border border-line bg-paper px-2 py-1 text-xs"
             />
             <button
               type="button"
               disabled={!dateDraft || saving}
               onClick={saveDate}
-              className="rounded border border-purple-200 bg-white px-2 py-1 text-xs font-medium text-purple-700 hover:bg-purple-50 disabled:opacity-50"
+              className="rounded border border-leave/25 bg-paper px-2 py-1 text-xs font-medium text-leave hover:bg-leave-wash disabled:opacity-50"
             >
               {saving ? "Saving…" : adoption ? "Add matching date" : "Add due date"}
             </button>
           </div>
-          {error && <p className="text-red-700">{error}</p>}
+          {error && <p className="text-short">{error}</p>}
         </div>
       )}
       {p1 !== null && p2 !== null ? (
@@ -144,7 +144,7 @@ export function SmpSummary({
             {request.smpPhase2EndDate ? `, to ${fmt(lastDayBefore(new Date(request.smpPhase2EndDate)))}` : ""}.
           </p>
           {missing > 0 && (
-            <p className="text-amber-700">
+            <p className="text-rest">
               Based on {weeks} of the 8 weeks. The {missing} week{missing === 1 ? "" : "s"} with nothing
               recorded {missing === 1 ? "is" : "are"} treated as pay not entered yet. If they earned
               nothing then, mark {missing === 1 ? "it" : "them"} as no-pay weeks: the average would be{" "}
@@ -153,11 +153,11 @@ export function SmpSummary({
           )}
         </>
       ) : (
-        <p className="text-amber-700">
+        <p className="text-rest">
           No {kind}: {reason}.
         </p>
       )}
-      <p className="text-gray-500">
+      <p className="text-stone">
         {adoption ? "Adoption" : "Maternity"} leave can last until {fmt(latestEnd)} (52 weeks: 26 ordinary + 26
         additional).
       </p>
@@ -213,14 +213,14 @@ export function ShppSummary({
   }
 
   return (
-    <div className="mt-2 rounded-md border border-purple-100 bg-purple-50/50 px-3 py-2 text-xs text-gray-700">
-      <p className="font-medium text-gray-900">Shared Parental Pay</p>
+    <div className="mt-2 rounded-md border border-leave/25 bg-leave-wash/50 px-3 py-2 text-xs text-slate">
+      <p className="font-medium text-ink">Shared Parental Pay</p>
       {!shpp.claimed ? (
         <p>Unpaid: their notice doesn&apos;t claim Shared Parental Pay for these weeks.</p>
       ) : shpp.weeklyRate !== null ? (
         <p>{shpp.basis}.</p>
       ) : (
-        <p className="text-amber-700">No ShPP: {shpp.basis}</p>
+        <p className="text-rest">No ShPP: {shpp.basis}</p>
       )}
       {shpp.claimed && <WeekLine week={shpp.testWeek} />}
       {shpp.claimed && shpp.weeksLeft != null && (
@@ -236,11 +236,11 @@ export function ShppSummary({
         type="button"
         disabled={saving}
         onClick={() => setClaimed(!shpp.claimed)}
-        className="mt-1 rounded border border-purple-200 bg-white px-2 py-1 text-xs font-medium text-purple-700 hover:bg-purple-50 disabled:opacity-50"
+        className="mt-1 rounded border border-leave/25 bg-paper px-2 py-1 text-xs font-medium text-leave hover:bg-leave-wash disabled:opacity-50"
       >
         {saving ? "Saving…" : shpp.claimed ? "Mark these weeks as unpaid" : "Claiming ShPP for these weeks"}
       </button>
-      {error && <p className="text-red-700">{error}</p>}
+      {error && <p className="text-short">{error}</p>}
     </div>
   );
 }
@@ -286,10 +286,10 @@ export function SppSummary({
   }
 
   return (
-    <div className="mt-2 rounded-md border border-purple-100 bg-purple-50/50 px-3 py-2 text-xs text-gray-700">
-      <p className="font-medium text-gray-900">Statutory Paternity Pay</p>
+    <div className="mt-2 rounded-md border border-leave/25 bg-leave-wash/50 px-3 py-2 text-xs text-slate">
+      <p className="font-medium text-ink">Statutory Paternity Pay</p>
       <WeekLine week={spp.testWeek} />
-      <p className={spp.weeklyRate === null ? "text-amber-700" : undefined}>
+      <p className={spp.weeklyRate === null ? "text-rest" : undefined}>
         {spp.weeklyRate === null ? `No SPP: ${spp.basis}` : `${spp.basis}.`}
       </p>
       {!spp.dateKnown && (
@@ -298,7 +298,7 @@ export function SppSummary({
             aria-label="Birth or adoption"
             value={dateFor}
             onChange={(e) => setDateFor(e.target.value as "birth" | "adoption")}
-            className="rounded border border-gray-300 bg-white px-2 py-1 text-xs"
+            className="rounded border border-line bg-paper px-2 py-1 text-xs"
           >
             <option value="birth">Due date</option>
             <option value="adoption">Matching date (adoption)</option>
@@ -308,19 +308,19 @@ export function SppSummary({
             aria-label={dateFor === "adoption" ? "Date they were told of the match" : "Baby's due date"}
             value={dateDraft}
             onChange={(e) => setDateDraft(e.target.value)}
-            className="rounded border border-gray-300 bg-white px-2 py-1 text-xs"
+            className="rounded border border-line bg-paper px-2 py-1 text-xs"
           />
           <button
             type="button"
             disabled={!dateDraft || saving}
             onClick={saveDate}
-            className="rounded border border-purple-200 bg-white px-2 py-1 text-xs font-medium text-purple-700 hover:bg-purple-50 disabled:opacity-50"
+            className="rounded border border-leave/25 bg-paper px-2 py-1 text-xs font-medium text-leave hover:bg-leave-wash disabled:opacity-50"
           >
             {saving ? "Saving…" : "Add date"}
           </button>
         </div>
       )}
-      {error && <p className="text-red-700">{error}</p>}
+      {error && <p className="text-short">{error}</p>}
     </div>
   );
 }
@@ -378,11 +378,11 @@ export function NeonatalSummary({
   }
 
   return (
-    <div className="mt-2 rounded-md border border-purple-100 bg-purple-50/50 px-3 py-2 text-xs text-gray-700">
-      <p className="font-medium text-gray-900">Neonatal Care Pay</p>
+    <div className="mt-2 rounded-md border border-leave/25 bg-leave-wash/50 px-3 py-2 text-xs text-slate">
+      <p className="font-medium text-ink">Neonatal Care Pay</p>
       {n.needsCareDates ? (
         <div className="space-y-1">
-          <p className="text-amber-700">
+          <p className="text-rest">
             No days in neonatal care recorded. Employers have to keep them, and they set the weeks of
             leave and pay (one per 7 full days in care, up to 12) and, if they don&apos;t get maternity
             or paternity pay, which week their pay comes from.
@@ -393,7 +393,7 @@ export function NeonatalSummary({
               aria-label="First full day in neonatal care"
               value={firstDay}
               onChange={(e) => setFirstDay(e.target.value)}
-              className="rounded border border-gray-300 bg-white px-2 py-1 text-xs"
+              className="rounded border border-line bg-paper px-2 py-1 text-xs"
             />
             <span>to</span>
             <input
@@ -401,23 +401,23 @@ export function NeonatalSummary({
               aria-label="Last full day in neonatal care (empty if still there)"
               value={lastDay}
               onChange={(e) => setLastDay(e.target.value)}
-              className="rounded border border-gray-300 bg-white px-2 py-1 text-xs"
+              className="rounded border border-line bg-paper px-2 py-1 text-xs"
             />
             <button
               type="button"
               disabled={!firstDay || saving}
               onClick={saveLastDay}
-              className="rounded border border-purple-200 bg-white px-2 py-1 text-xs font-medium text-purple-700 hover:bg-purple-50 disabled:opacity-50"
+              className="rounded border border-leave/25 bg-paper px-2 py-1 text-xs font-medium text-leave hover:bg-leave-wash disabled:opacity-50"
             >
               {saving ? "Saving…" : "Add days in care"}
             </button>
           </div>
-          <p className="text-gray-500">First and last full days. Leave the last empty if the baby is still in care.</p>
-          {error && <p className="text-red-700">{error}</p>}
+          <p className="text-stone">First and last full days. Leave the last empty if the baby is still in care.</p>
+          {error && <p className="text-short">{error}</p>}
         </div>
       ) : (
       <>
-      <p className={n.weeklyRate === null ? "text-amber-700" : undefined}>
+      <p className={n.weeklyRate === null ? "text-rest" : undefined}>
         {n.weeklyRate === null ? `No neonatal care pay: ${n.basis}` : `${n.basis}.`}
       </p>
       <p>
@@ -425,7 +425,7 @@ export function NeonatalSummary({
         {n.stillInCare ? " so far" : ""}: {n.weeksEntitled} week{n.weeksEntitled === 1 ? "" : "s"} of leave and pay
         {n.weeksEntitled === 12 ? " (the most)" : ""}.
       </p>
-      {n.bookingProblem && <p className="text-amber-700">{n.bookingProblem} Change the booking to match.</p>}
+      {n.bookingProblem && <p className="text-rest">{n.bookingProblem} Change the booking to match.</p>}
       {n.stillInCare && (
         <div className="mt-1 flex flex-wrap items-center gap-2">
           <input
@@ -433,19 +433,19 @@ export function NeonatalSummary({
             aria-label="Last full day in neonatal care"
             value={lastDay}
             onChange={(e) => setLastDay(e.target.value)}
-            className="rounded border border-gray-300 bg-white px-2 py-1 text-xs"
+            className="rounded border border-line bg-paper px-2 py-1 text-xs"
           />
           <button
             type="button"
             disabled={!lastDay || saving}
             onClick={saveLastDay}
-            className="rounded border border-purple-200 bg-white px-2 py-1 text-xs font-medium text-purple-700 hover:bg-purple-50 disabled:opacity-50"
+            className="rounded border border-leave/25 bg-paper px-2 py-1 text-xs font-medium text-leave hover:bg-leave-wash disabled:opacity-50"
           >
             {saving ? "Saving…" : "Add last day in care"}
           </button>
         </div>
       )}
-      {error && <p className="text-red-700">{error}</p>}
+      {error && <p className="text-short">{error}</p>}
       </>
       )}
     </div>

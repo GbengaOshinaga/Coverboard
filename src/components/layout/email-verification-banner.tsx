@@ -29,7 +29,7 @@ export function EmailVerificationBanner({
         method: "POST",
       });
       if (res.ok) {
-        toast("Verification email sent — check your inbox.", "success");
+        toast("Verification email sent. Check your inbox.", "success");
       } else {
         const data = (await res.json().catch(() => ({}))) as {
           error?: string;
@@ -42,7 +42,7 @@ export function EmailVerificationBanner({
   }
 
   return (
-    <div className="border-b border-blue-200 bg-blue-50 px-4 py-2.5 text-sm text-blue-900">
+    <div className="border-b border-brand/25 bg-brand-wash px-4 py-2.5 text-sm text-brand-pressed">
       <div className="mx-auto flex max-w-7xl flex-wrap items-center gap-x-3 gap-y-1.5">
         <MailCheck className="h-4 w-4 shrink-0" />
         <span className="flex-1">
@@ -53,7 +53,7 @@ export function EmailVerificationBanner({
           type="button"
           onClick={resend}
           disabled={busy}
-          className="rounded-md border border-blue-300 bg-white px-3 py-1.5 text-xs font-medium text-blue-800 hover:bg-blue-100 disabled:opacity-50"
+          className="rounded-md border border-brand/25 bg-paper px-3 py-1.5 text-xs font-medium text-brand-pressed hover:bg-brand-wash disabled:opacity-50"
         >
           {busy ? "Sending…" : "Resend verification email"}
         </button>

@@ -112,16 +112,16 @@ export default function BillingPage() {
 
   if (loading) {
     return (
-      <div className="mx-auto max-w-2xl py-4">
-        <p className="text-sm text-gray-500">Loading billing…</p>
+      <div className="max-w-2xl">
+        <p className="text-sm text-stone">Loading billing…</p>
       </div>
     );
   }
 
   if (!summary) {
     return (
-      <div className="mx-auto max-w-2xl py-4">
-        <p className="text-sm text-red-700">Could not load billing information.</p>
+      <div className="max-w-2xl">
+        <p className="text-sm text-short">Could not load billing information.</p>
       </div>
     );
   }
@@ -163,24 +163,24 @@ export default function BillingPage() {
     : null;
 
   return (
-    <div className="mx-auto max-w-2xl space-y-6 py-4">
+    <div className="max-w-2xl space-y-6">
       <div className="flex items-center gap-3">
         <Link
           href="/settings"
-          className="rounded-md p-1.5 text-gray-400 hover:bg-gray-100 hover:text-gray-600"
+          className="rounded-md p-1.5 text-stone hover:bg-mist hover:text-slate"
         >
           <ArrowLeft size={18} />
         </Link>
         <div>
-          <h1 className="text-xl font-bold text-gray-900 sm:text-2xl">Billing</h1>
-          <p className="text-sm text-gray-500">
+          <h1 className="text-ink text-headline">Billing</h1>
+          <p className="text-sm text-stone">
             Manage your Coverboard subscription
           </p>
         </div>
       </div>
 
       {summary.cancelAtPeriodEnd && (
-        <div className="flex flex-col gap-3 rounded-md border border-amber-200 bg-amber-50 p-4 text-sm text-amber-900 sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex flex-col gap-3 rounded-md border border-rest/25 bg-rest-wash p-4 text-sm text-rest sm:flex-row sm:items-center sm:justify-between">
           <p>
             {summary.pendingDowngradeToFree ? (
               accessEndsLabel ? (
@@ -188,7 +188,7 @@ export default function BillingPage() {
                   You&rsquo;re moving to the <strong>Free</strong> tier on{" "}
                   <strong>{accessEndsLabel}</strong>. You keep paid features
                   until then.{" "}
-                  <span className="text-amber-900/70">
+                  <span className="text-rest/70">
                     Reactivate to stay on your current plan.
                   </span>
                 </>
@@ -215,7 +215,7 @@ export default function BillingPage() {
           </p>
           <Button
             size="sm"
-            className="shrink-0 bg-amber-800 hover:bg-amber-900"
+            className="shrink-0 bg-rest hover:bg-rest/90"
             onClick={handleReactivate}
             disabled={busy}
           >
@@ -234,11 +234,11 @@ export default function BillingPage() {
         </CardHeader>
         <CardContent className="space-y-3">
           <div className="flex items-center gap-2">
-            <span className="text-lg font-semibold text-gray-900">
+            <span className="text-lg font-semibold text-ink">
               {summary.planName ?? summary.plan}
             </span>
             {summary.planPriceGbp !== null && (
-              <span className="text-sm text-gray-500">
+              <span className="text-sm text-stone">
                 £{summary.planPriceGbp}/month
               </span>
             )}
@@ -246,10 +246,10 @@ export default function BillingPage() {
           </div>
 
           {status === "trialing" && trialEnd && (
-            <p className="text-sm text-gray-600">Trial ends on {trialEnd}</p>
+            <p className="text-sm text-slate">Trial ends on {trialEnd}</p>
           )}
           {status === "active" && periodEnd && (
-            <p className="text-sm text-gray-600">
+            <p className="text-sm text-slate">
               Next billing date: {periodEnd}
             </p>
           )}
@@ -257,29 +257,29 @@ export default function BillingPage() {
           {!summary.cardAdded && (
             <Link
               href="/settings/billing/add-payment"
-              className="inline-flex rounded-md bg-brand-600 px-4 py-2 text-sm font-medium text-white hover:bg-brand-700"
+              className="inline-flex rounded-md bg-brand px-5 py-3 text-sm font-semibold text-white hover:bg-brand-pressed"
             >
               Add payment details
             </Link>
           )}
 
           {summary.cardAdded && (
-            <div className="flex flex-wrap items-center justify-between gap-3 rounded-md border border-gray-100 bg-gray-50 px-3 py-2">
-              <p className="text-sm text-gray-700">
+            <div className="flex flex-wrap items-center justify-between gap-3 rounded-md border border-line bg-mist px-3 py-2">
+              <p className="text-sm text-slate">
                 {summary.paymentMethodLast4 ? (
                   <>
                     Card on file:{" "}
-                    <span className="font-medium capitalize text-gray-900">
+                    <span className="font-medium capitalize text-ink">
                       {summary.paymentMethodBrand ?? "Card"} •••• {summary.paymentMethodLast4}
                     </span>
                   </>
                 ) : (
-                  <span className="font-medium text-gray-900">Payment method on file</span>
+                  <span className="font-medium text-ink">Payment method on file</span>
                 )}
               </p>
               <Link
                 href="/settings/billing/add-payment?update=1"
-                className="text-sm font-medium text-brand-600 hover:text-brand-700"
+                className="text-sm font-medium text-brand hover:text-brand-pressed"
               >
                 Update card
               </Link>
@@ -299,14 +299,14 @@ export default function BillingPage() {
               <>
                 <Link
                   href="/settings/billing/change-plan"
-                  className="rounded-md border border-gray-200 px-4 py-2 text-sm font-medium text-gray-700 hover:bg-gray-50"
+                  className="rounded-md border border-line px-4 py-2 text-sm font-medium text-slate hover:bg-mist"
                 >
                   Change plan
                 </Link>
                 {status !== "canceled" && (
                   <button
                     onClick={() => setConfirming(true)}
-                    className="rounded-md border border-red-200 px-4 py-2 text-sm font-medium text-red-700 hover:bg-red-50"
+                    className="rounded-md border border-short/25 px-4 py-2 text-sm font-medium text-short hover:bg-short-wash"
                   >
                     Cancel subscription
                   </button>
@@ -333,18 +333,18 @@ export default function BillingPage() {
         </CardHeader>
         <CardContent>
           {summary.invoices.length === 0 ? (
-            <p className="text-sm text-gray-500">
+            <p className="text-sm text-stone">
               No invoices yet. Your first invoice will appear once the trial ends.
             </p>
           ) : (
-            <ul className="divide-y divide-gray-100">
+            <ul className="divide-y divide-line">
               {summary.invoices.map((inv) => (
                 <li key={inv.id} className="flex items-center justify-between py-2 text-sm">
                   <div>
-                    <p className="font-medium text-gray-900">
+                    <p className="font-medium text-ink">
                       {formatMoney(inv.amount, inv.currency)}
                     </p>
-                    <p className="text-xs text-gray-500">
+                    <p className="text-xs text-stone">
                       {FMT.format(new Date(inv.created * 1000))} · {inv.status}
                     </p>
                   </div>
@@ -353,7 +353,7 @@ export default function BillingPage() {
                       href={inv.pdf}
                       target="_blank"
                       rel="noreferrer"
-                      className="text-sm font-medium text-brand-600 hover:text-brand-700"
+                      className="text-sm font-medium text-brand hover:text-brand-pressed"
                     >
                       Download PDF
                     </a>
@@ -371,18 +371,18 @@ export default function BillingPage() {
         title="Cancel subscription"
         className="max-w-lg"
       >
-        <p className="text-sm text-gray-700">
-          Before you go — there are two ways to stop paying. Pick whichever
+        <p className="text-sm text-slate">
+          Before you go: there are two ways to stop paying. Pick whichever
           fits.
         </p>
 
         <div className="mt-4 space-y-3">
-          <div className="rounded-md border border-brand-200 bg-brand-50 p-4">
-            <p className="text-sm font-semibold text-brand-900">
+          <div className="rounded-md border border-brand/25 bg-brand-wash p-4">
+            <p className="text-sm font-semibold text-brand-pressed">
               Switch to the Free tier
             </p>
-            <p className="mt-1 text-xs text-brand-900/80">
-              Keep your account, your team, and your data — for free, up to 5
+            <p className="mt-1 text-xs text-brand-pressed/80">
+              Keep your account, your team, and your data for free, up to 5
               employees. You&rsquo;ll keep your current paid features until{" "}
               <strong>{periodEnd ?? "the end of this period"}</strong>, then
               automatically move to Free. No refund for time already paid;
@@ -398,11 +398,11 @@ export default function BillingPage() {
             </Button>
           </div>
 
-          <div className="rounded-md border border-red-200 bg-red-50 p-4">
-            <p className="text-sm font-semibold text-red-900">
+          <div className="rounded-md border border-short/25 bg-short-wash p-4">
+            <p className="text-sm font-semibold text-short">
               Cancel everything
             </p>
-            <p className="mt-1 text-xs text-red-900/80">
+            <p className="mt-1 text-xs text-short/80">
               Access ends on{" "}
               <strong>{periodEnd ?? "your current period end"}</strong>, then
               your account is locked. <strong>All your data is
@@ -413,7 +413,7 @@ export default function BillingPage() {
               onClick={handleCancel}
               disabled={busy}
               size="sm"
-              className="mt-3 bg-red-600 hover:bg-red-700"
+              className="mt-3 bg-short hover:bg-sick"
             >
               Cancel and delete
             </Button>
@@ -423,7 +423,7 @@ export default function BillingPage() {
         <div className="mt-4 flex justify-end">
           <button
             onClick={() => setConfirming(false)}
-            className="rounded-md border border-gray-200 px-4 py-2 text-sm font-medium text-gray-700 hover:bg-gray-50"
+            className="rounded-md border border-line px-4 py-2 text-sm font-medium text-slate hover:bg-mist"
           >
             Keep my plan
           </button>

@@ -86,29 +86,29 @@ export default async function GuidePage({
       />
 
       <nav className="text-sm">
-        <Link href="/guides" className="text-brand-600 hover:underline">
+        <Link href="/guides" className="text-brand-pressed hover:underline">
           &larr; All guides
         </Link>
       </nav>
 
-      <header className="space-y-3 border-b border-gray-200 pb-6">
-        <h1 className="text-3xl font-bold leading-tight text-gray-900">
+      <header className="space-y-3 border-b border-flax pb-6">
+        <h1 className="text-ink text-display-md">
           {guide.title}
         </h1>
-        <p className="text-base leading-relaxed text-gray-600">{guide.description}</p>
+        <p className="text-base leading-relaxed text-slate">{guide.description}</p>
       </header>
 
-      <div className="prose prose-gray dark:prose-invert max-w-none prose-headings:scroll-mt-24 prose-a:text-brand-600 prose-th:text-left">
+      <div className="prose prose-gray max-w-none prose-headings:scroll-mt-24 prose-a:text-brand-pressed prose-th:text-left">
         <ReactMarkdown remarkPlugins={[remarkGfm]}>{body}</ReactMarkdown>
       </div>
 
-      <aside className="mt-10 rounded-lg border border-brand-100 bg-brand-50 p-6">
-        <h2 className="text-lg font-semibold text-gray-900">
+      <aside className="mt-10 rounded-lg border border-brand/25 bg-brand-wash p-6">
+        <h2 className="text-lg font-semibold text-ink">
           Manage UK leave the easy way
         </h2>
-        <p className="mt-1 text-sm leading-relaxed text-gray-700">
+        <p className="mt-1 text-sm leading-relaxed text-slate">
           Coverboard handles statutory leave, holiday pay and bank holidays for UK
-          teams automatically — so the calculations in this guide just happen.
+          teams automatically, so the calculations in this guide just happen.
         </p>
         <StatutoryPayTrialButton className="mt-4" />
         <StatutoryPayTrialNote className="mt-2" />

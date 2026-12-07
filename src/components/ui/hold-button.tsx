@@ -1,9 +1,10 @@
 'use client';
 
 // Hold Button from React Bits (https://reactbits.dev, MIT + Commons Clause),
-// copied from the TS + Tailwind variant. Changed: Clay colours and radius as
-// defaults (ink text on the coral fill, for contrast), and a shorter 1.5s hold. Keep upstream edits small so it stays easy
-// to compare.
+// copied from the TS + Tailwind variant. Changed: the defaults follow the
+// destructive button in DESIGN.md (short red, 8px radius, no wave or glow), and
+// the hold is a shorter 1.5s. Keep upstream edits small so it stays easy to
+// compare.
 
 import React, { useEffect, useId, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 
@@ -93,19 +94,19 @@ const HoldButton: React.FC<HoldButtonProps> = ({
   doneLabel = 'Done',
   icon = null,
   doneIcon = null,
-  backgroundColor = '#1a3a3a',
-  fillColor = '#ff6b5a',
+  backgroundColor = '#B42318',
+  fillColor = '#7A1810',
   textColor = '#ffffff',
-  fillTextColor = '#0a0a0a',
+  fillTextColor = '#ffffff',
   size = 'md',
-  radius = 12,
+  radius = 8,
   fillDirection = 'right',
   holdTime = 1500,
   releaseTime = 200,
   pressScale = 0.97,
-  wave = true,
+  wave = false,
   waveAmplitude = 6,
-  glow = true,
+  glow = false,
   resetAfter = 1200,
   disabled = false,
   onHold,

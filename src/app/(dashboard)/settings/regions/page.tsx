@@ -59,7 +59,7 @@ function CoverDaysFields({
 }) {
   return (
     <fieldset className="space-y-2">
-      <legend className="block text-sm font-medium text-gray-700">
+      <legend className="block text-sm font-medium text-slate">
         Check cover on
       </legend>
       <label className={`flex items-center gap-2 text-sm ${usesShifts ? "opacity-50" : ""}`}>
@@ -68,7 +68,7 @@ function CoverDaysFields({
           disabled={usesShifts}
           checked={weekends}
           onChange={(e) => onWeekendsChange(e.target.checked)}
-          className="rounded border-gray-300 text-brand-600 focus:ring-brand-500"
+          className="rounded border-line text-brand focus:ring-brand"
         />
         Weekends
       </label>
@@ -77,11 +77,11 @@ function CoverDaysFields({
           type="checkbox"
           checked={bankHolidays}
           onChange={(e) => onBankHolidaysChange(e.target.checked)}
-          className="rounded border-gray-300 text-brand-600 focus:ring-brand-500"
+          className="rounded border-line text-brand focus:ring-brand"
         />
         Bank holidays
       </label>
-      <p className="text-xs text-gray-500">
+      <p className="text-xs text-stone">
         {usesShifts
           ? "This region uses shifts, so weekend minimums are set per shift. The bank holiday setting still applies."
           : "Untick for teams that don't work these days."}
@@ -114,8 +114,8 @@ function ColorPicker({
             onClick={() => onChange(c)}
             className={`h-7 w-7 rounded-full border-2 transition ${
               value.toLowerCase() === c.toLowerCase()
-                ? "border-gray-900 ring-2 ring-offset-1 ring-gray-300"
-                : "border-white shadow-sm"
+                ? "border-pebble ring-2 ring-offset-1 ring-line"
+                : "border-white shadow-quiet"
             }`}
             style={{ backgroundColor: c }}
             aria-label={`Use colour ${c}`}
@@ -127,9 +127,9 @@ function ColorPicker({
           type="color"
           value={HEX.test(value) ? value : "#3B82F6"}
           onChange={(e) => onChange(e.target.value.toUpperCase())}
-          className="h-8 w-10 cursor-pointer rounded border border-gray-300"
+          className="h-8 w-10 cursor-pointer rounded border border-line"
         />
-        <span className="font-mono text-xs text-gray-500">{value}</span>
+        <span className="font-mono text-xs text-stone">{value}</span>
       </div>
     </div>
   );
@@ -339,35 +339,35 @@ export default function RegionsSettingsPage() {
   }
 
   return (
-    <div className="mx-auto max-w-3xl space-y-6">
+    <div className="max-w-3xl space-y-6">
       <div>
         <Link
           href="/settings"
-          className="inline-flex items-center gap-1 text-sm text-gray-500 hover:text-gray-900"
+          className="inline-flex items-center gap-1 text-sm text-stone hover:text-ink"
         >
           <ArrowLeft className="h-4 w-4" />
           Back to settings
         </Link>
-        <h1 className="mt-2 text-xl font-bold text-gray-900 sm:text-2xl">
+        <h1 className="mt-2 text-ink text-headline">
           Locations
         </h1>
-        <p className="text-sm text-gray-500">
+        <p className="text-sm text-stone">
           Group team members by location and set minimum cover
           levels for each.
         </p>
       </div>
 
       {enabled === false ? (
-        <Card className="border-brand-100 bg-brand-50/40">
+        <Card className="border-brand/25 bg-brand-wash/40">
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
-              <MapPin className="h-5 w-5 text-brand-500" />
+              <MapPin className="h-5 w-5 text-brand" />
               Turn on locations &amp; cover
             </CardTitle>
             <CardDescription>
               Locations let you set a minimum cover level for each place you run
               and warn you before a leave request would leave one short-staffed. It&apos;s
-              switched off by default &mdash; enable it to get started.
+              switched off by default. Turn it on to get started.
             </CardDescription>
           </CardHeader>
           <CardContent>
@@ -376,7 +376,7 @@ export default function RegionsSettingsPage() {
                 {enabling ? "Enabling…" : "Enable locations"}
               </Button>
             ) : (
-              <p className="text-sm text-gray-500">
+              <p className="text-sm text-stone">
                 Ask an admin to enable locations in Settings.
               </p>
             )}
@@ -410,7 +410,7 @@ export default function RegionsSettingsPage() {
               {Array.from({ length: 3 }).map((_, i) => (
                 <div
                   key={i}
-                  className="flex items-center justify-between rounded-lg border border-gray-100 p-3"
+                  className="flex items-center justify-between rounded-lg border border-line p-3"
                 >
                   <div className="flex items-center gap-3">
                     <Skeleton className="h-4 w-4 rounded-full" />
@@ -422,7 +422,7 @@ export default function RegionsSettingsPage() {
             </div>
           ) : regions.length === 0 ? (
             <div className="py-8 text-center">
-              <p className="text-sm text-gray-500">
+              <p className="text-sm text-stone">
                 No locations yet. Add your first location to start tracking cover
                 requirements.
               </p>
@@ -432,7 +432,7 @@ export default function RegionsSettingsPage() {
               {regions.map((r) => (
                 <div
                   key={r.id}
-                  className="flex flex-col gap-3 rounded-lg border border-gray-100 p-3 sm:flex-row sm:items-center sm:justify-between"
+                  className="flex flex-col gap-3 rounded-lg border border-line p-3 sm:flex-row sm:items-center sm:justify-between"
                 >
                   <div className="flex min-w-0 items-start gap-3">
                     <div
@@ -441,7 +441,7 @@ export default function RegionsSettingsPage() {
                     />
                     <div className="min-w-0">
                       <div className="flex items-center gap-2">
-                        <span className="text-sm font-medium text-gray-900">
+                        <span className="text-sm font-medium text-ink">
                           {r.name}
                         </span>
                         {!r.isActive && (
@@ -451,11 +451,11 @@ export default function RegionsSettingsPage() {
                         )}
                       </div>
                       {r.description && (
-                        <p className="mt-0.5 text-xs text-gray-500">
+                        <p className="mt-0.5 text-xs text-stone">
                           {r.description}
                         </p>
                       )}
-                      <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-gray-500">
+                      <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-stone">
                         <span className="inline-flex items-center gap-1">
                           <Users className="h-3 w-3" />
                           {r.memberCount} member
@@ -499,7 +499,7 @@ export default function RegionsSettingsPage() {
                         variant="outline"
                         onClick={() => setDeleting(r)}
                         title="Delete"
-                        className="text-red-600 hover:bg-red-50"
+                        className="text-short hover:bg-short-wash"
                       >
                         <Trash2 className="h-3.5 w-3.5" />
                       </Button>
@@ -561,7 +561,7 @@ export default function RegionsSettingsPage() {
             onBankHolidaysChange={setNewCoverBankHolidays}
           />
           <div className="space-y-1">
-            <label className="block text-sm font-medium text-gray-700">
+            <label className="block text-sm font-medium text-slate">
               Colour
             </label>
             <ColorPicker value={newColor} onChange={setNewColor} />
@@ -620,7 +620,7 @@ export default function RegionsSettingsPage() {
             usesShifts={(editing?.shiftCount ?? 0) > 0}
           />
           <div className="space-y-1">
-            <label className="block text-sm font-medium text-gray-700">
+            <label className="block text-sm font-medium text-slate">
               Colour
             </label>
             <ColorPicker value={editColor} onChange={setEditColor} />
@@ -630,7 +630,7 @@ export default function RegionsSettingsPage() {
               type="checkbox"
               checked={editIsActive}
               onChange={(e) => setEditIsActive(e.target.checked)}
-              className="rounded border-gray-300 text-brand-600 focus:ring-brand-500"
+              className="rounded border-line text-brand focus:ring-brand"
             />
             Active (uncheck to retire without deleting)
           </label>
@@ -656,19 +656,19 @@ export default function RegionsSettingsPage() {
       >
         {deleting && (
           <div className="space-y-4">
-            <div className="rounded-md border border-red-200 bg-red-50 p-3 text-sm text-red-900">
+            <div className="rounded-md border border-short/25 bg-short-wash p-3 text-sm text-short">
               <p className="font-medium">
                 Delete &ldquo;{deleting.name}&rdquo;?
               </p>
               {deleting.memberCount > 0 ? (
-                <p className="mt-1 text-red-800">
+                <p className="mt-1 text-short">
                   {deleting.memberCount} team member
                   {deleting.memberCount === 1 ? "" : "s"} assigned to this
                   location will become unassigned. Their location history will
                   record this change. This cannot be undone.
                 </p>
               ) : (
-                <p className="mt-1 text-red-800">
+                <p className="mt-1 text-short">
                   No members are assigned to this region. This cannot be undone.
                 </p>
               )}
@@ -678,7 +678,7 @@ export default function RegionsSettingsPage() {
                 type="button"
                 onClick={handleDelete}
                 disabled={deletingBusy}
-                className="bg-red-600 hover:bg-red-700 focus:ring-red-500"
+                className="bg-short hover:bg-sick focus:ring-short"
               >
                 {deletingBusy ? "Deleting..." : "Delete location"}
               </Button>

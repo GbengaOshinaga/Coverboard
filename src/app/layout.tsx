@@ -5,20 +5,19 @@ import { Providers } from "@/components/providers";
 import { CookieBanner } from "@/components/cookie-banner";
 import { PwaRegister } from "@/components/pwa-register";
 import { getAppBaseUrl } from "@/lib/app-url";
-import { ThemeScript } from "@/components/theme/theme-script";
 
 const inter = Inter({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
   title: {
-    default: "Coverboard — Staff Cover for Shift-Based Teams",
+    default: "Coverboard: Staff Cover for Shift-Based Teams",
     template: "%s | Coverboard",
   },
   description:
     "Know who's off, where you're short and who can cover. Leave, sickness and minimum staffing for UK shift-based teams, with statutory rules built in.",
   metadataBase: new URL(getAppBaseUrl()),
   openGraph: {
-    title: "Coverboard — Staff Cover for Shift-Based Teams",
+    title: "Coverboard: Staff Cover for Shift-Based Teams",
     description:
       "Know who's off, where you're short and who can cover. Leave, sickness and minimum staffing for UK shift-based teams, with statutory rules built in.",
     siteName: "Coverboard",
@@ -26,7 +25,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Coverboard — Staff Cover for Shift-Based Teams",
+    title: "Coverboard: Staff Cover for Shift-Based Teams",
     description:
       "Know who's off, where you're short and who can cover.",
   },
@@ -42,10 +41,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#fffaf0" },
-    { media: "(prefers-color-scheme: dark)", color: "#141310" },
-  ],
+  themeColor: "#0E7C74",
   width: "device-width",
   initialScale: 1,
 };
@@ -56,10 +52,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" suppressHydrationWarning>
-      <head>
-        <ThemeScript />
-      </head>
+    <html lang="en">
       <body className={inter.className} suppressHydrationWarning>
         <Providers>{children}</Providers>
         <CookieBanner />

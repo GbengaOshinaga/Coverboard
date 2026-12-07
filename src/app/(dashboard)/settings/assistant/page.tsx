@@ -44,12 +44,12 @@ function Toggle({
   onChange: (v: boolean) => void;
 }) {
   return (
-    <div className="flex items-start justify-between gap-4 rounded-md border border-gray-100 p-3">
+    <div className="flex items-start justify-between gap-4 rounded-md border border-line p-3">
       <div className="min-w-0 flex-1">
-        <label htmlFor={id} className="text-sm font-medium text-gray-900">
+        <label htmlFor={id} className="text-sm font-medium text-ink">
           {label}
         </label>
-        <p className="mt-1 text-xs text-gray-500">{description}</p>
+        <p className="mt-1 text-xs text-stone">{description}</p>
       </div>
       <input
         id={id}
@@ -57,7 +57,7 @@ function Toggle({
         checked={checked}
         disabled={disabled}
         onChange={(e) => onChange(e.target.checked)}
-        className="mt-0.5 h-4 w-4 shrink-0 rounded border-gray-300 text-brand-600 focus:ring-brand-500 disabled:opacity-50"
+        className="mt-0.5 h-4 w-4 shrink-0 rounded border-line text-brand focus:ring-brand disabled:opacity-50"
       />
     </div>
   );
@@ -162,8 +162,8 @@ export default function AssistantSettingsPage() {
 
   if (session && !isAdmin) {
     return (
-      <div className="mx-auto max-w-3xl">
-        <p className="text-sm text-gray-600">Only admins can change Ask Coverboard.</p>
+      <div className="max-w-3xl">
+        <p className="text-sm text-slate">Only admins can change Ask Coverboard.</p>
       </div>
     );
   }
@@ -175,13 +175,13 @@ export default function AssistantSettingsPage() {
   const previewMember = members.find((m) => m.id === previewId);
 
   return (
-    <div className="mx-auto max-w-3xl space-y-6">
+    <div className="max-w-3xl space-y-6">
       <div>
-        <Link href="/settings" className="mb-3 inline-flex items-center gap-1 text-sm text-gray-500 hover:text-gray-700">
+        <Link href="/settings" className="mb-3 inline-flex items-center gap-1 text-sm text-stone hover:text-slate">
           <ArrowLeft className="h-4 w-4" /> Settings
         </Link>
-        <h1 className="text-xl font-bold text-gray-900 sm:text-2xl">Ask Coverboard</h1>
-        <p className="text-sm text-gray-500">
+        <h1 className="text-ink text-headline">Ask Coverboard</h1>
+        <p className="text-sm text-stone">
           A leave assistant for your team in Coverboard and Slack. It answers from UK statutory rules, the policy sections below and each person&apos;s own leave record.
         </p>
       </div>
@@ -191,7 +191,7 @@ export default function AssistantSettingsPage() {
       ) : (
         <>
           {!settings.planIncluded && (
-            <div className="rounded-md border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-800">
+            <div className="rounded-md border border-rest/25 bg-rest-wash px-4 py-3 text-sm text-rest">
               Ask Coverboard isn&apos;t included in your plan.{" "}
               <Link href="/settings/billing/change-plan" className="font-medium underline hover:no-underline">
                 See plans
@@ -199,7 +199,7 @@ export default function AssistantSettingsPage() {
             </div>
           )}
           {settings.mock && (
-            <div className="rounded-md bg-gray-100 px-4 py-3 text-sm text-gray-600">
+            <div className="rounded-md bg-mist px-4 py-3 text-sm text-slate">
               Example answers are on (ASSISTANT_MOCK). The AI isn&apos;t connected yet.
             </div>
           )}
@@ -253,22 +253,22 @@ export default function AssistantSettingsPage() {
             </CardHeader>
             <CardContent>
               {sections.length === 0 ? (
-                <p className="text-sm text-gray-500">
+                <p className="text-sm text-stone">
                   No sections yet. Without them it can only answer from UK statutory rules and your Coverboard settings.
                 </p>
               ) : (
-                <ul className="divide-y divide-gray-100">
+                <ul className="divide-y divide-line">
                   {sections.map((s) => (
                     <li key={s.id} className="flex items-center gap-3 py-2.5">
-                      <code className="w-12 shrink-0 font-mono text-xs text-violet-700">§{s.number}</code>
+                      <code className="w-12 shrink-0 font-mono text-xs text-leave">§{s.number}</code>
                       <div className="min-w-0 flex-1">
-                        <p className="text-sm font-medium text-gray-900">{s.title}</p>
-                        <p className="truncate text-xs text-gray-500">{s.body}</p>
+                        <p className="text-sm font-medium text-ink">{s.title}</p>
+                        <p className="truncate text-xs text-stone">{s.body}</p>
                       </div>
                       <button
                         type="button"
                         onClick={() => setEditing(s)}
-                        className="rounded p-1.5 text-gray-400 hover:bg-gray-100 hover:text-gray-700"
+                        className="rounded p-1.5 text-stone hover:bg-mist hover:text-slate"
                         aria-label={`Edit section ${s.number}`}
                       >
                         <Pencil className="h-4 w-4" />
@@ -276,7 +276,7 @@ export default function AssistantSettingsPage() {
                       <button
                         type="button"
                         onClick={() => removeSection(s)}
-                        className="rounded p-1.5 text-gray-400 hover:bg-red-50 hover:text-red-600"
+                        className="rounded p-1.5 text-stone hover:bg-short-wash hover:text-short"
                         aria-label={`Remove section ${s.number}`}
                       >
                         <Trash2 className="h-4 w-4" />
@@ -297,19 +297,19 @@ export default function AssistantSettingsPage() {
             </CardHeader>
             <CardContent>
               {gaps.length === 0 ? (
-                <p className="text-sm text-gray-500">None yet.</p>
+                <p className="text-sm text-stone">None yet.</p>
               ) : (
                 <ul className="space-y-2">
                   {gaps.map((g) => (
-                    <li key={g.question} className="flex items-center gap-3 rounded-md bg-gray-50 px-3 py-2 text-sm">
-                      <span className="min-w-0 flex-1 text-gray-800">{g.question}</span>
-                      <span className="shrink-0 text-xs text-gray-500">
+                    <li key={g.question} className="flex items-center gap-3 rounded-md bg-mist px-3 py-2 text-sm">
+                      <span className="min-w-0 flex-1 text-slate">{g.question}</span>
+                      <span className="shrink-0 text-xs text-stone">
                         {g.count} {g.count === 1 ? "time" : "times"}
                       </span>
                       <button
                         type="button"
                         onClick={() => dismissGap(g)}
-                        className="rounded p-1 text-gray-400 hover:bg-gray-200 hover:text-gray-700"
+                        className="rounded p-1 text-stone hover:bg-sand hover:text-slate"
                         aria-label={`Dismiss: ${g.question}`}
                       >
                         <X className="h-4 w-4" />
@@ -345,7 +345,7 @@ export default function AssistantSettingsPage() {
                 >
                   Open preview
                 </Button>
-                <p className="text-xs text-gray-500">Preview questions count towards this month&apos;s total.</p>
+                <p className="text-xs text-stone">Preview questions count towards this month&apos;s total.</p>
               </CardContent>
             </Card>
 
@@ -356,20 +356,20 @@ export default function AssistantSettingsPage() {
               </CardHeader>
               <CardContent className="space-y-2">
                 <div
-                  className="h-2 overflow-hidden rounded-full bg-gray-100"
+                  className="h-2 overflow-hidden rounded-full bg-sand"
                   role="meter"
                   aria-valuemin={0}
                   aria-valuemax={settings.usage.limit}
                   aria-valuenow={settings.usage.used}
                   aria-label="Questions used this month"
                 >
-                  <div className={usagePct >= 90 ? "h-full bg-amber-500" : "h-full bg-brand-600"} style={{ width: `${usagePct}%` }} />
+                  <div className={usagePct >= 90 ? "h-full bg-rest" : "h-full bg-brand"} style={{ width: `${usagePct}%` }} />
                 </div>
                 <div className="flex justify-between text-sm tabular-nums">
-                  <span className="text-gray-900">
+                  <span className="text-ink">
                     {settings.usage.used} of {settings.usage.limit} questions
                   </span>
-                  <span className="text-gray-500">Resets {resets}</span>
+                  <span className="text-stone">Resets {resets}</span>
                 </div>
               </CardContent>
             </Card>
@@ -386,7 +386,7 @@ export default function AssistantSettingsPage() {
               saveSection();
             }}
           >
-            {formError && <div className="rounded-md bg-red-50 p-3 text-sm text-red-700">{formError}</div>}
+            {formError && <div className="rounded-md bg-short-wash p-3 text-sm text-short">{formError}</div>}
             <div className="grid grid-cols-[96px_1fr] gap-3">
               <Input
                 id="section-number"
@@ -406,7 +406,7 @@ export default function AssistantSettingsPage() {
               />
             </div>
             <div className="space-y-1">
-              <label htmlFor="section-body" className="block text-sm font-medium text-gray-700">
+              <label htmlFor="section-body" className="block text-sm font-medium text-slate">
                 Policy text
               </label>
               <textarea
@@ -415,10 +415,10 @@ export default function AssistantSettingsPage() {
                 value={editing.body ?? ""}
                 onChange={(e) => setEditing({ ...editing, body: e.target.value })}
                 placeholder="Up to 5 days of unused holiday can be carried into the next leave year, and must be taken by 31 March."
-                className="w-full rounded-md border border-gray-300 px-3 py-2 text-sm focus:border-brand-500 focus:outline-none focus:ring-1 focus:ring-brand-500"
+                className="w-full rounded-md border border-line px-3 py-2 text-sm focus:border-brand focus:outline-none focus:ring-1 focus:ring-brand"
                 required
               />
-              <p className="text-xs text-gray-500">Paste it as written in your handbook. Keep one topic per section.</p>
+              <p className="text-xs text-stone">Paste it as written in your handbook. Keep one topic per section.</p>
             </div>
             <div className="flex justify-end gap-2">
               <Button type="button" variant="outline" onClick={() => setEditing(null)}>

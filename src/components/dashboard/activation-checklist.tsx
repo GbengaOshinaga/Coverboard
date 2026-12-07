@@ -60,7 +60,7 @@ export function ActivationChecklist({ team, request, approve }: Props) {
     {
       done: approve,
       title: "Approve a request",
-      description: "Approve it — balances and the calendar update instantly.",
+      description: "Approve it. Balances and the calendar update instantly.",
       href: "/requests",
       cta: "Review requests",
     },
@@ -79,20 +79,20 @@ export function ActivationChecklist({ team, request, approve }: Props) {
   }
 
   return (
-    <Card className="border-brand-200 bg-brand-50/40">
+    <Card className="border-brand/25 bg-brand-wash/40">
       <CardContent className="py-5">
         <div className="flex items-start justify-between gap-4">
           <div>
-            <h2 className="text-base font-semibold text-gray-900">Get set up</h2>
-            <p className="text-sm text-gray-500">
-              {completed} of {steps.length} done — finish these to see Coverboard
+            <h2 className="text-base font-semibold text-ink">Get set up</h2>
+            <p className="text-sm text-stone">
+              {completed} of {steps.length} done. Finish these to see Coverboard
               in action.
             </p>
           </div>
           <button
             onClick={dismiss}
             aria-label="Dismiss checklist"
-            className="rounded-md p-2 text-gray-400 hover:bg-gray-100 hover:text-gray-600"
+            className="rounded-md p-2 text-stone hover:bg-mist hover:text-slate"
           >
             <X className="h-4 w-4" />
           </button>
@@ -105,32 +105,32 @@ export function ActivationChecklist({ team, request, approve }: Props) {
               <li key={s.title} className="flex items-start gap-3">
                 {s.done ? (
                   <CheckCircle2
-                    className="mt-0.5 h-5 w-5 shrink-0 text-brand-600"
+                    className="mt-0.5 h-5 w-5 shrink-0 text-brand"
                     aria-hidden
                   />
                 ) : (
                   <Circle
-                    className="mt-0.5 h-5 w-5 shrink-0 text-gray-300"
+                    className="mt-0.5 h-5 w-5 shrink-0 text-pebble"
                     aria-hidden
                   />
                 )}
                 <div className="min-w-0 flex-1">
                   <p
                     className={`text-sm font-medium ${
-                      s.done ? "text-gray-400 line-through" : "text-gray-900"
+                      s.done ? "text-stone line-through" : "text-ink"
                     }`}
                   >
                     {s.title}
                   </p>
                   {!s.done && (
-                    <p className="text-sm text-gray-500">{s.description}</p>
+                    <p className="text-sm text-stone">{s.description}</p>
                   )}
                 </div>
                 {!s.done &&
                   (isNext ? (
                     <Link
                       href={s.href}
-                      className="inline-flex shrink-0 items-center gap-1 rounded-lg bg-brand-600 px-3 py-1.5 text-sm font-semibold text-white transition-colors hover:bg-brand-700"
+                      className="inline-flex shrink-0 items-center gap-1 rounded-lg bg-brand px-3 py-1.5 text-sm font-semibold text-white transition-colors hover:bg-brand-pressed"
                     >
                       {s.cta}
                       <ArrowRight className="h-4 w-4" />
@@ -138,7 +138,7 @@ export function ActivationChecklist({ team, request, approve }: Props) {
                   ) : (
                     <Link
                       href={s.href}
-                      className="shrink-0 self-center text-sm font-medium text-brand-600 hover:text-brand-700"
+                      className="shrink-0 self-center text-sm font-medium text-brand hover:text-brand-pressed"
                     >
                       {s.cta}
                     </Link>

@@ -11,6 +11,7 @@ import {
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Activity, Lock } from "lucide-react";
+import { enumLabel } from "@/lib/utils";
 
 type ActivityEntry = {
   id: string;
@@ -136,10 +137,10 @@ export function ActivityLog({ memberId }: { memberId: string }) {
 
   if (blocked === "plan") {
     return (
-      <Card className="border-amber-200 bg-amber-50/40">
+      <Card className="border-rest/25 bg-rest-wash/40">
         <CardHeader>
           <CardTitle className="flex items-center gap-2 text-base">
-            <Lock className="h-4 w-4 text-amber-600" />
+            <Lock className="h-4 w-4 text-rest" />
             Pro plan required
           </CardTitle>
           <CardDescription>
@@ -151,7 +152,7 @@ export function ActivityLog({ memberId }: { memberId: string }) {
         <CardContent>
           <a
             href="/settings/billing/change-plan"
-            className="inline-flex rounded-md bg-brand-600 px-3 py-2 text-sm font-medium text-white hover:bg-brand-700"
+            className="inline-flex rounded-md bg-brand px-5 py-3 text-sm font-semibold text-white hover:bg-brand-pressed"
           >
             Upgrade to Pro
           </a>
@@ -163,7 +164,7 @@ export function ActivityLog({ memberId }: { memberId: string }) {
   if (blocked === "forbidden") {
     return (
       <Card>
-        <CardContent className="py-6 text-sm text-gray-500">
+        <CardContent className="py-6 text-sm text-stone">
           The activity log is available to admins only.
         </CardContent>
       </Card>
@@ -174,23 +175,23 @@ export function ActivityLog({ memberId }: { memberId: string }) {
     <Card>
       <CardHeader>
         <CardTitle className="flex items-center gap-2 text-base">
-          <Activity className="h-4 w-4 text-brand-500" />
+          <Activity className="h-4 w-4 text-brand" />
           Activity log
         </CardTitle>
         <CardDescription>
           Who looked at this profile, opened a sickness note, or changed a
-          leave request — most recent first.
+          leave request, most recent first.
         </CardDescription>
       </CardHeader>
       <CardContent>
         {loading ? (
-          <p className="py-4 text-center text-sm text-gray-400">Loading…</p>
+          <p className="py-4 text-center text-sm text-stone">Loading…</p>
         ) : logs.length === 0 ? (
-          <p className="py-4 text-center text-sm text-gray-400">
+          <p className="py-4 text-center text-sm text-stone">
             No activity recorded yet.
           </p>
         ) : (
-          <ul className="divide-y divide-gray-100">
+          <ul className="divide-y divide-line">
             {logs.map((log) => (
               <li key={log.id} className="py-3">
                 <div className="flex flex-wrap items-baseline gap-2">
@@ -200,16 +201,16 @@ export function ActivityLog({ memberId }: { memberId: string }) {
                   >
                     {actionLabel(log.action)}
                   </Badge>
-                  <span className="text-sm text-gray-700">
+                  <span className="text-sm text-slate">
                     {log.actorEmail ?? "System"}
                   </span>
                   {log.actorRole && (
-                    <span className="text-[10px] uppercase text-gray-400">
-                      {log.actorRole}
+                    <span className="text-xs text-stone">
+                      {enumLabel(log.actorRole)}
                     </span>
                   )}
                 </div>
-                <div className="mt-1 flex flex-wrap items-center gap-3 text-xs text-gray-500">
+                <div className="mt-1 flex flex-wrap items-center gap-3 text-xs text-stone">
                   <time dateTime={log.createdAt}>
                     {new Date(log.createdAt).toLocaleString("en-GB", {
                       dateStyle: "medium",
@@ -217,7 +218,7 @@ export function ActivityLog({ memberId }: { memberId: string }) {
                     })}
                   </time>
                   {log.ipAddress && (
-                    <span className="font-mono text-[10px] text-gray-400">
+                    <span className="font-mono text-xs text-stone">
                       {log.ipAddress}
                     </span>
                   )}

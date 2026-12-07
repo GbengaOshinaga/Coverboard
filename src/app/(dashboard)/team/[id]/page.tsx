@@ -29,7 +29,7 @@ import { Avatar } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
 import { Dialog } from "@/components/ui/dialog";
 import { useToast } from "@/components/ui/toast";
-import { COUNTRY_NAMES } from "@/lib/utils";
+import { COUNTRY_NAMES, enumLabel } from "@/lib/utils";
 import { formatEmploymentType } from "@/lib/employment-types";
 import { ActivityLog } from "@/components/team/activity-log";
 import { WorkPatternCard } from "@/components/team/work-pattern-card";
@@ -196,10 +196,10 @@ function AddWeekForm({
   }
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-4 border-t border-gray-100 pt-4">
-      <p className="text-sm font-medium text-gray-700">Add a week</p>
+    <form onSubmit={handleSubmit} className="space-y-4 border-t border-line pt-4">
+      <p className="text-sm font-medium text-slate">Add a week</p>
       {error && (
-        <div className="rounded-md bg-red-50 p-3 text-sm text-red-700">{error}</div>
+        <div className="rounded-md bg-short-wash p-3 text-sm text-short">{error}</div>
       )}
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
         <Input
@@ -238,15 +238,15 @@ function AddWeekForm({
           placeholder="37.5"
         />
         <div className="flex flex-col justify-end space-y-1">
-          <label className="block text-sm font-medium text-gray-700">
+          <label className="block text-sm font-medium text-slate">
             Zero pay week
           </label>
-          <label className="flex h-10 items-center gap-2 text-sm text-gray-700 cursor-pointer">
+          <label className="flex h-10 items-center gap-2 text-sm text-slate cursor-pointer">
             <input
               type="checkbox"
               checked={isZeroPayWeek}
               onChange={(e) => handleZeroToggle(e.target.checked)}
-              className="h-4 w-4 rounded border-gray-300 text-brand-600 focus:ring-brand-500"
+              className="h-4 w-4 rounded border-line text-brand focus:ring-brand"
             />
             Mark as zero pay
           </label>
@@ -339,8 +339,8 @@ function EarningsRow({
 
   if (editing) {
     return (
-      <tr className="bg-amber-50">
-        <td className="px-3 py-2 text-sm text-gray-700">{fmt(entry.weekStartDate)}</td>
+      <tr className="bg-rest-wash">
+        <td className="px-3 py-2 text-sm text-slate">{fmt(entry.weekStartDate)}</td>
         <td className="px-3 py-2">
           <input
             type="number"
@@ -349,7 +349,7 @@ function EarningsRow({
             value={gross}
             onChange={(e) => setGross(e.target.value)}
             disabled={zero}
-            className="w-28 rounded border border-gray-300 px-2 py-1 text-sm disabled:opacity-40"
+            className="w-28 rounded border border-line px-2 py-1 text-sm disabled:opacity-40"
           />
         </td>
         <td className="px-3 py-2">
@@ -361,7 +361,7 @@ function EarningsRow({
             value={hours}
             onChange={(e) => setHours(e.target.value)}
             disabled={zero}
-            className="w-20 rounded border border-gray-300 px-2 py-1 text-sm disabled:opacity-40"
+            className="w-20 rounded border border-line px-2 py-1 text-sm disabled:opacity-40"
           />
         </td>
         <td className="px-3 py-2">
@@ -369,7 +369,7 @@ function EarningsRow({
             type="checkbox"
             checked={zero}
             onChange={(e) => handleZero(e.target.checked)}
-            className="h-4 w-4 rounded border-gray-300"
+            className="h-4 w-4 rounded border-line"
           />
         </td>
         <td className="px-3 py-2">
@@ -377,14 +377,14 @@ function EarningsRow({
             <button
               onClick={handleSave}
               disabled={saving}
-              className="rounded p-1 text-emerald-600 hover:bg-emerald-50 disabled:opacity-40"
+              className="rounded p-1 text-available hover:bg-available-wash disabled:opacity-40"
               title="Save"
             >
               <Check className="h-4 w-4" />
             </button>
             <button
               onClick={() => setEditing(false)}
-              className="rounded p-1 text-gray-400 hover:bg-gray-100"
+              className="rounded p-1 text-stone hover:bg-mist"
               title="Cancel"
             >
               <X className="h-4 w-4" />
@@ -396,18 +396,18 @@ function EarningsRow({
   }
 
   return (
-    <tr className="border-b border-gray-50 hover:bg-gray-50">
-      <td className="px-3 py-2 text-sm text-gray-900">{fmt(entry.weekStartDate)}</td>
-      <td className="px-3 py-2 text-sm text-gray-900">
+    <tr className="border-b border-line hover:bg-mist">
+      <td className="px-3 py-2 text-sm text-ink">{fmt(entry.weekStartDate)}</td>
+      <td className="px-3 py-2 text-sm text-ink">
         {entry.isZeroPayWeek ? (
-          <span className="text-gray-400">—</span>
+          <span className="text-stone">—</span>
         ) : (
           fmtMoney(entry.grossEarnings)
         )}
       </td>
-      <td className="px-3 py-2 text-sm text-gray-900">
+      <td className="px-3 py-2 text-sm text-ink">
         {entry.isZeroPayWeek ? (
-          <span className="text-gray-400">—</span>
+          <span className="text-stone">—</span>
         ) : (
           Number(entry.hoursWorked).toFixed(1)
         )}
@@ -416,14 +416,14 @@ function EarningsRow({
         {entry.isZeroPayWeek ? (
           <Badge variant="warning">Zero pay</Badge>
         ) : (
-          <span className="text-sm text-gray-400">No</span>
+          <span className="text-sm text-stone">No</span>
         )}
       </td>
       <td className="px-3 py-2">
         <div className="flex items-center gap-1">
           <button
             onClick={() => setEditing(true)}
-            className="rounded p-1 text-gray-400 hover:bg-gray-100 hover:text-gray-600"
+            className="rounded p-1 text-stone hover:bg-mist hover:text-slate"
             title="Edit"
           >
             <Pencil className="h-3.5 w-3.5" />
@@ -431,7 +431,7 @@ function EarningsRow({
           <button
             onClick={handleDelete}
             disabled={deleting}
-            className="rounded p-1 text-red-400 hover:bg-red-50 hover:text-red-600 disabled:opacity-40"
+            className="rounded p-1 text-short hover:bg-short-wash hover:text-short disabled:opacity-40"
             title="Delete"
           >
             <Trash2 className="h-3.5 w-3.5" />
@@ -543,14 +543,14 @@ function CsvImport({
             onChange={handleFileChange}
             className="sr-only"
           />
-          <span className="inline-flex h-8 items-center gap-1.5 rounded-md border border-gray-300 bg-white px-3 text-sm font-medium text-gray-700 hover:bg-gray-50 transition-colors">
+          <span className="inline-flex h-8 items-center gap-1.5 rounded-md border border-line bg-paper px-3 text-sm font-medium text-slate hover:bg-mist transition-colors">
             <Upload className="h-3.5 w-3.5" />
             Import from CSV
           </span>
         </label>
         <button
           onClick={downloadTemplate}
-          className="inline-flex h-8 items-center gap-1.5 rounded-md px-3 text-sm font-medium text-brand-600 hover:text-brand-700 hover:bg-brand-50 transition-colors"
+          className="inline-flex h-8 items-center gap-1.5 rounded-md px-3 text-sm font-medium text-brand hover:text-brand-pressed hover:bg-brand-wash transition-colors"
         >
           <Download className="h-3.5 w-3.5" />
           Download CSV template
@@ -565,20 +565,20 @@ function CsvImport({
       >
         <div className="space-y-4">
           <div className="flex items-center gap-3 text-sm">
-            <span className="rounded-full bg-emerald-100 px-2.5 py-0.5 text-emerald-800 font-medium">
+            <span className="rounded-full bg-available-wash px-2.5 py-0.5 text-available font-medium">
               {previewRows.length} row{previewRows.length !== 1 ? "s" : ""} ready to import
             </span>
             {previewErrors.length > 0 && (
-              <span className="rounded-full bg-red-100 px-2.5 py-0.5 text-red-800 font-medium">
+              <span className="rounded-full bg-short-wash px-2.5 py-0.5 text-short font-medium">
                 {previewErrors.length} row{previewErrors.length !== 1 ? "s" : ""} with errors
               </span>
             )}
           </div>
 
           {previewErrors.length > 0 && (
-            <div className="max-h-48 overflow-y-auto rounded-md border border-red-200 bg-red-50 p-3 space-y-1">
+            <div className="max-h-48 overflow-y-auto rounded-md border border-short/25 bg-short-wash p-3 space-y-1">
               {previewErrors.map((err, i) => (
-                <p key={i} className="text-xs text-red-800">
+                <p key={i} className="text-xs text-short">
                   <span className="font-medium">Row {err.rowIndex}:</span> {err.error}
                 </p>
               ))}
@@ -588,8 +588,8 @@ function CsvImport({
           {previewRows.length > 0 && (
             <div className="max-h-64 overflow-y-auto">
               <table className="w-full text-xs">
-                <thead className="sticky top-0 bg-white">
-                  <tr className="border-b border-gray-200 text-left text-gray-500">
+                <thead className="sticky top-0 bg-paper">
+                  <tr className="border-b border-line text-left text-stone">
                     <th className="py-2 pr-3">Week starting</th>
                     <th className="py-2 pr-3">Gross earnings</th>
                     <th className="py-2 pr-3">Hours worked</th>
@@ -598,15 +598,15 @@ function CsvImport({
                 </thead>
                 <tbody>
                   {previewRows.map((row, i) => (
-                    <tr key={i} className="border-b border-gray-50">
-                      <td className="py-1.5 pr-3 text-gray-900">{fmt(row.weekStartDate)}</td>
-                      <td className="py-1.5 pr-3 text-gray-900">
+                    <tr key={i} className="border-b border-line">
+                      <td className="py-1.5 pr-3 text-ink">{fmt(row.weekStartDate)}</td>
+                      <td className="py-1.5 pr-3 text-ink">
                         {row.isZeroPayWeek ? "—" : fmtMoney(row.grossEarnings)}
                       </td>
-                      <td className="py-1.5 pr-3 text-gray-900">
+                      <td className="py-1.5 pr-3 text-ink">
                         {row.isZeroPayWeek ? "—" : row.hoursWorked.toFixed(1)}
                       </td>
-                      <td className="py-1.5 text-gray-900">
+                      <td className="py-1.5 text-ink">
                         {row.isZeroPayWeek ? "Yes" : "No"}
                       </td>
                     </tr>
@@ -616,7 +616,7 @@ function CsvImport({
             </div>
           )}
 
-          <div className="flex justify-end gap-2 border-t border-gray-100 pt-3">
+          <div className="flex justify-end gap-2 border-t border-line pt-3">
             <Button variant="outline" size="sm" onClick={() => setShowPreview(false)}>
               Cancel
             </Button>
@@ -727,10 +727,10 @@ export default function EmployeeProfilePage({
 
   if (loading) {
     return (
-      <div className="mx-auto max-w-4xl space-y-4 py-4">
-        <div className="h-8 w-32 animate-pulse rounded bg-gray-200" />
-        <div className="h-32 animate-pulse rounded-lg bg-gray-100" />
-        <div className="h-96 animate-pulse rounded-lg bg-gray-100" />
+      <div className="max-w-4xl space-y-4">
+        <div className="h-8 w-32 animate-pulse rounded bg-sand" />
+        <div className="h-32 animate-pulse rounded-lg bg-mist" />
+        <div className="h-96 animate-pulse rounded-lg bg-mist" />
       </div>
     );
   }
@@ -738,8 +738,8 @@ export default function EmployeeProfilePage({
   if (!member) {
     return (
       <div className="mx-auto max-w-4xl py-12 text-center">
-        <p className="text-gray-500">Employee not found.</p>
-        <Link href="/team" className="mt-4 inline-block text-sm text-brand-600 hover:underline">
+        <p className="text-stone">Employee not found.</p>
+        <Link href="/team" className="mt-4 inline-block text-sm text-brand hover:underline">
           ← Back to team
         </Link>
       </div>
@@ -747,18 +747,18 @@ export default function EmployeeProfilePage({
   }
 
   return (
-    <div className="mx-auto max-w-4xl space-y-6">
+    <div className="max-w-4xl space-y-6">
       {/* Header */}
       <div className="flex items-center gap-3">
         <Link
           href="/team"
-          className="rounded-md p-1.5 text-gray-400 hover:bg-gray-100 hover:text-gray-600 transition-colors"
+          className="rounded-md p-1.5 text-stone hover:bg-mist hover:text-slate transition-colors"
         >
           <ArrowLeft size={18} />
         </Link>
         <div>
-          <h1 className="text-xl font-bold text-gray-900 sm:text-2xl">{member.name}</h1>
-          <p className="text-sm text-gray-500">{member.email}</p>
+          <h1 className="text-ink text-headline">{member.name}</h1>
+          <p className="text-sm text-stone">{member.email}</p>
         </div>
       </div>
 
@@ -767,7 +767,7 @@ export default function EmployeeProfilePage({
         <div
           role="tablist"
           aria-label="Employee profile sections"
-          className="flex gap-1 border-b border-gray-200"
+          className="flex gap-1 border-b border-line"
         >
           {(
             [
@@ -784,8 +784,8 @@ export default function EmployeeProfilePage({
                 onClick={() => setActiveTab(tab.id)}
                 className={`px-3 py-2 text-sm font-medium transition-colors ${
                   active
-                    ? "border-b-2 border-brand-600 text-brand-700"
-                    : "border-b-2 border-transparent text-gray-500 hover:text-gray-700"
+                    ? "border-b-2 border-brand text-brand-pressed"
+                    : "border-b-2 border-transparent text-stone hover:text-slate"
                 }`}
               >
                 {tab.label}
@@ -808,9 +808,9 @@ export default function EmployeeProfilePage({
             <div className="flex-1 min-w-0">
               <div className="flex flex-wrap items-center gap-2">
                 <Badge variant={member.role === "ADMIN" ? "default" : "outline"}>
-                  {member.role}
+                  {enumLabel(member.role)}
                 </Badge>
-                <Badge variant="outline">{member.memberType}</Badge>
+                <Badge variant="outline">{enumLabel(member.memberType)}</Badge>
                 {member.isActive === false && (
                   <Badge variant="warning">
                     Left
@@ -834,7 +834,7 @@ export default function EmployeeProfilePage({
                   <Badge variant="outline">{member.department}</Badge>
                 )}
               </div>
-              <p className="mt-1 text-sm text-gray-500">
+              <p className="mt-1 text-sm text-stone">
                 {formatEmploymentType(member.employmentType)} ·{" "}
                 {member.fte ? fteLabel(member.fte) : `FTE ${member.fteRatio}`}
                 <TermHint term="fte" className="mx-0.5" /> ·{" "}
@@ -842,7 +842,7 @@ export default function EmployeeProfilePage({
                 {member.daysFromPattern ? " (from working pattern)" : ""}
               </p>
               {member.bradfordScore > 0 && (
-                <p className="mt-1 text-xs text-gray-400">
+                <p className="mt-1 text-xs text-stone">
                   Bradford Factor: {member.bradfordScore.toFixed(0)}
                 </p>
               )}
@@ -864,7 +864,7 @@ export default function EmployeeProfilePage({
                 <a
                   href={`/api/team-members/${memberId}/export`}
                   download
-                  className="inline-flex h-8 items-center gap-1.5 rounded-md border border-gray-300 bg-white px-3 text-sm font-medium text-gray-700 hover:bg-gray-50 transition-colors"
+                  className="inline-flex h-8 items-center gap-1.5 rounded-md border border-line bg-paper px-3 text-sm font-medium text-slate hover:bg-mist transition-colors"
                   title="Subject Access Request (GDPR): download all data held about this employee"
                 >
                   <Download className="h-3.5 w-3.5" />
@@ -931,7 +931,7 @@ export default function EmployeeProfilePage({
                     variant="outline"
                     size="sm"
                     onClick={() => setShowRemoveMember(true)}
-                    className="inline-flex h-8 items-center gap-1.5 border-red-200 text-red-700 hover:bg-red-50"
+                    className="inline-flex h-8 items-center gap-1.5 border-short/25 text-short hover:bg-short-wash"
                   >
                     <Trash2 className="h-3.5 w-3.5" />
                     Mark as left
@@ -949,11 +949,11 @@ export default function EmployeeProfilePage({
         }}
         title="Resend invite email?"
       >
-        <p className="text-sm text-gray-700">
+        <p className="text-sm text-slate">
           We will email <strong>{member.email}</strong> the same welcome message as a new invite,
           with a <strong>new temporary password</strong>. Their previous password will stop working.
         </p>
-        <p className="mt-2 text-xs text-gray-500">
+        <p className="mt-2 text-xs text-stone">
           Use this if they did not receive the first email or cannot log in. You can resend a limited
           number of times per hour.
         </p>
@@ -1010,9 +1010,9 @@ export default function EmployeeProfilePage({
           value={lastDay}
           onChange={(e) => setLastDay(e.target.value)}
         />
-        {leavingPreviewError && <p className="mt-2 text-sm text-red-700">{leavingPreviewError}</p>}
+        {leavingPreviewError && <p className="mt-2 text-sm text-short">{leavingPreviewError}</p>}
         {leavingPreview?.inPast && (
-          <p className="mt-3 rounded-md border border-amber-200 bg-amber-50 px-3 py-2 text-sm text-amber-900">
+          <p className="mt-3 rounded-md border border-rest/25 bg-rest-wash px-3 py-2 text-sm text-rest">
             This date is in the past, so {member.name} becomes former staff as soon as you save:
             they can&apos;t sign in and leave from {new Date(`${lastDay}T00:00:00Z`).toLocaleDateString("en-GB", { timeZone: "UTC" })}{" "}
             onwards is treated as after they left.
@@ -1022,8 +1022,8 @@ export default function EmployeeProfilePage({
           (leavingPreview.leaveCancelled.length > 0 ||
             leavingPreview.leaveCutShort.length > 0 ||
             leavingPreview.coverWithdrawn > 0) && (
-            <div className="mt-3 rounded-md border border-gray-200 bg-gray-50 px-3 py-2 text-xs text-gray-700">
-              <p className="font-medium text-gray-900">This will also:</p>
+            <div className="mt-3 rounded-md border border-line bg-mist px-3 py-2 text-xs text-slate">
+              <p className="font-medium text-ink">This will also:</p>
               <ul className="mt-1 list-disc space-y-0.5 pl-4">
                 {leavingPreview.leaveCancelled.map((r) => (
                   <li key={`c${r.startDate}`}>
@@ -1047,7 +1047,7 @@ export default function EmployeeProfilePage({
             </div>
           )}
         {leavingPreview?.ssp1 && (
-          <p className="mt-3 rounded-md border border-amber-200 bg-amber-50 px-3 py-2 text-sm text-amber-900">
+          <p className="mt-3 rounded-md border border-rest/25 bg-rest-wash px-3 py-2 text-sm text-rest">
             {member.name} is off sick past this date. {ssp1Summary(leavingPreview.ssp1)} Tick &ldquo;
             {leavingPreview.ssp1.reason}&rdquo;{" "}
             <a href={SSP1_FORM_URL} target="_blank" rel="noopener noreferrer" className="font-medium underline">
@@ -1055,7 +1055,7 @@ export default function EmployeeProfilePage({
             </a>
           </p>
         )}
-        <p className="mt-3 text-sm text-gray-700">
+        <p className="mt-3 text-sm text-slate">
           {lastDay > new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/London" }).format(new Date()) ? (
             <>
               <strong>{member.name}</strong> stays on the team until then, and is marked as left
@@ -1070,7 +1070,7 @@ export default function EmployeeProfilePage({
             </>
           )}
         </p>
-        <p className="mt-2 text-xs text-gray-600">
+        <p className="mt-2 text-xs text-slate">
           Their records are kept: the law requires holiday and holiday pay records for 6 years.
           They&apos;re removed automatically 6 years after leaving (right-to-work checks after 2).
           If they come back, mark them as rejoined.
@@ -1159,7 +1159,7 @@ export default function EmployeeProfilePage({
       <Card id="earnings-history">
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
-            <Banknote className="h-5 w-5 text-brand-600" />
+            <Banknote className="h-5 w-5 text-brand" />
             Holiday pay earnings history
           </CardTitle>
           <CardDescription>
@@ -1178,19 +1178,19 @@ export default function EmployeeProfilePage({
 
           {/* Summary stats */}
           {stats && stats.weeksOnRecord > 0 && (
-            <div className="flex flex-wrap gap-4 rounded-md border border-gray-100 bg-gray-50 px-4 py-3 text-sm">
+            <div className="flex flex-wrap gap-4 rounded-md border border-line bg-mist px-4 py-3 text-sm">
               <div>
-                <span className="text-gray-500">Weeks on record: </span>
-                <span className="font-medium text-gray-900">{stats.weeksOnRecord}</span>
+                <span className="text-stone">Weeks on record: </span>
+                <span className="font-medium text-ink">{stats.weeksOnRecord}</span>
                 {stats.paidWeeksCount < stats.weeksOnRecord && (
-                  <span className="ml-1 text-gray-400">
+                  <span className="ml-1 text-stone">
                     ({stats.paidWeeksCount} paid)
                   </span>
                 )}
               </div>
               <div>
-                <span className="text-gray-500">Current average daily rate: </span>
-                <span className="font-semibold text-gray-900">
+                <span className="text-stone">Current average daily rate: </span>
+                <span className="font-semibold text-ink">
                   {stats.averageDailyRate !== null
                     ? fmtMoney(stats.averageDailyRate)
                     : "—"}
@@ -1201,20 +1201,20 @@ export default function EmployeeProfilePage({
 
           {/* Table or empty state */}
           {!stats || stats.weeksOnRecord === 0 ? (
-            <div className="rounded-md border border-dashed border-amber-300 bg-amber-50 py-8 text-center">
-              <AlertTriangle className="mx-auto mb-2 h-6 w-6 text-amber-500" />
-              <p className="text-sm font-medium text-amber-900">No earnings history yet</p>
-              <p className="mt-1 text-xs text-amber-700">
+            <div className="rounded-md border border-dashed border-rest/25 bg-rest-wash py-8 text-center">
+              <AlertTriangle className="mx-auto mb-2 h-6 w-6 text-rest" />
+              <p className="text-sm font-medium text-rest">No earnings history yet</p>
+              <p className="mt-1 text-xs text-rest">
                 {member.employmentType === "ZERO_HOURS"
                   ? "Zero-hours holiday pay must use the 52-week earnings average. Add weekly earnings before calculating holiday pay."
                   : "Add weekly earnings below to enable legally compliant holiday pay calculations."}
               </p>
             </div>
           ) : (
-            <div className="overflow-x-auto rounded-md border border-gray-100">
+            <div className="overflow-x-auto rounded-md border border-line">
               <table className="w-full text-sm">
                 <thead>
-                  <tr className="border-b border-gray-100 bg-gray-50 text-left text-xs font-medium text-gray-500">
+                  <tr className="border-b border-line bg-mist text-left text-xs font-medium text-stone">
                     <th className="px-3 py-2">Week starting</th>
                     <th className="px-3 py-2">Gross earnings</th>
                     <th className="px-3 py-2">Hours worked</th>
@@ -1240,19 +1240,19 @@ export default function EmployeeProfilePage({
                           onDeleted={(s) => setStats(s)}
                         />
                       ) : (
-                        <tr key={entry.id} className="border-b border-gray-50">
-                          <td className="px-3 py-2 text-gray-900">{fmt(entry.weekStartDate)}</td>
-                          <td className="px-3 py-2 text-gray-900">
+                        <tr key={entry.id} className="border-b border-line">
+                          <td className="px-3 py-2 text-ink">{fmt(entry.weekStartDate)}</td>
+                          <td className="px-3 py-2 text-ink">
                             {entry.isZeroPayWeek ? "—" : fmtMoney(entry.grossEarnings)}
                           </td>
-                          <td className="px-3 py-2 text-gray-900">
+                          <td className="px-3 py-2 text-ink">
                             {entry.isZeroPayWeek ? "—" : Number(entry.hoursWorked).toFixed(1)}
                           </td>
                           <td className="px-3 py-2">
                             {entry.isZeroPayWeek ? (
                               <Badge variant="warning">Zero pay</Badge>
                             ) : (
-                              <span className="text-gray-400">No</span>
+                              <span className="text-stone">No</span>
                             )}
                           </td>
                         </tr>

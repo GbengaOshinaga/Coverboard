@@ -50,9 +50,9 @@ const WEEK_FMT = new Intl.DateTimeFormat("en-GB", {
 });
 
 function weekColor(daysBelow: number): string {
-  if (daysBelow === 0) return "#10b981"; // emerald — clean
-  if (daysBelow <= 2) return "#f59e0b"; // amber — touch under
-  return "#dc2626"; // red — sustained under-cover
+  if (daysBelow === 0) return "#1B7A33"; // available
+  if (daysBelow <= 2) return "#8A5A10"; // caution: a touch under
+  return "#B42318"; // short: sustained
 }
 
 function CoverageStrip({ weeks }: { weeks: ReadonlyArray<WeekStat> }) {
@@ -78,7 +78,7 @@ function CoverageStrip({ weeks }: { weeks: ReadonlyArray<WeekStat> }) {
           rx={2}
           fill={weekColor(w.daysBelowCover)}
         >
-          <title>{`${WEEK_FMT.format(new Date(w.weekStart))} — ${w.daysBelowCover} day${w.daysBelowCover === 1 ? "" : "s"} below cover (min observed ${w.minCoverageObserved})`}</title>
+          <title>{`${WEEK_FMT.format(new Date(w.weekStart))}: ${w.daysBelowCover} day${w.daysBelowCover === 1 ? "" : "s"} below cover (min observed ${w.minCoverageObserved})`}</title>
         </rect>
       ))}
     </svg>
@@ -125,8 +125,8 @@ export function RegionalCoverSection() {
     <Card>
       <CardHeader>
         <CardTitle className="flex items-center gap-2 text-base">
-          <Building2 className="h-4 w-4 text-brand-600" />
-          Cover by location — last 13 weeks
+          <Building2 className="h-4 w-4 text-brand" />
+          Cover by location, last 13 weeks
           <TermHint term="coverByLocation" />
         </CardTitle>
         <CardDescription>
@@ -135,25 +135,25 @@ export function RegionalCoverSection() {
         </CardDescription>
       </CardHeader>
       <CardContent>
-        {loading && <p className="text-sm text-gray-500">Loading…</p>}
-        {error && <p className="text-sm text-red-700">{error}</p>}
+        {loading && <p className="text-sm text-stone">Loading…</p>}
+        {error && <p className="text-sm text-short">{error}</p>}
         {!loading && !error && data && !data.regionsEnabled && (
-          <p className="text-sm text-gray-500">
+          <p className="text-sm text-stone">
             Locations aren&rsquo;t enabled for this organisation. Turn them on
             in <strong>Settings &rarr; Optional features</strong>{" "}
             to start tracking cover by location.
           </p>
         )}
         {!loading && !error && data?.regionsEnabled && data.regions.length === 0 && (
-          <p className="text-sm text-gray-500">
+          <p className="text-sm text-stone">
             No active locations with members yet. Create at least one location
             from the team page to track cover.
           </p>
         )}
         {!loading && !error && data?.regionsEnabled && data.regions.length > 0 && (
-          <div className="overflow-x-auto rounded-md border border-gray-100">
+          <div className="overflow-x-auto rounded-md border border-line">
             <table className="w-full text-sm">
-              <thead className="bg-gray-50 text-left text-xs uppercase tracking-wide text-gray-500">
+              <thead className="bg-mist text-left text-xs text-stone">
                 <tr>
                   <th className="px-3 py-2">Location</th>
                   <th className="px-3 py-2 text-right">Members</th>
@@ -169,18 +169,18 @@ export function RegionalCoverSection() {
                   return (
                     <tr
                       key={r.regionId}
-                      className="border-t border-gray-100 hover:bg-gray-50"
+                      className="border-t border-line hover:bg-mist"
                     >
-                      <td className="px-3 py-2 font-medium text-gray-900">
+                      <td className="px-3 py-2 font-medium text-ink">
                         {r.name}
                       </td>
-                      <td className="px-3 py-2 text-right text-gray-900">
+                      <td className="px-3 py-2 text-right text-ink">
                         {r.memberCount}
                       </td>
-                      <td className="px-3 py-2 text-right text-gray-900">
+                      <td className="px-3 py-2 text-right text-ink">
                         {r.minCover}
                       </td>
-                      <td className="px-3 py-2 text-right text-gray-900">
+                      <td className="px-3 py-2 text-right text-ink">
                         {r.totalDaysBelowCover}
                       </td>
                       <td className="px-3 py-2">

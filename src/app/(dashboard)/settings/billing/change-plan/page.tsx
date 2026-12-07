@@ -154,16 +154,16 @@ export default function ChangePlanPage() {
 
   if (loading) {
     return (
-      <div className="mx-auto max-w-4xl py-4">
-        <p className="text-sm text-gray-500">Loading plans…</p>
+      <div className="max-w-4xl">
+        <p className="text-sm text-stone">Loading plans…</p>
       </div>
     );
   }
 
   if (!summary) {
     return (
-      <div className="mx-auto max-w-4xl py-4">
-        <p className="text-sm text-red-700">Could not load billing information.</p>
+      <div className="max-w-4xl">
+        <p className="text-sm text-short">Could not load billing information.</p>
       </div>
     );
   }
@@ -178,24 +178,24 @@ export default function ChangePlanPage() {
       : false;
 
   return (
-    <div className="mx-auto max-w-4xl space-y-6 py-4">
+    <div className="max-w-4xl space-y-6">
       <div className="flex items-center gap-3">
         <Link
           href="/settings/billing"
-          className="rounded-md p-1.5 text-gray-400 hover:bg-gray-100 hover:text-gray-600"
+          className="rounded-md p-1.5 text-stone hover:bg-mist hover:text-slate"
         >
           <ArrowLeft size={18} />
         </Link>
         <div>
-          <h1 className="text-xl font-bold text-gray-900 sm:text-2xl">Change plan</h1>
-          <p className="text-sm text-gray-500">
+          <h1 className="text-ink text-headline">Change plan</h1>
+          <p className="text-sm text-stone">
             Switch tiers any time. Changes take effect immediately.
           </p>
         </div>
       </div>
 
       {blockingReason && (
-        <div className="rounded-md border border-amber-200 bg-amber-50 p-3 text-sm text-amber-900">
+        <div className="rounded-md border border-rest/25 bg-rest-wash p-3 text-sm text-rest">
           {blockingReason}{" "}
           {!summary.cardAdded && (
             <Link
@@ -222,7 +222,7 @@ export default function ChangePlanPage() {
           return (
             <Card
               key={plan.key}
-              className={`flex h-full flex-col ${isCurrent ? "border-brand-500" : ""}`}
+              className={`flex h-full flex-col ${isCurrent ? "border-brand" : ""}`}
             >
               <CardHeader>
                 <div className="flex items-center justify-between">
@@ -233,16 +233,16 @@ export default function ChangePlanPage() {
               </CardHeader>
               <CardContent className="flex flex-1 flex-col gap-4">
                 <div>
-                  <p className="text-2xl font-semibold text-gray-900">
+                  <p className="text-2xl font-semibold text-ink">
                     £{plan.priceGbp}
-                    <span className="text-sm font-normal text-gray-500">/month</span>
+                    <span className="text-sm font-normal text-stone">/month</span>
                   </p>
-                  <p className="text-xs text-gray-400">Excl. VAT where applicable</p>
+                  <p className="text-xs text-stone">Excl. VAT where applicable</p>
                 </div>
-                <ul className="min-h-0 flex-1 space-y-2 text-sm text-gray-700">
+                <ul className="min-h-0 flex-1 space-y-2 text-sm text-slate">
                   {plan.features.map((f) => (
                     <li key={f} className="flex gap-2">
-                      <Check size={16} className="mt-0.5 shrink-0 text-brand-600" />
+                      <Check size={16} className="mt-0.5 shrink-0 text-brand" />
                       <span>{f}</span>
                     </li>
                   ))}
@@ -265,7 +265,7 @@ export default function ChangePlanPage() {
         })}
       </div>
 
-      <p className="text-xs text-gray-500">
+      <p className="text-xs text-stone">
         {isFreePlan
           ? "You'll be asked for a card on the next step. Your first invoice is the prorated remainder of the current month; no trial."
           : "Plan changes are prorated. Any unused time on your current plan is credited toward the new plan on your next invoice."}
@@ -278,7 +278,7 @@ export default function ChangePlanPage() {
       >
         {pending && (
           <>
-            <p className="text-sm text-gray-700">
+            <p className="text-sm text-slate">
               You&apos;ll move to{" "}
               <strong>
                 {pending.name} (£{pending.priceGbp}/month)
@@ -286,13 +286,13 @@ export default function ChangePlanPage() {
               right away.
             </p>
             {isTrialing ? (
-              <p className="mt-3 text-sm text-gray-700">
+              <p className="mt-3 text-sm text-slate">
                 You&apos;re still on trial{trialEnd ? ` until ${trialEnd}` : ""}, so
                 you won&apos;t be charged until then. Your first invoice will reflect
                 the new plan.
               </p>
             ) : (
-              <p className="mt-3 text-sm text-gray-700">
+              <p className="mt-3 text-sm text-slate">
                 {isUpgrade
                   ? "You'll see a prorated charge for the rest of this billing period on your next invoice."
                   : "Unused time on your current plan will be credited toward your next invoice."}
@@ -303,7 +303,7 @@ export default function ChangePlanPage() {
               <button
                 onClick={() => setPendingPlan(null)}
                 disabled={busy}
-                className="rounded-md border border-gray-200 px-4 py-2 text-sm font-medium text-gray-700 hover:bg-gray-50"
+                className="rounded-md border border-line px-4 py-2 text-sm font-medium text-slate hover:bg-mist"
               >
                 Cancel
               </button>

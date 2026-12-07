@@ -55,17 +55,17 @@ export function CookieBanner() {
       ref={ref}
       role="dialog"
       aria-label="Cookie notice"
-      className="fixed inset-x-3 bottom-3 z-50 mx-auto flex max-w-3xl flex-col gap-3 rounded-lg border border-gray-200 bg-white p-4 shadow-xl sm:flex-row sm:items-center sm:justify-between sm:p-5"
+      className="fixed inset-x-3 bottom-3 z-50 mx-auto flex max-w-3xl flex-col gap-3 rounded-lg border border-line bg-paper p-4 shadow-raised sm:flex-row sm:items-center sm:justify-between sm:p-5"
     >
-      <div className="text-sm text-gray-700">
-        <p className="font-medium text-gray-900">We use cookies</p>
+      <div className="text-sm text-slate">
+        <p className="font-medium text-ink">We use cookies</p>
         <p className="mt-1 leading-relaxed">
           Essential cookies keep you signed in. With your permission we&rsquo;d
           also use analytics cookies to see which features get used. No
           advertising cookies.{" "}
           <Link
             href="/privacy#cookies"
-            className="font-medium text-brand-600 hover:underline"
+            className="font-medium text-brand hover:underline"
           >
             Read more
           </Link>
@@ -76,14 +76,14 @@ export function CookieBanner() {
         <button
           type="button"
           onClick={() => decide("rejected")}
-          className="rounded-md border border-gray-300 bg-white px-4 py-2 text-sm font-medium text-gray-700 hover:bg-gray-50"
+          className="rounded-md border border-line bg-paper px-4 py-2 text-sm font-medium text-slate hover:bg-mist"
         >
           Essential only
         </button>
         <button
           type="button"
           onClick={() => decide("granted")}
-          className="rounded-md bg-brand-600 px-4 py-2 text-sm font-medium text-white hover:bg-brand-700"
+          className="rounded-md bg-brand px-5 py-3 text-sm font-semibold text-white hover:bg-brand-pressed"
         >
           Accept all
         </button>

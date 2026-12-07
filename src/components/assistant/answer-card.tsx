@@ -10,15 +10,15 @@ import { bookLeaveHref, sourceLabel, type AssistantAnswerView, type AssistantSte
 export function AnswerSteps({ steps }: { steps: AssistantStep[] }) {
   if (steps.length === 0) return null;
   return (
-    <ul className="space-y-0.5 text-xs text-gray-500" aria-label="What Ask Coverboard checked">
+    <ul className="space-y-0.5 text-xs text-stone" aria-label="What Ask Coverboard checked">
       {steps.map((s) => (
         <li key={s.id} className="flex items-center gap-1.5">
           {s.state === "running" ? (
-            <Loader2 className="h-3.5 w-3.5 animate-spin text-gray-400" aria-hidden />
+            <Loader2 className="h-3.5 w-3.5 animate-spin text-stone" aria-hidden />
           ) : s.state === "done" ? (
-            <Check className="h-3.5 w-3.5 text-emerald-600" aria-hidden />
+            <Check className="h-3.5 w-3.5 text-available" aria-hidden />
           ) : (
-            <X className="h-3.5 w-3.5 text-red-500" aria-hidden />
+            <X className="h-3.5 w-3.5 text-short" aria-hidden />
           )}
           <span>
             {s.label}
@@ -33,7 +33,7 @@ export function AnswerSteps({ steps }: { steps: AssistantStep[] }) {
 /** Model text: paragraphs, lists and emphasis only. No links or headings from the model. */
 function AnswerText({ text }: { text: string }) {
   return (
-    <div className="space-y-2 text-sm leading-relaxed text-gray-900 [&_li]:ml-4 [&_ol]:list-decimal [&_ul]:list-disc">
+    <div className="space-y-2 text-sm leading-relaxed text-ink [&_li]:ml-4 [&_ol]:list-decimal [&_ul]:list-disc">
       <ReactMarkdown allowedElements={["p", "ul", "ol", "li", "strong", "em"]} unwrapDisallowed>
         {text}
       </ReactMarkdown>
@@ -64,23 +64,23 @@ export function AnswerCard({
     <div
       className={cn(
         "space-y-3 rounded-lg border p-3",
-        answer.unsure ? "border-amber-200 bg-amber-50" : "border-gray-200 bg-white"
+        answer.unsure ? "border-rest/25 bg-rest-wash" : "border-line bg-paper"
       )}
     >
-      {answer.text ? <AnswerText text={answer.text} /> : streaming && <p className="text-sm text-gray-400">Thinking…</p>}
+      {answer.text ? <AnswerText text={answer.text} /> : streaming && <p className="text-sm text-stone">Thinking…</p>}
 
       {answer.facts.map((fact, i) => (
-        <div key={i} className="rounded-md border border-brand-200 bg-brand-50 px-3 py-2">
-          <p className="text-[11px] font-semibold uppercase tracking-wide text-brand-700">Your data · from Coverboard</p>
+        <div key={i} className="rounded-md border border-brand/25 bg-brand-wash px-3 py-2">
+          <p className="text-xs font-semibold text-brand-pressed">Your data · from Coverboard</p>
           <dl className="mt-1 grid grid-cols-[1fr_auto] gap-x-4 gap-y-0.5 text-sm tabular-nums">
             {fact.facts.map((row) => (
               <div key={row.label} className="contents">
-                <dt className="text-gray-700">{row.label}</dt>
-                <dd className="text-right font-semibold text-gray-900">{row.value}</dd>
+                <dt className="text-slate">{row.label}</dt>
+                <dd className="text-right font-semibold text-ink">{row.value}</dd>
               </div>
             ))}
           </dl>
-          {fact.note && <p className="mt-1.5 text-xs text-gray-500">{fact.note}</p>}
+          {fact.note && <p className="mt-1.5 text-xs text-stone">{fact.note}</p>}
         </div>
       ))}
 
@@ -93,15 +93,15 @@ export function AnswerCard({
                 href={s.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 rounded bg-gray-100 px-2 py-0.5 text-xs font-medium text-gray-700 hover:bg-gray-200"
+                className="inline-flex items-center gap-1 rounded-full bg-mist px-2 py-0.5 text-xs font-medium text-slate hover:bg-sand"
               >
-                <span className="text-[10px] uppercase tracking-wide text-gray-500">UK law</span>
+                <span className="text-xs text-stone">UK law</span>
                 {sourceLabel(s)}
                 <ExternalLink className="h-3 w-3" aria-hidden />
               </a>
             ) : (
-              <span key={s.number} className="inline-flex items-center gap-1 rounded bg-violet-50 px-2 py-0.5 text-xs font-medium text-violet-700">
-                <span className="text-[10px] uppercase tracking-wide text-violet-500">Policy</span>
+              <span key={s.number} className="inline-flex items-center gap-1 rounded-full bg-leave-wash px-2 py-0.5 text-xs font-medium text-leave">
+                <span className="text-xs text-leave">Policy</span>
                 {sourceLabel(s).replace(/^Policy /, "")}
               </span>
             )
@@ -114,8 +114,8 @@ export function AnswerCard({
           {answer.actions.map((a, i) => {
             const primary = i === 0 && a.type !== "ask-hr";
             const cls = cn(
-              "inline-flex h-8 items-center rounded-md px-3 text-xs font-medium transition-colors",
-              primary ? "bg-brand-600 text-white hover:bg-brand-700" : "border border-gray-300 bg-white text-gray-700 hover:bg-gray-50"
+              "inline-flex h-10 items-center rounded-md px-3.5 text-sm font-semibold transition-colors",
+              primary ? "bg-brand text-white hover:bg-brand-pressed" : "border border-line bg-paper text-slate hover:bg-mist"
             );
             if (a.type === "ask-hr") {
               return (
@@ -137,7 +137,7 @@ export function AnswerCard({
               aria-label="Helpful"
               aria-pressed={rating === "UP"}
               onClick={() => onRate(rating === "UP" ? null : "UP")}
-              className={cn("rounded p-1.5 text-gray-400 hover:bg-gray-100 hover:text-gray-700", rating === "UP" && "bg-gray-100 text-gray-900")}
+              className={cn("rounded p-1.5 text-stone hover:bg-mist hover:text-slate", rating === "UP" && "bg-mist text-ink")}
             >
               <ThumbsUp className="h-3.5 w-3.5" />
             </button>
@@ -146,14 +146,14 @@ export function AnswerCard({
               aria-label="Not helpful"
               aria-pressed={rating === "DOWN"}
               onClick={() => onRate(rating === "DOWN" ? null : "DOWN")}
-              className={cn("rounded p-1.5 text-gray-400 hover:bg-gray-100 hover:text-gray-700", rating === "DOWN" && "bg-gray-100 text-gray-900")}
+              className={cn("rounded p-1.5 text-stone hover:bg-mist hover:text-slate", rating === "DOWN" && "bg-mist text-ink")}
             >
               <ThumbsDown className="h-3.5 w-3.5" />
             </button>
           </span>
         </div>
       )}
-      {!streaming && <p className="text-[11px] text-gray-500">Guidance only, not legal advice.</p>}
+      {!streaming && <p className="text-xs text-stone">Guidance only, not legal advice.</p>}
     </div>
   );
 }
