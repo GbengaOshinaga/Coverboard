@@ -254,8 +254,8 @@ export default function CalendarPage() {
         </CardContent>
       </Card>
 
-      {/* Legend */}
-      <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-stone">
+      {/* Key */}
+      <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-slate">
         <span className="font-medium">Key:</span>
         {seesColleaguesAsAway && (
           <div className="flex items-center gap-1.5">

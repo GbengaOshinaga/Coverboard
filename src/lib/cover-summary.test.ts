@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { coverSummary, type CoverSummaryRow } from "./cover-summary";
+import { coverSummary, mayBeShort, type CoverSummaryRow } from "./cover-summary";
 
 const row = (r: Partial<CoverSummaryRow> = {}): CoverSummaryRow => ({
   coverNotRequired: false,
@@ -22,6 +22,20 @@ test("it's below minimum when patterns can't explain the gap", () => {
   assert.equal(coverSummary([row(nightShort)], true), "1 location below minimum cover.");
   // Short by 2 with one person unaccounted for: short either way.
   assert.equal(coverSummary([row({ ...nightShort, withoutPattern: 1 })], true), "1 location below minimum cover.");
+});
+
+test("one person without a pattern can fill only one gap", () => {
+  const dayAndNight = { ok: false, shifts: [{ available: 1, required: 2 }, { available: 1, required: 2 }] };
+  assert.equal(mayBeShort(row({ ...dayAndNight, withoutPattern: 1 })), false);
+  assert.equal(mayBeShort(row({ ...dayAndNight, withoutPattern: 2 })), true);
+  // A shift with people to spare doesn't make up for one that's short.
+  assert.equal(mayBeShort(row({ ...nightShort, withoutPattern: 1 })), false);
+});
+
+test("a location that's covered, not set up or needs no cover is never 'may be short'", () => {
+  assert.equal(mayBeShort(row({ withoutPattern: 8 })), false);
+  assert.equal(mayBeShort(row({ ...nightShort, notSetUp: true, withoutPattern: 8 })), false);
+  assert.equal(mayBeShort(row({ ...nightShort, coverNotRequired: true, withoutPattern: 8 })), false);
 });
 
 test("certain and possible shortages are told apart", () => {

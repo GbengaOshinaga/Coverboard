@@ -10,11 +10,14 @@ export type CoverSummaryRow = {
 };
 
 /**
- * Short on paper, but the people with no working pattern could fill every gap,
- * so it may only be missing set-up. False if a shift is short even with them.
+ * Short on paper, but there are enough people with no working pattern to fill
+ * every gap today, one gap each, so it may only be missing set-up. Shown in
+ * amber. With too few of them it's short either way, and red.
  */
-function mayOnlyLackPatterns(r: CoverSummaryRow): boolean {
-  return r.withoutPattern > 0 && r.shifts.every((s) => s.available + r.withoutPattern >= s.required);
+export function mayBeShort(r: CoverSummaryRow): boolean {
+  if (r.coverNotRequired || r.ok || r.notSetUp || r.withoutPattern === 0) return false;
+  const gaps = r.shifts.reduce((n, s) => n + Math.max(0, s.required - s.available), 0);
+  return r.withoutPattern >= gaps;
 }
 
 const locations = (n: number) => `${n} location${n === 1 ? "" : "s"}`;
@@ -25,7 +28,7 @@ export function coverSummary(rows: CoverSummaryRow[], explain: boolean): string 
   if (needed.length === 0) return "None of your locations require cover today.";
 
   const short = needed.filter((r) => !r.ok && !r.notSetUp);
-  const maybe = short.filter(mayOnlyLackPatterns);
+  const maybe = short.filter(mayBeShort);
   const certain = short.length - maybe.length;
   if (maybe.length > 0) {
     const people = maybe.reduce((n, r) => n + r.withoutPattern, 0);

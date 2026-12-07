@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { prisma } from "@/lib/prisma";
 import { computeDailyCover } from "@/lib/regionCover";
-import { coverSummary } from "@/lib/cover-summary";
+import { coverSummary, mayBeShort } from "@/lib/cover-summary";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { MapPin, ShieldCheck, AlertTriangle } from "lucide-react";
 
@@ -163,7 +163,9 @@ export async function RegionCoverWidget({
             <li
               key={r.id}
               className={`flex items-start justify-between gap-3 rounded-lg border border-line p-4 ${
-                r.ok || r.coverNotRequired || r.notSetUp ? "" : "border-l-[3px] border-l-short"
+                r.ok || r.coverNotRequired || r.notSetUp
+                  ? ""
+                  : `border-l-[3px] ${mayBeShort(r) ? "border-l-rest" : "border-l-short"}`
               }`}
             >
               <div className="flex min-w-0 items-start gap-2">
@@ -188,7 +190,9 @@ export async function RegionCoverWidget({
                               ? "bg-mist text-slate"
                               : s.available >= s.required
                                 ? "bg-available-wash text-available"
-                                : "bg-short-wash text-short"
+                                : mayBeShort(r)
+                                  ? "bg-rest-wash text-rest"
+                                  : "bg-short-wash text-short"
                           }`}
                         >
                           {r.notSetUp ? `${s.name}: needs ${s.required}` : `${s.name} ${s.available}/${s.required}`}
@@ -235,6 +239,8 @@ export async function RegionCoverWidget({
                     <ShieldCheck className="h-3 w-3" />
                     {r.available}/{r.minCover}
                   </span>
+                ) : mayBeShort(r) ? (
+                  <span className="rounded-full bg-rest-wash px-2 py-0.5 text-xs font-medium text-rest">May be short</span>
                 ) : (
                   <span className="inline-flex items-center gap-1 rounded-full bg-short-wash px-2 py-0.5 text-xs font-medium tabular-nums text-short">
                     <AlertTriangle className="h-3 w-3" />
