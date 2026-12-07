@@ -79,7 +79,7 @@ The importer validates each row, flags duplicates against existing weeks, and sh
 
 If no earnings history has been added for a UK employee, the holiday pay calculation falls back to basic salary. Coverboard surfaces this in two places:
 
-- **Settings → Holiday pay and records** — shows how many people are missing earnings history, with an **Add earnings** button for each when there are three or fewer, and a table of everyone
+- **Settings → Holiday pay** — shows how many people are missing earnings history, with an **Add earnings** button for each when there are three or fewer, and a table of everyone
 - The team member's own profile shows an amber "No earnings history yet" empty state until at least one row is added
 
 ---

@@ -10,7 +10,8 @@ export function SettingsSection({
   danger,
   children,
 }: {
-  id?: string;
+  /** The address its menu link jumps to. */
+  id: string;
   title: string;
   action?: ReactNode;
   note?: ReactNode;
@@ -18,7 +19,7 @@ export function SettingsSection({
   children: ReactNode;
 }) {
   return (
-    <section id={id} className="scroll-mt-6 space-y-3">
+    <section id={id} data-settings-section={title} className="scroll-mt-20 space-y-3 xl:scroll-mt-8">
       <div className="flex min-h-7 items-center justify-between gap-4">
         <h2 className="text-title text-ink">{title}</h2>
         {action}

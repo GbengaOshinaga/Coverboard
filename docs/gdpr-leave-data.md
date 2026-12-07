@@ -62,7 +62,7 @@ Coverboard provides the technical controls, but you are the data controller — 
 
 ## Data storage and security
 
-Your data residency is shown under **Settings → Holiday pay and records → Data residency** (UK, EU or US — defaults to **UK**). Coverboard uses role-based access controls (admin / manager / member), encrypted data storage, and an append-only audit log of write actions. If you are asked during a CQC inspection or an employment tribunal whether your HR data is handled securely, you can point to these controls directly.
+Your data residency is shown under **Settings → Compliance and records → Data residency** (UK, EU or US — defaults to **UK**). Coverboard uses role-based access controls (admin / manager / member), encrypted data storage, and an append-only audit log of write actions. If you are asked during a CQC inspection or an employment tribunal whether your HR data is handled securely, you can point to these controls directly.
 
 > Today the field is read-only — Coverboard is hosted in the UK and the value reflects that. Customer-driven residency switching will return when multi-region hosting is available; until then, changes require a manual review by support.
 

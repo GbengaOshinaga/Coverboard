@@ -28,6 +28,8 @@ import { LEAVE_COLOR, leaveTypeColor } from "@/lib/leave-colors";
 import { useAssistantSettings } from "@/components/assistant/assistant-provider";
 import { Pencil, Trash2 } from "lucide-react";
 import { EarningsCoverageRows } from "@/components/settings/earnings-coverage-panel";
+import { SettingsMenu } from "@/components/settings/settings-menu";
+import { SettingsPage } from "@/components/settings/settings-page";
 import { SettingsRow, SettingsSection } from "@/components/settings/settings-row";
 import { Select } from "@/components/ui/select";
 import { Switch } from "@/components/ui/switch";
@@ -169,7 +171,7 @@ type EarningsCoverage = {
 
 type UKComplianceReport = UkComplianceReport;
 
-export default function SettingsPage() {
+export default function MainSettingsPage() {
   const assistant = useAssistantSettings();
   const [leaveTypes, setLeaveTypes] = useState<LeaveType[]>([]);
   const [loading, setLoading] = useState(true);
@@ -658,14 +660,13 @@ export default function SettingsPage() {
   );
 
   return (
-    <div className="max-w-[960px] space-y-9">
-      <div>
-        <h1 className="text-ink text-headline">Settings</h1>
-        <p className="mt-1 text-[15px] text-stone">
-          Manage your organisation and leave policies
-        </p>
-      </div>
-
+    <SettingsPage
+      title="Settings"
+      description="Manage your organisation and leave policies"
+      back={null}
+      menu={<SettingsMenu />}
+    >
+      <div className="space-y-9">
       {orgSettings && orgSettings.missingWorkLocationCount > 0 && canManage && (
         <div className="rounded-md border border-rest/25 bg-rest-wash px-4 py-3 text-sm text-rest">
           We&apos;ve added work country to employee profiles. Please update your
@@ -677,7 +678,7 @@ export default function SettingsPage() {
         </div>
       )}
 
-      <SettingsSection title="Account">
+      <SettingsSection id="account" title="Account">
         <SettingsRow title="Organisation" description={userRole && `Your role is ${enumLabel(userRole)}.`}>
           <span className="text-[15px] font-medium text-ink">{orgName ?? "Not set"}</span>
         </SettingsRow>
@@ -700,7 +701,7 @@ export default function SettingsPage() {
       </SettingsSection>
 
       {orgSettings && (isAdmin || (canManage && orgSettings.regionsEnabled)) && (
-        <SettingsSection title="Cover">
+        <SettingsSection id="cover" title="Cover">
           {isAdmin && (
             <SettingsRow
               title="Cover by location"
@@ -730,7 +731,7 @@ export default function SettingsPage() {
       )}
 
       {orgSettings && isAdmin && (
-        <SettingsSection title="Holiday rules">
+        <SettingsSection id="holiday-rules" title="Holiday rules">
           <SettingsRow
             title="Leave year starts"
             description={`Allowances, part-year starters, carry-over, bank holidays and usage all count from this date. Now: ${leaveYearDates(savedLeaveYear)}.`}
@@ -999,6 +1000,7 @@ export default function SettingsPage() {
 
       {isAdmin && (
         <SettingsSection
+          id="leave-types"
           title="Leave types"
           action={
             <Button
@@ -1098,116 +1100,127 @@ export default function SettingsPage() {
               );
             })
           )}
-          <SettingsRow
-            title="Country policies"
-            description={`Override allowances and carry-over for employees in a particular country.${
-              policies.length === 0 ? " None set, so leave types use their default allowance." : ""
-            }`}
-            below={
-              policies.length > 0 && (
-                <div className="overflow-x-auto">
-                  <table className="w-full text-sm">
-                    <thead>
-                      <tr className="border-b border-line text-left text-xs font-medium text-stone">
-                        <th className="pb-2 pr-4">Leave type</th>
-                        <th className="pb-2 pr-4">Country</th>
-                        <th className="pb-2 pr-4 text-right">Allowance</th>
-                        <th className="pb-2 pr-4 text-right">Carry-over max</th>
-                        <th className="pb-2"></th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      {policies.map((p) => (
-                        <tr key={p.id} className="border-b border-line">
-                          <td className="py-2.5 pr-4">
-                            <div className="flex items-center gap-2">
-                              <div
-                                className="h-3 w-3 shrink-0 rounded-full"
-                                style={{ backgroundColor: leaveTypeColor(p.leaveType) }}
-                              />
-                              <span className="font-medium text-ink">
-                                {p.leaveType.name}
-                              </span>
-                            </div>
-                          </td>
-                          <td className="py-2.5 pr-4 text-slate">
-                            {p.countryCode}
-                          </td>
-                          <td className="py-2.5 pr-4 text-right">
-                            <input
-                              type="number"
-                              min="0"
-                              max="365"
-                              defaultValue={p.annualAllowance}
-                              onBlur={async (e) => {
-                                const input = e.currentTarget;
-                                // Number, not parseInt: 12.5 has to be refused, not saved as 12.
-                                const next = typedNumber(input.value);
-                                // A refused or empty value goes back to what's saved.
-                                if (isNaN(next)) {
-                                  input.value = String(p.annualAllowance);
-                                  return;
-                                }
-                                if (next !== p.annualAllowance && !(await handleUpdatePolicy(p.id, { annualAllowance: next }))) {
-                                  input.value = String(p.annualAllowance);
-                                }
-                              }}
-                              className="w-20 rounded border border-line px-2 py-1 text-right tabular-nums text-sm focus:border-brand focus:outline-none"
-                            />
-                          </td>
-                          <td className="py-2.5 pr-4 text-right">
-                            <input
-                              type="number"
-                              min="0"
-                              max="365"
-                              defaultValue={p.carryOverMax}
-                              onBlur={async (e) => {
-                                const input = e.currentTarget;
-                                // Number, not parseInt: 12.5 has to be refused, not saved as 12.
-                                const next = typedNumber(input.value);
-                                // A refused or empty value goes back to what's saved.
-                                if (isNaN(next)) {
-                                  input.value = String(p.carryOverMax);
-                                  return;
-                                }
-                                if (next !== p.carryOverMax && !(await handleUpdatePolicy(p.id, { carryOverMax: next }))) {
-                                  input.value = String(p.carryOverMax);
-                                }
-                              }}
-                              className="w-20 rounded border border-line px-2 py-1 text-right tabular-nums text-sm focus:border-brand focus:outline-none"
-                            />
-                          </td>
-                          <td className="py-2.5 text-right">
-                            <Button
-                              size="sm"
-                              variant="outline"
-                              onClick={() => handleDeletePolicy(p.id)}
-                              className="text-short hover:bg-short-wash"
-                              title="Delete"
-                            >
-                              <Trash2 className="h-3.5 w-3.5" />
-                            </Button>
-                          </td>
-                        </tr>
-                      ))}
-                    </tbody>
-                  </table>
-                </div>
-              )
-            }
-          >
-            <Button variant="outline" className="px-4" onClick={() => setShowAddPolicy(true)}>
-              Add policy
-            </Button>
-          </SettingsRow>
         </SettingsSection>
       )}
 
-      {canManage && (orgSettings?.hasUkEmployees || ukReportLoading || ukReport) && (
-        <SettingsSection title="Holiday pay and records">
-          {orgSettings?.hasUkEmployees && earningsCoverage && (
-            <EarningsCoverageRows employees={earningsCoverage} />
+      {isAdmin && (
+        <SettingsSection
+          id="country-policies"
+          title="Country policies"
+          action={
+            <Button variant="outline" className="shrink-0 px-4" onClick={() => setShowAddPolicy(true)}>
+              Add policy
+            </Button>
+          }
+          note="Override allowances and carry-over for employees in a particular country."
+        >
+          {policies.length === 0 ? (
+            <p className="p-4 text-sm text-stone sm:px-6 sm:py-[18px]">
+              None set, so leave types use their default allowance.
+            </p>
+          ) : (
+            <div className="p-4 sm:px-6 sm:py-[18px]">
+              <div className="overflow-x-auto">
+                <table className="w-full text-sm">
+                  <thead>
+                    <tr className="border-b border-line text-left text-xs font-medium text-stone">
+                      <th className="pb-2 pr-4">Leave type</th>
+                      <th className="pb-2 pr-4">Country</th>
+                      <th className="pb-2 pr-4 text-right">Allowance</th>
+                      <th className="pb-2 pr-4 text-right">Carry-over max</th>
+                      <th className="pb-2"></th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {policies.map((p) => (
+                      <tr key={p.id} className="border-b border-line">
+                        <td className="py-2.5 pr-4">
+                          <div className="flex items-center gap-2">
+                            <div
+                              className="h-3 w-3 shrink-0 rounded-full"
+                              style={{ backgroundColor: leaveTypeColor(p.leaveType) }}
+                            />
+                            <span className="font-medium text-ink">
+                              {p.leaveType.name}
+                            </span>
+                          </div>
+                        </td>
+                        <td className="py-2.5 pr-4 text-slate">
+                          {p.countryCode}
+                        </td>
+                        <td className="py-2.5 pr-4 text-right">
+                          <input
+                            type="number"
+                            min="0"
+                            max="365"
+                            defaultValue={p.annualAllowance}
+                            onBlur={async (e) => {
+                              const input = e.currentTarget;
+                              // Number, not parseInt: 12.5 has to be refused, not saved as 12.
+                              const next = typedNumber(input.value);
+                              // A refused or empty value goes back to what's saved.
+                              if (isNaN(next)) {
+                                input.value = String(p.annualAllowance);
+                                return;
+                              }
+                              if (next !== p.annualAllowance && !(await handleUpdatePolicy(p.id, { annualAllowance: next }))) {
+                                input.value = String(p.annualAllowance);
+                              }
+                            }}
+                            className="w-20 rounded border border-line px-2 py-1 text-right tabular-nums text-sm focus:border-brand focus:outline-none"
+                          />
+                        </td>
+                        <td className="py-2.5 pr-4 text-right">
+                          <input
+                            type="number"
+                            min="0"
+                            max="365"
+                            defaultValue={p.carryOverMax}
+                            onBlur={async (e) => {
+                              const input = e.currentTarget;
+                              // Number, not parseInt: 12.5 has to be refused, not saved as 12.
+                              const next = typedNumber(input.value);
+                              // A refused or empty value goes back to what's saved.
+                              if (isNaN(next)) {
+                                input.value = String(p.carryOverMax);
+                                return;
+                              }
+                              if (next !== p.carryOverMax && !(await handleUpdatePolicy(p.id, { carryOverMax: next }))) {
+                                input.value = String(p.carryOverMax);
+                              }
+                            }}
+                            className="w-20 rounded border border-line px-2 py-1 text-right tabular-nums text-sm focus:border-brand focus:outline-none"
+                          />
+                        </td>
+                        <td className="py-2.5 text-right">
+                          <Button
+                            size="sm"
+                            variant="outline"
+                            onClick={() => handleDeletePolicy(p.id)}
+                            className="text-short hover:bg-short-wash"
+                            title="Delete"
+                          >
+                            <Trash2 className="h-3.5 w-3.5" />
+                          </Button>
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </div>
           )}
+        </SettingsSection>
+      )}
+
+      {canManage && orgSettings?.hasUkEmployees && earningsCoverage && (
+        <SettingsSection id="holiday-pay" title="Holiday pay">
+          <EarningsCoverageRows employees={earningsCoverage} />
+        </SettingsSection>
+      )}
+
+      {canManage && (ukReportLoading || ukReport || (isAdmin && orgSettings?.hasUkEmployees)) && (
+        <SettingsSection id="compliance" title="Compliance and records">
           {(ukReportLoading || ukReport) && (
             <SettingsRow
               title="UK compliance"
@@ -1244,7 +1257,7 @@ export default function SettingsPage() {
 
       {/* Integrations are set up by admins and managers, not staff. */}
       {canManage && (
-        <SettingsSection title="Integrations">
+        <SettingsSection id="integrations" title="Integrations">
           <SettingsRow
             title="Slack"
             description={
@@ -1815,6 +1828,7 @@ export default function SettingsPage() {
           </div>
         </div>
       </Dialog>
-    </div>
+      </div>
+    </SettingsPage>
   );
 }

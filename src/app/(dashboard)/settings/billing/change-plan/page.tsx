@@ -4,12 +4,13 @@ import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { useSession } from "next-auth/react";
 import { useRouter } from "next/navigation";
-import { ArrowLeft, Check } from "lucide-react";
+import { Check } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Dialog } from "@/components/ui/dialog";
 import { useToast } from "@/components/ui/toast";
+import { SettingsPage } from "@/components/settings/settings-page";
 import { PRICING } from "@/config/pricing";
 
 type BillingSummary = {
@@ -154,17 +155,27 @@ export default function ChangePlanPage() {
 
   if (loading) {
     return (
-      <div className="max-w-4xl">
+      <SettingsPage
+        title="Change plan"
+        description="Switch tiers any time. Changes take effect immediately."
+        back={{ href: "/settings/billing", label: "Back to billing" }}
+        wide
+      >
         <p className="text-sm text-stone">Loading plans…</p>
-      </div>
+      </SettingsPage>
     );
   }
 
   if (!summary) {
     return (
-      <div className="max-w-4xl">
+      <SettingsPage
+        title="Change plan"
+        description="Switch tiers any time. Changes take effect immediately."
+        back={{ href: "/settings/billing", label: "Back to billing" }}
+        wide
+      >
         <p className="text-sm text-short">Could not load billing information.</p>
-      </div>
+      </SettingsPage>
     );
   }
 
@@ -178,22 +189,13 @@ export default function ChangePlanPage() {
       : false;
 
   return (
-    <div className="space-y-6">
-      <div className="flex items-center gap-3">
-        <Link
-          href="/settings/billing"
-          className="rounded-md p-1.5 text-stone hover:bg-mist hover:text-slate"
-        >
-          <ArrowLeft size={18} />
-        </Link>
-        <div>
-          <h1 className="text-ink text-headline">Change plan</h1>
-          <p className="text-sm text-stone">
-            Switch tiers any time. Changes take effect immediately.
-          </p>
-        </div>
-      </div>
-
+    <SettingsPage
+      title="Change plan"
+      description="Switch tiers any time. Changes take effect immediately."
+      back={{ href: "/settings/billing", label: "Back to billing" }}
+      wide
+    >
+      <div className="space-y-6">
       {blockingReason && (
         <div className="rounded-md border border-rest/25 bg-rest-wash p-3 text-sm text-rest">
           {blockingReason}{" "}
@@ -314,6 +316,7 @@ export default function ChangePlanPage() {
           </>
         )}
       </Dialog>
-    </div>
+      </div>
+    </SettingsPage>
   );
 }

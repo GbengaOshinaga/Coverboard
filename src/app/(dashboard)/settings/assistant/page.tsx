@@ -4,7 +4,7 @@ import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useSession } from "next-auth/react";
-import { ArrowLeft, Pencil, Plus, Trash2, X } from "lucide-react";
+import { Pencil, Plus, Trash2, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Dialog } from "@/components/ui/dialog";
@@ -12,6 +12,7 @@ import { Input } from "@/components/ui/input";
 import { Select } from "@/components/ui/select";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useToast } from "@/components/ui/toast";
+import { SettingsPage } from "@/components/settings/settings-page";
 import { useAssistantSettings } from "@/components/assistant/assistant-provider";
 
 type Settings = {
@@ -162,9 +163,9 @@ export default function AssistantSettingsPage() {
 
   if (session && !isAdmin) {
     return (
-      <div className="max-w-3xl">
+      <SettingsPage title="Ask Coverboard" description="A leave assistant for your team in Coverboard and Slack.">
         <p className="text-sm text-slate">Only admins can change Ask Coverboard.</p>
-      </div>
+      </SettingsPage>
     );
   }
 
@@ -175,17 +176,15 @@ export default function AssistantSettingsPage() {
   const previewMember = members.find((m) => m.id === previewId);
 
   return (
-    <div className="max-w-3xl space-y-6">
-      <div>
-        <Link href="/settings" className="mb-3 inline-flex items-center gap-1 text-sm text-stone hover:text-slate">
-          <ArrowLeft className="h-4 w-4" /> Settings
-        </Link>
-        <h1 className="text-ink text-headline">Ask Coverboard</h1>
-        <p className="text-sm text-stone">
+    <SettingsPage
+      title="Ask Coverboard"
+      description={
+        <>
           A leave assistant for your team in Coverboard and Slack. It answers from UK statutory rules, the policy sections below and each person&apos;s own leave record.
-        </p>
-      </div>
-
+        </>
+      }
+    >
+      <div className="space-y-6">
       {!settings ? (
         <Skeleton className="h-48 w-full" />
       ) : (
@@ -431,6 +430,7 @@ export default function AssistantSettingsPage() {
           </form>
         )}
       </Dialog>
-    </div>
+      </div>
+    </SettingsPage>
   );
 }
