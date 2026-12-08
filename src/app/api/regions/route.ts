@@ -29,9 +29,21 @@ const createSchema = z.object({
 export async function GET() {
   const session = await getServerSession(authOptions);
   if (!session?.user) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
-  const orgId = (session.user as Record<string, unknown>).organizationId as string;
+  const sessionUser = session.user as Record<string, unknown>;
+  const orgId = sessionUser.organizationId as string;
 
   if (!(await isRegionsEnabled(orgId))) return regionsDisabledResponse();
+
+  // Staff filter the calendar and the team list by location, so they get what
+  // those filters show and none of the cover settings.
+  if (!isAdminOrManager(sessionUser.role as string)) {
+    const regions = await prisma.region.findMany({
+      where: { organizationId: orgId },
+      orderBy: { name: "asc" },
+      select: { id: true, name: true, color: true, isActive: true, _count: { select: { members: true } } },
+    });
+    return NextResponse.json(regions.map(({ _count, ...r }) => ({ ...r, memberCount: _count.members })));
+  }
 
   const regions = await prisma.region.findMany({
     where: { organizationId: orgId },

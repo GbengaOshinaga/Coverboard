@@ -664,7 +664,8 @@ export default function MainSettingsPage() {
       title="Settings"
       description="Manage your organisation and leave policies"
       back={null}
-      menu={<SettingsMenu />}
+      // Staff only have one section, so there's nowhere to jump to.
+      menu={userRole === "MEMBER" ? undefined : <SettingsMenu />}
     >
       <div className="space-y-9">
       {orgSettings && orgSettings.missingWorkLocationCount > 0 && canManage && (

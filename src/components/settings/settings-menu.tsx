@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 type Item = { id: string; title: string };
@@ -14,6 +15,8 @@ export function SettingsMenu() {
   const [items, setItems] = useState<Item[]>([]);
   const [current, setCurrent] = useState<string | null>(null);
   const row = useRef<HTMLUListElement>(null);
+  // Whether the row has links out of sight on either side.
+  const [more, setMore] = useState({ left: false, right: false });
   // A section near the end can't reach the top, so the one picked stays marked
   // until the person scrolls.
   const picked = useRef(false);
@@ -41,10 +44,22 @@ export function SettingsMenu() {
       if (picked.current) return;
       const sections = items.map((i) => document.getElementById(i.id)).filter((s) => s !== null);
       const scroller = sections[0]?.closest("main")?.parentElement;
-      const atEnd =
-        scroller && scroller.scrollTop > 0 && scroller.scrollTop + scroller.clientHeight >= scroller.scrollHeight - 2;
-      const passed = sections.filter((s) => s.getBoundingClientRect().top < 160);
-      setCurrent((atEnd ? sections.at(-1) : (passed.at(-1) ?? sections[0]))?.id ?? null);
+      if (!scroller) return;
+      // Where a jump puts a heading, just below the bars.
+      const top =
+        scroller.getBoundingClientRect().top +
+        (parseFloat(getComputedStyle(scroller).scrollPaddingTop) || 0) +
+        (parseFloat(getComputedStyle(sections[0]).scrollMarginTop) || 0);
+      const height = scroller.getBoundingClientRect().bottom - top;
+      const scrolled = scroller.scrollTop;
+      const range = scroller.scrollHeight - scroller.clientHeight;
+      // The current section is the last to pass a line a third of the way down.
+      // The line starts at the top, and drops to the bottom as the page runs out
+      // so that the last sections, which can't reach the top, get their turn.
+      const ending = range > 0 ? height * (1 - (range - scrolled) / Math.min(range, height * (2 / 3))) : 0;
+      const line = top + Math.max(Math.min(height / 3, scrolled), ending);
+      const passed = sections.filter((s) => s.getBoundingClientRect().top <= line + 1);
+      setCurrent((passed.at(-1) ?? sections[0]).id);
     };
     const release = () => {
       picked.current = false;
@@ -66,16 +81,31 @@ export function SettingsMenu() {
     if (ul && link) ul.scrollTo({ left: link.offsetLeft - ul.clientWidth / 2 + link.offsetWidth / 2 });
   }, [current]);
 
+  const checkRow = useCallback(() => {
+    const ul = row.current;
+    if (!ul) return;
+    const left = ul.scrollLeft > 4;
+    const right = ul.scrollLeft + ul.clientWidth < ul.scrollWidth - 4;
+    setMore((m) => (m.left === left && m.right === right ? m : { left, right }));
+  }, []);
+
+  useEffect(() => {
+    checkRow();
+    window.addEventListener("resize", checkRow);
+    return () => window.removeEventListener("resize", checkRow);
+  }, [items, checkRow]);
+
   return (
     <nav
       aria-label="Settings sections"
-      // Staff only have one section, so there's nowhere to jump to.
+      // Until the other sections load, there's nowhere to jump to.
       hidden={items.length < 2}
       className="sticky top-14 z-10 -mx-4 mb-6 border-b border-line bg-paper md:top-16 md:-mx-6 lg:-mx-8 xl:top-24 xl:col-start-2 xl:row-span-2 xl:row-start-1 xl:mx-0 xl:mb-0 xl:self-start xl:border-b-0"
     >
       <ul
         ref={row}
-        className="relative flex gap-1 overflow-x-auto px-4 py-1 [scrollbar-width:none] md:px-6 lg:px-8 xl:flex-col xl:overflow-visible xl:p-0"
+        onScroll={checkRow}
+        className="relative flex scroll-px-14 gap-1 overflow-x-auto px-4 py-1 [scrollbar-width:none] md:px-6 lg:px-8 xl:flex-col xl:overflow-visible xl:p-0"
       >
         {items.map((i) => (
           <li key={i.id} className="shrink-0">
@@ -96,6 +126,33 @@ export function SettingsMenu() {
           </li>
         ))}
       </ul>
+      {more.left && <MoreButton side="left" row={row} />}
+      {more.right && <MoreButton side="right" row={row} />}
     </nav>
+  );
+}
+
+/**
+ * Fades the edge of the row and scrolls it along, to show there are more links.
+ * Keyboards and screen readers already reach every link, so they skip it.
+ */
+function MoreButton({ side, row }: { side: "left" | "right"; row: React.RefObject<HTMLUListElement | null> }) {
+  const Icon = side === "left" ? ChevronLeft : ChevronRight;
+  return (
+    <button
+      type="button"
+      tabIndex={-1}
+      aria-hidden="true"
+      onClick={() => {
+        const ul = row.current;
+        ul?.scrollBy({ left: ul.clientWidth * (side === "left" ? -0.6 : 0.6), behavior: "smooth" });
+      }}
+      className={cn(
+        "absolute inset-y-0 flex w-14 items-center from-paper from-60% to-transparent text-slate xl:hidden",
+        side === "left" ? "left-0 justify-start bg-gradient-to-r pl-3" : "right-0 justify-end bg-gradient-to-l pr-3"
+      )}
+    >
+      <Icon className="h-5 w-5" />
+    </button>
   );
 }

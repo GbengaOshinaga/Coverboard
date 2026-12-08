@@ -4,9 +4,9 @@ import { ArrowLeft } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 /**
- * The frame every Settings page shares, so the title, the way back and the
- * column stay put from one to the next. `menu` sits beside the column on wide
- * screens; `wide` gives its space to the content instead (the plan cards).
+ * The frame every Settings page shares: the title, the way back and a centred
+ * column. `menu` sits beside the column on wide screens; `wide` is for content
+ * that needs more room (the plan cards).
  */
 export function SettingsPage({
   title,
@@ -25,7 +25,11 @@ export function SettingsPage({
   children: ReactNode;
 }) {
   return (
-    <div className={cn("mx-auto max-w-[1272px]", !wide && "xl:grid xl:grid-cols-[minmax(0,1fr)_184px] xl:gap-x-12")}>
+    <div className={cn(
+        "mx-auto",
+        menu || wide ? "max-w-[1272px]" : "max-w-[1040px]",
+        menu && "xl:grid xl:grid-cols-[minmax(0,1fr)_184px] xl:gap-x-12"
+      )}>
       <div className="mb-8">
         {back && (
           <Link
@@ -40,7 +44,7 @@ export function SettingsPage({
         <p className="mt-1 max-w-[70ch] text-[15px] text-stone">{description}</p>
       </div>
       {menu}
-      <div className={cn("min-w-0", !wide && "xl:col-start-1")}>{children}</div>
+      <div className={cn("min-w-0", menu && "xl:col-start-1")}>{children}</div>
     </div>
   );
 }
