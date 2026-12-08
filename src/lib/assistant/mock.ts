@@ -1,6 +1,6 @@
 /**
  * Example answers for building and testing the UI before the AI is connected.
- * Turned on by ASSISTANT_MOCK=1 (never in production, see isAssistantMock).
+ * Turned on by ASSISTANT_MOCK=1 (local only, see isAssistantMock).
  * They use the same stream parts a real streamText run sends, so the panel
  * can't tell the difference. Every figure here is made up and says so.
  */

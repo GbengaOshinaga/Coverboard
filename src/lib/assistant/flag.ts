@@ -12,10 +12,11 @@ type Env = Record<string, string | undefined>;
 
 /**
  * Example answers while the AI isn't connected: set ASSISTANT_MOCK=1 locally.
- * Never on in production, so customers can't be shown made-up figures.
+ * Never on a deployed site, previews included, so no one is shown made-up
+ * figures. VERCEL_ENV is unset locally, or "development" under `vercel dev`.
  */
 export function isAssistantMock(env: Env = process.env): boolean {
-  return env.ASSISTANT_MOCK === "1" && env.VERCEL_ENV !== "production";
+  return env.ASSISTANT_MOCK === "1" && (!env.VERCEL_ENV || env.VERCEL_ENV === "development");
 }
 
 /** Example answers turn it on too, so ASSISTANT_MOCK=1 is enough locally. */

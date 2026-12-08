@@ -197,9 +197,9 @@ function Frame({
       title={title}
       description={subtitle}
       back={{ href: "/settings/billing", label: "Back to billing" }}
+      narrow
     >
-      {/* Card details are easier to fill in at this width. */}
-      <div className="max-w-lg">{children}</div>
+      {children}
     </SettingsPage>
   );
 }

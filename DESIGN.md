@@ -341,6 +341,7 @@ These are the operational colours of the product. They must stay consistent in t
 | Sick | `{colors.sick}` | `#9B2C2C` | `{colors.sick-wash}` `#F8E8E8` | A person is off sick. Use for the person or the absence record, not for a short shift (that is "Short"). |
 | Short / below minimum | `{colors.short}` | `#B42318` | `{colors.short-wash}` `#FDECEC` | A shift is below its minimum. The most urgent state on a rota. Also the destructive button and error text. |
 | Rest-rule warning | `{colors.rest}` | `#8A5A10` | `{colors.rest-wash}` `#F8F0D8` | The person is not free because they would not get 11 hours' rest. Pill label: "Needs 11h rest". Never look like an error: it is a rule, not a fault. |
+| May be short | `{colors.rest}` | `#8A5A10` | `{colors.paper}` with a 1px dashed `{colors.rest}` outline | A location that could be below its minimum, depending on people without a working pattern. Outlined because it isn't certain, so it doesn't read as the filled rest-rule pill. Pill label: "May be short". |
 | Pending | `{colors.pending}` | `#8A5A10` | `{colors.pending-wash}` `#F8F0D8` | A cover offer or leave request waiting for a response. Same family as rest; distinguish with the label, not a second yellow. |
 
 Available is a brighter leaf green (`#1B7A33` on `#E8F7EB`, 4.88:1) so it cannot be confused with Coverboard Teal. The older forest green `#176B43` sat too close in hue. On leave stays a blue-grey (`#4A5D8F`) and remains visually separate from the teal accent.

@@ -597,6 +597,22 @@ export default function MainSettingsPage() {
     return false;
   }
 
+  /** Saves a box in the table. A value that's refused goes back to what's saved. */
+  async function savePolicyDays(input: HTMLInputElement, policy: LeavePolicy, field: "annualAllowance" | "carryOverMax") {
+    // Number, not parseInt: 12.5 has to be refused, not saved as 12.
+    const next = typedNumber(input.value);
+    if (next === policy[field]) return;
+    if (!Number.isInteger(next) || next < 0 || next > 365) {
+      const label = field === "annualAllowance" ? "Annual allowance" : "Carry-over max";
+      toast(`${label} has to be a whole number of days from 0 to 365.`, "error");
+      input.value = String(policy[field]);
+      return;
+    }
+    if (!(await handleUpdatePolicy(policy.id, { [field]: next }))) {
+      input.value = String(policy[field]);
+    }
+  }
+
   async function handleDeletePolicy(id: string) {
     if (!confirm("Delete this country policy?")) return;
     const res = await fetch(`/api/leave-policies/${id}`, { method: "DELETE" });
@@ -659,6 +675,121 @@ export default function MainSettingsPage() {
     orgSettings?.ukCarryOverExpiryDay ?? 31
   );
 
+  // With Holiday rules, or under Account when there are no UK staff, as it would
+  // be the only thing there.
+  const leaveYearRow = orgSettings && isAdmin && (
+    <SettingsRow
+      title="Leave year starts"
+      description={`Allowances, part-year starters, carry-over, bank holidays and usage all count from this date. Now: ${leaveYearDates(savedLeaveYear)}.`}
+      below={
+        leaveYearChanged && (
+          <>
+            {!confirmingLeaveYear && (
+              <div className="flex gap-2">
+                <Button type="button" size="sm" onClick={() => setConfirmingLeaveYear(true)}>
+                  Change leave year
+                </Button>
+                <Button
+                  type="button"
+                  size="sm"
+                  variant="outline"
+                  onClick={() => setLeaveYearDraft(savedLeaveYear)}
+                >
+                  Cancel
+                </Button>
+              </div>
+            )}
+            {confirmingLeaveYear && (
+              <div className="space-y-2 rounded-md border border-rest/25 bg-rest-wash p-3 text-sm text-rest">
+                <p className="font-semibold">Change your leave year?</p>
+                <p>
+                  {describeLeaveYear(savedLeaveYear)}
+                  <br />→ {describeLeaveYear(leaveYearDraft)}
+                </p>
+                <ul className="list-disc space-y-0.5 pl-5 text-xs">
+                  <li>
+                    Everyone&apos;s balance moves to the new dates straight away:
+                    allowances, part-year starters, bank holidays and leave used.
+                  </li>
+                  <li>
+                    Carry-over expiry dates that haven&apos;t passed are worked
+                    out again from the new year end.
+                    {orgSettings.ukCarryOverEnabled &&
+                      ` Your carry-over expiry is ${new Date(
+                        Date.UTC(2000, orgSettings.ukCarryOverExpiryMonth - 1, orgSettings.ukCarryOverExpiryDay)
+                      ).toLocaleDateString("en-GB", { day: "numeric", month: "long", timeZone: "UTC" })}: check it still suits the new year.`}
+                  </li>
+                  <li>Run the year-end rollover for the year that&apos;s closing first.</li>
+                  <li>
+                    You can change it back later, but carry-over that expires
+                    in the meantime won&apos;t come back.
+                  </li>
+                </ul>
+                <div className="flex gap-2 pt-1">
+                  <Button
+                    type="button"
+                    size="sm"
+                    disabled={savingLeaveYear}
+                    onClick={async () => {
+                      setSavingLeaveYear(true);
+                      const ok = await saveOrgSettings({
+                        leaveYearStartMonth: leaveYearDraft.month,
+                        leaveYearStartDay: leaveYearDraft.day,
+                      });
+                      setSavingLeaveYear(false);
+                      if (ok) setConfirmingLeaveYear(false);
+                    }}
+                  >
+                    {savingLeaveYear ? "Saving…" : "Yes, change it"}
+                  </Button>
+                  <Button
+                    type="button"
+                    size="sm"
+                    variant="outline"
+                    disabled={savingLeaveYear}
+                    onClick={() => {
+                      setLeaveYearDraft(savedLeaveYear);
+                      setConfirmingLeaveYear(false);
+                    }}
+                  >
+                    Keep {describeLeaveYear(savedLeaveYear, { short: true })}
+                  </Button>
+                </div>
+              </div>
+            )}
+          </>
+        )
+      }
+    >
+      <div className="w-[88px] shrink-0">
+        <Select
+          id="leaveYearStartDay"
+          aria-label="Day the leave year starts"
+          className="sm:text-[15px]"
+          value={String(leaveYearDraft.day)}
+          onChange={(e) => {
+            setLeaveYearDraft({ ...leaveYearDraft, day: parseInt(e.target.value, 10) });
+            setConfirmingLeaveYear(false);
+          }}
+          options={Array.from({ length: 28 }, (_, i) => ({ value: String(i + 1), label: String(i + 1) }))}
+        />
+      </div>
+      <div className="min-w-0 flex-1">
+        <Select
+          id="leaveYearStartMonth"
+          aria-label="Month the leave year starts"
+          className="sm:text-[15px]"
+          value={String(leaveYearDraft.month)}
+          onChange={(e) => {
+            setLeaveYearDraft({ ...leaveYearDraft, month: parseInt(e.target.value, 10) });
+            setConfirmingLeaveYear(false);
+          }}
+          options={MONTH_OPTIONS}
+        />
+      </div>
+    </SettingsRow>
+  );
+
   return (
     <SettingsPage
       title="Settings"
@@ -699,6 +830,7 @@ export default function MainSettingsPage() {
             <Link href="/settings/assistant" className={LINK_BUTTON}>Manage assistant</Link>
           </SettingsRow>
         )}
+        {!orgSettings?.hasUkEmployees && leaveYearRow}
       </SettingsSection>
 
       {orgSettings && (isAdmin || (canManage && orgSettings.regionsEnabled)) && (
@@ -731,269 +863,155 @@ export default function MainSettingsPage() {
         </SettingsSection>
       )}
 
-      {orgSettings && isAdmin && (
+      {orgSettings?.hasUkEmployees && isAdmin && (
         <SettingsSection id="holiday-rules" title="Holiday rules">
-          <SettingsRow
-            title="Leave year starts"
-            description={`Allowances, part-year starters, carry-over, bank holidays and usage all count from this date. Now: ${leaveYearDates(savedLeaveYear)}.`}
-            below={
-              leaveYearChanged && (
-                <>
-                  {!confirmingLeaveYear && (
-                    <div className="flex gap-2">
-                      <Button type="button" size="sm" onClick={() => setConfirmingLeaveYear(true)}>
-                        Change leave year
-                      </Button>
-                      <Button
-                        type="button"
-                        size="sm"
-                        variant="outline"
-                        onClick={() => setLeaveYearDraft(savedLeaveYear)}
-                      >
-                        Cancel
-                      </Button>
-                    </div>
-                  )}
-                  {confirmingLeaveYear && (
-                    <div className="space-y-2 rounded-md border border-rest/25 bg-rest-wash p-3 text-sm text-rest">
-                      <p className="font-semibold">Change your leave year?</p>
-                      <p>
-                        {describeLeaveYear(savedLeaveYear)}
-                        <br />→ {describeLeaveYear(leaveYearDraft)}
-                      </p>
-                      <ul className="list-disc space-y-0.5 pl-5 text-xs">
-                        <li>
-                          Everyone&apos;s balance moves to the new dates straight away:
-                          allowances, part-year starters, bank holidays and leave used.
-                        </li>
-                        <li>
-                          Carry-over expiry dates that haven&apos;t passed are worked
-                          out again from the new year end.
-                          {orgSettings.ukCarryOverEnabled &&
-                            ` Your carry-over expiry is ${new Date(
-                              Date.UTC(2000, orgSettings.ukCarryOverExpiryMonth - 1, orgSettings.ukCarryOverExpiryDay)
-                            ).toLocaleDateString("en-GB", { day: "numeric", month: "long", timeZone: "UTC" })}: check it still suits the new year.`}
-                        </li>
-                        <li>Run the year-end rollover for the year that&apos;s closing first.</li>
-                        <li>
-                          You can change it back later, but carry-over that expires
-                          in the meantime won&apos;t come back.
-                        </li>
-                      </ul>
-                      <div className="flex gap-2 pt-1">
-                        <Button
-                          type="button"
-                          size="sm"
-                          disabled={savingLeaveYear}
-                          onClick={async () => {
-                            setSavingLeaveYear(true);
-                            const ok = await saveOrgSettings({
-                              leaveYearStartMonth: leaveYearDraft.month,
-                              leaveYearStartDay: leaveYearDraft.day,
-                            });
-                            setSavingLeaveYear(false);
-                            if (ok) setConfirmingLeaveYear(false);
-                          }}
-                        >
-                          {savingLeaveYear ? "Saving…" : "Yes, change it"}
-                        </Button>
-                        <Button
-                          type="button"
-                          size="sm"
-                          variant="outline"
-                          disabled={savingLeaveYear}
-                          onClick={() => {
-                            setLeaveYearDraft(savedLeaveYear);
-                            setConfirmingLeaveYear(false);
-                          }}
-                        >
-                          Keep {describeLeaveYear(savedLeaveYear, { short: true })}
-                        </Button>
-                      </div>
-                    </div>
-                  )}
-                </>
-              )
-            }
-          >
-            <div className="w-[88px] shrink-0">
-              <Select
-                id="leaveYearStartDay"
-                aria-label="Day the leave year starts"
-                className="sm:text-[15px]"
-                value={String(leaveYearDraft.day)}
-                onChange={(e) => {
-                  setLeaveYearDraft({ ...leaveYearDraft, day: parseInt(e.target.value, 10) });
-                  setConfirmingLeaveYear(false);
-                }}
-                options={Array.from({ length: 28 }, (_, i) => ({ value: String(i + 1), label: String(i + 1) }))}
-              />
-            </div>
+          {leaveYearRow}
+          <SettingsRow title="Annual leave includes bank holidays" compact>
+            <Switch
+              label="Annual leave includes bank holidays"
+              checked={orgSettings.ukBankHolidayInclusive}
+              onChange={(on) => void saveOrgSettings({ ukBankHolidayInclusive: on })}
+            />
+          </SettingsRow>
+          <SettingsRow title="UK bank holiday region" htmlFor="ukRegion">
             <div className="min-w-0 flex-1">
               <Select
-                id="leaveYearStartMonth"
-                aria-label="Month the leave year starts"
+                id="ukRegion"
                 className="sm:text-[15px]"
-                value={String(leaveYearDraft.month)}
-                onChange={(e) => {
-                  setLeaveYearDraft({ ...leaveYearDraft, month: parseInt(e.target.value, 10) });
-                  setConfirmingLeaveYear(false);
-                }}
-                options={MONTH_OPTIONS}
+                value={orgSettings.ukBankHolidayRegion}
+                onChange={(e) => saveOrgSettings({ ukBankHolidayRegion: e.target.value as OrgSettings["ukBankHolidayRegion"] })}
+                options={[
+                  { value: "ENGLAND_WALES", label: "England & Wales" },
+                  { value: "SCOTLAND", label: "Scotland" },
+                  { value: "NORTHERN_IRELAND", label: "Northern Ireland" },
+                ]}
               />
             </div>
           </SettingsRow>
-
-          {orgSettings.hasUkEmployees && (
+          <SettingsRow
+            title="Carry-over"
+            description="Let employees roll unused annual leave into the next leave year."
+            compact
+          >
+            <Switch
+              label="Carry-over"
+              checked={orgSettings.ukCarryOverEnabled}
+              onChange={(on) =>
+                void saveOrgSettings({
+                  ukCarryOverEnabled: on,
+                  // Off keeps the limit for next time. A limit of 0 (saved
+                  // when switching off used to clear it) starts at 1.
+                  ...(on && orgSettings.ukCarryOverMax === 0 ? { ukCarryOverMax: 1 } : {}),
+                })
+              }
+            />
+          </SettingsRow>
+          {orgSettings.ukCarryOverEnabled && (
             <>
-              <SettingsRow title="Annual leave includes bank holidays" compact>
-                <Switch
-                  label="Annual leave includes bank holidays"
-                  checked={orgSettings.ukBankHolidayInclusive}
-                  onChange={(on) => void saveOrgSettings({ ukBankHolidayInclusive: on })}
-                />
+              <SettingsRow
+                title="Most days someone can carry over"
+                htmlFor="carryOverMax"
+                description="From 0 to 8."
+                nested
+                compact
+              >
+                <div className="w-[88px]">
+                  <Input
+                    id="carryOverMax"
+                    className="sm:text-[15px]"
+                    type="number"
+                    min="0"
+                    max="8"
+                    value={carryOverMaxDraft ?? String(orgSettings.ukCarryOverMax)}
+                    onChange={(e) => setCarryOverMaxDraft(e.target.value)}
+                    onBlur={(e) => {
+                      const val = Number(e.target.value);
+                      if (e.target.value.trim() === "" || !Number.isInteger(val) || val < 0 || val > 8) {
+                        toast("Carry-over max has to be a whole number of days from 0 to 8.", "error");
+                        setCarryOverMaxDraft(String(orgSettings.ukCarryOverMax));
+                        return;
+                      }
+                      if (val !== orgSettings.ukCarryOverMax) {
+                        saveOrgSettings({ ukCarryOverMax: val });
+                      }
+                    }}
+                  />
+                </div>
+                <span className="text-[15px] text-slate">days</span>
               </SettingsRow>
-              <SettingsRow title="UK bank holiday region" htmlFor="ukRegion">
+              <SettingsRow
+                title="Carried days expire on"
+                description={`Days carried out of ${leaveYearLabel(carryYear, savedLeaveYear)} expire on this date in ${carryExpiry.expiresOn.getUTCFullYear()}. Run the year-end rollover from Reports when the leave year closes.`}
+                nested
+                below={
+                  carryExpiry.wholeNextYear ? (
+                    <p className="rounded-md bg-rest-wash px-3 py-2 text-xs text-rest">
+                      Carried days last the whole of {nextYearLabel}. Many teams pick a
+                      date a few months into the year, such as{" "}
+                      {new Date(
+                        Date.UTC(nextYearStart.getUTCFullYear(), nextYearStart.getUTCMonth() + 3, nextYearStart.getUTCDate()) - 86_400_000
+                      ).toLocaleDateString("en-GB", { day: "numeric", month: "long", timeZone: "UTC" })}
+                      .
+                    </p>
+                  ) : carryExpiry.withinFirstMonth ? (
+                    <p className="rounded-md bg-rest-wash px-3 py-2 text-xs text-rest">
+                      That&apos;s less than a month into {nextYearLabel}, so people have
+                      little time to use carried days.
+                    </p>
+                  ) : null
+                }
+              >
+                <div className="w-[88px] shrink-0">
+                  <Input
+                    id="carryOverExpiryDay"
+                    aria-label="Expiry day"
+                    className="sm:text-[15px]"
+                    type="number"
+                    min="1"
+                    max={String(lastExpiryDay(orgSettings.ukCarryOverExpiryMonth))}
+                    value={expiryDayDraft ?? String(orgSettings.ukCarryOverExpiryDay)}
+                    onChange={(e) => setExpiryDayDraft(e.target.value)}
+                    onBlur={(e) => {
+                      const val = Number(e.target.value);
+                      const problem =
+                        e.target.value.trim() === ""
+                          ? expiryDateError(orgSettings.ukCarryOverExpiryMonth, NaN)
+                          : expiryDateError(orgSettings.ukCarryOverExpiryMonth, val);
+                      if (problem) {
+                        toast(problem, "error");
+                        setExpiryDayDraft(String(orgSettings.ukCarryOverExpiryDay));
+                        return;
+                      }
+                      if (val !== orgSettings.ukCarryOverExpiryDay) {
+                        saveOrgSettings({ ukCarryOverExpiryDay: val });
+                      }
+                    }}
+                  />
+                </div>
                 <div className="min-w-0 flex-1">
                   <Select
-                    id="ukRegion"
+                    id="carryOverExpiryMonth"
+                    aria-label="Expiry month"
                     className="sm:text-[15px]"
-                    value={orgSettings.ukBankHolidayRegion}
-                    onChange={(e) => saveOrgSettings({ ukBankHolidayRegion: e.target.value as OrgSettings["ukBankHolidayRegion"] })}
-                    options={[
-                      { value: "ENGLAND_WALES", label: "England & Wales" },
-                      { value: "SCOTLAND", label: "Scotland" },
-                      { value: "NORTHERN_IRELAND", label: "Northern Ireland" },
-                    ]}
+                    value={String(orgSettings.ukCarryOverExpiryMonth)}
+                    onChange={(e) => {
+                      const month = parseInt(e.target.value, 10);
+                      const last = lastExpiryDay(month);
+                      if (orgSettings.ukCarryOverExpiryDay > last) {
+                        const label = MONTH_OPTIONS.find((o) => o.value === String(month))?.label ?? "";
+                        setExpiryDayDraft(String(last));
+                        void saveOrgSettings(
+                          { ukCarryOverExpiryMonth: month, ukCarryOverExpiryDay: last },
+                          `Expiry moved to ${last} ${label}, the last day it can fall on in ${label}.`
+                        );
+                      } else {
+                        void saveOrgSettings({ ukCarryOverExpiryMonth: month });
+                      }
+                    }}
+                    options={MONTH_OPTIONS}
                   />
                 </div>
               </SettingsRow>
-              <SettingsRow
-                title="Carry-over"
-                description="Let employees roll unused annual leave into the next leave year."
-                compact
-              >
-                <Switch
-                  label="Carry-over"
-                  checked={orgSettings.ukCarryOverEnabled}
-                  onChange={(on) =>
-                    void saveOrgSettings({
-                      ukCarryOverEnabled: on,
-                      // Off keeps the limit for next time. A limit of 0 (saved
-                      // when switching off used to clear it) starts at 1.
-                      ...(on && orgSettings.ukCarryOverMax === 0 ? { ukCarryOverMax: 1 } : {}),
-                    })
-                  }
-                />
-              </SettingsRow>
-              {orgSettings.ukCarryOverEnabled && (
-                <>
-                  <SettingsRow
-                    title="Most days someone can carry over"
-                    htmlFor="carryOverMax"
-                    description="From 0 to 8."
-                    nested
-                    compact
-                  >
-                    <div className="w-[88px]">
-                      <Input
-                        id="carryOverMax"
-                        className="sm:text-[15px]"
-                        type="number"
-                        min="0"
-                        max="8"
-                        value={carryOverMaxDraft ?? String(orgSettings.ukCarryOverMax)}
-                        onChange={(e) => setCarryOverMaxDraft(e.target.value)}
-                        onBlur={(e) => {
-                          const val = Number(e.target.value);
-                          if (e.target.value.trim() === "" || !Number.isInteger(val) || val < 0 || val > 8) {
-                            toast("Carry-over max has to be a whole number of days from 0 to 8.", "error");
-                            setCarryOverMaxDraft(String(orgSettings.ukCarryOverMax));
-                            return;
-                          }
-                          if (val !== orgSettings.ukCarryOverMax) {
-                            saveOrgSettings({ ukCarryOverMax: val });
-                          }
-                        }}
-                      />
-                    </div>
-                    <span className="text-[15px] text-slate">days</span>
-                  </SettingsRow>
-                  <SettingsRow
-                    title="Carried days expire on"
-                    description={`Days carried out of ${leaveYearLabel(carryYear, savedLeaveYear)} expire on this date in ${carryExpiry.expiresOn.getUTCFullYear()}. Run the year-end rollover from Reports when the leave year closes.`}
-                    nested
-                    below={
-                      carryExpiry.wholeNextYear ? (
-                        <p className="rounded-md bg-rest-wash px-3 py-2 text-xs text-rest">
-                          Carried days last the whole of {nextYearLabel}. Many teams pick a
-                          date a few months into the year, such as{" "}
-                          {new Date(
-                            Date.UTC(nextYearStart.getUTCFullYear(), nextYearStart.getUTCMonth() + 3, nextYearStart.getUTCDate()) - 86_400_000
-                          ).toLocaleDateString("en-GB", { day: "numeric", month: "long", timeZone: "UTC" })}
-                          .
-                        </p>
-                      ) : carryExpiry.withinFirstMonth ? (
-                        <p className="rounded-md bg-rest-wash px-3 py-2 text-xs text-rest">
-                          That&apos;s less than a month into {nextYearLabel}, so people have
-                          little time to use carried days.
-                        </p>
-                      ) : null
-                    }
-                  >
-                    <div className="w-[88px] shrink-0">
-                      <Input
-                        id="carryOverExpiryDay"
-                        aria-label="Expiry day"
-                        className="sm:text-[15px]"
-                        type="number"
-                        min="1"
-                        max={String(lastExpiryDay(orgSettings.ukCarryOverExpiryMonth))}
-                        value={expiryDayDraft ?? String(orgSettings.ukCarryOverExpiryDay)}
-                        onChange={(e) => setExpiryDayDraft(e.target.value)}
-                        onBlur={(e) => {
-                          const val = Number(e.target.value);
-                          const problem =
-                            e.target.value.trim() === ""
-                              ? expiryDateError(orgSettings.ukCarryOverExpiryMonth, NaN)
-                              : expiryDateError(orgSettings.ukCarryOverExpiryMonth, val);
-                          if (problem) {
-                            toast(problem, "error");
-                            setExpiryDayDraft(String(orgSettings.ukCarryOverExpiryDay));
-                            return;
-                          }
-                          if (val !== orgSettings.ukCarryOverExpiryDay) {
-                            saveOrgSettings({ ukCarryOverExpiryDay: val });
-                          }
-                        }}
-                      />
-                    </div>
-                    <div className="min-w-0 flex-1">
-                      <Select
-                        id="carryOverExpiryMonth"
-                        aria-label="Expiry month"
-                        className="sm:text-[15px]"
-                        value={String(orgSettings.ukCarryOverExpiryMonth)}
-                        onChange={(e) => {
-                          const month = parseInt(e.target.value, 10);
-                          const last = lastExpiryDay(month);
-                          if (orgSettings.ukCarryOverExpiryDay > last) {
-                            const label = MONTH_OPTIONS.find((o) => o.value === String(month))?.label ?? "";
-                            setExpiryDayDraft(String(last));
-                            void saveOrgSettings(
-                              { ukCarryOverExpiryMonth: month, ukCarryOverExpiryDay: last },
-                              `Expiry moved to ${last} ${label}, the last day it can fall on in ${label}.`
-                            );
-                          } else {
-                            void saveOrgSettings({ ukCarryOverExpiryMonth: month });
-                          }
-                        }}
-                        options={MONTH_OPTIONS}
-                      />
-                    </div>
-                  </SettingsRow>
-                </>
-              )}
             </>
           )}
         </SettingsSection>
@@ -1154,20 +1172,9 @@ export default function MainSettingsPage() {
                             type="number"
                             min="0"
                             max="365"
+                            aria-label={`${p.leaveType.name} (${p.countryCode}): annual allowance in days`}
                             defaultValue={p.annualAllowance}
-                            onBlur={async (e) => {
-                              const input = e.currentTarget;
-                              // Number, not parseInt: 12.5 has to be refused, not saved as 12.
-                              const next = typedNumber(input.value);
-                              // A refused or empty value goes back to what's saved.
-                              if (isNaN(next)) {
-                                input.value = String(p.annualAllowance);
-                                return;
-                              }
-                              if (next !== p.annualAllowance && !(await handleUpdatePolicy(p.id, { annualAllowance: next }))) {
-                                input.value = String(p.annualAllowance);
-                              }
-                            }}
+                            onBlur={(e) => void savePolicyDays(e.currentTarget, p, "annualAllowance")}
                             className="w-20 rounded border border-line px-2 py-1 text-right tabular-nums text-sm focus:border-brand focus:outline-none"
                           />
                         </td>
@@ -1176,20 +1183,9 @@ export default function MainSettingsPage() {
                             type="number"
                             min="0"
                             max="365"
+                            aria-label={`${p.leaveType.name} (${p.countryCode}): carry-over max in days`}
                             defaultValue={p.carryOverMax}
-                            onBlur={async (e) => {
-                              const input = e.currentTarget;
-                              // Number, not parseInt: 12.5 has to be refused, not saved as 12.
-                              const next = typedNumber(input.value);
-                              // A refused or empty value goes back to what's saved.
-                              if (isNaN(next)) {
-                                input.value = String(p.carryOverMax);
-                                return;
-                              }
-                              if (next !== p.carryOverMax && !(await handleUpdatePolicy(p.id, { carryOverMax: next }))) {
-                                input.value = String(p.carryOverMax);
-                              }
-                            }}
+                            onBlur={(e) => void savePolicyDays(e.currentTarget, p, "carryOverMax")}
                             className="w-20 rounded border border-line px-2 py-1 text-right tabular-nums text-sm focus:border-brand focus:outline-none"
                           />
                         </td>

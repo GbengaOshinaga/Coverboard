@@ -5,15 +5,15 @@ import { cn } from "@/lib/utils";
 
 /**
  * The frame every Settings page shares: the title, the way back and a centred
- * column. `menu` sits beside the column on wide screens; `wide` is for content
- * that needs more room (the plan cards).
+ * column. `menu` sits beside the column on wide screens; `narrow` is for a
+ * single form (card details), with the title kept in line with it.
  */
 export function SettingsPage({
   title,
   description,
   back = { href: "/settings", label: "Back to settings" },
   menu,
-  wide,
+  narrow,
   children,
 }: {
   title: string;
@@ -21,15 +21,17 @@ export function SettingsPage({
   /** null on Settings itself. */
   back?: { href: string; label: string } | null;
   menu?: ReactNode;
-  wide?: boolean;
+  narrow?: boolean;
   children: ReactNode;
 }) {
   return (
-    <div className={cn(
+    <div
+      className={cn(
         "mx-auto",
-        menu || wide ? "max-w-[1272px]" : "max-w-[1040px]",
+        narrow ? "max-w-lg" : menu ? "max-w-[1272px]" : "max-w-[1040px]",
         menu && "xl:grid xl:grid-cols-[minmax(0,1fr)_184px] xl:gap-x-12"
-      )}>
+      )}
+    >
       <div className="mb-8">
         {back && (
           <Link

@@ -159,7 +159,6 @@ export default function ChangePlanPage() {
         title="Change plan"
         description="Switch tiers any time. Changes take effect immediately."
         back={{ href: "/settings/billing", label: "Back to billing" }}
-        wide
       >
         <p className="text-sm text-stone">Loading plans…</p>
       </SettingsPage>
@@ -172,7 +171,6 @@ export default function ChangePlanPage() {
         title="Change plan"
         description="Switch tiers any time. Changes take effect immediately."
         back={{ href: "/settings/billing", label: "Back to billing" }}
-        wide
       >
         <p className="text-sm text-short">Could not load billing information.</p>
       </SettingsPage>
@@ -193,7 +191,6 @@ export default function ChangePlanPage() {
       title="Change plan"
       description="Switch tiers any time. Changes take effect immediately."
       back={{ href: "/settings/billing", label: "Back to billing" }}
-      wide
     >
       <div className="space-y-6">
       {blockingReason && (
