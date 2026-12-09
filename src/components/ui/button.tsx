@@ -12,7 +12,7 @@ const Button = forwardRef<HTMLButtonElement, ButtonProps>(
       <button
         ref={ref}
         className={cn(
-          "inline-flex items-center justify-center rounded-md font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 disabled:pointer-events-none",
+          "inline-flex items-center justify-center rounded-md font-semibold transition-[color,background-color,border-color,transform] duration-150 active:scale-[0.97] motion-reduce:transition-colors motion-reduce:active:scale-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 disabled:pointer-events-none",
           {
             "bg-brand text-white hover:bg-brand-pressed disabled:bg-sand disabled:text-pebble": variant === "default",
             "border border-line bg-paper text-ink hover:bg-mist disabled:bg-mist disabled:text-pebble":
