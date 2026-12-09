@@ -551,6 +551,23 @@ const steps = [
   },
 ];
 
+// Coverboard works next to a rota: no rota builder and no shift import
+// (docs/internal/decisions.md, 1). Update these if either changes.
+const rotaQuestions = [
+  {
+    q: "Does Coverboard replace my rota?",
+    a: "No. Keep the rota you have. Coverboard works alongside it, handling leave, sickness and cover.",
+  },
+  {
+    q: "How does it know who's working?",
+    a: "You add your shifts and the days each person usually works them. It doesn't import shifts from rota software.",
+  },
+  {
+    q: "What if our shifts change every week?",
+    a: "Cover works best when people's shifts are much the same each week. If yours change a lot, the gaps it shows won't be reliable.",
+  },
+];
+
 function HowItWorksSection() {
   return (
     <section id="how-it-works" className="py-16 md:py-24 bg-sand">
@@ -572,8 +589,17 @@ function HowItWorksSection() {
           ))}
         </ol>
 
+        <dl className="mt-14 grid gap-8 border-t border-flax pt-10 md:grid-cols-3">
+          {rotaQuestions.map((r) => (
+            <div key={r.q}>
+              <dt className="font-semibold text-ink">{r.q}</dt>
+              <dd className="mt-1 text-base text-slate">{r.a}</dd>
+            </div>
+          ))}
+        </dl>
+
         <p className="mt-14 text-center text-sm text-slate">
-          Setup takes minutes: add your teams, set minimum cover, invite your staff.{" "}
+          To set up, add your team, your shifts and who usually works them, then set minimum cover.{" "}
           <Link
             href="/signup"
             className="font-medium text-brand-pressed underline underline-offset-2 hover:no-underline"
