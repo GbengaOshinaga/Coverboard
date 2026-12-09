@@ -76,16 +76,14 @@ export default async function AddPaymentPage({
   const publishableKey = process.env.NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY ?? "";
 
   return (
-    <div className="max-w-lg">
-      <AddPaymentForm
-        publishableKey={publishableKey}
-        planName={planName}
-        planPriceGbp={planPrice}
-        trialEndFormatted={trialEndFormatted}
-        alreadyAdded={org.cardAdded}
-        updateMode={updateMode}
-        upgradeToPlanKey={upgradeToPlanKey}
-      />
-    </div>
+    <AddPaymentForm
+      publishableKey={publishableKey}
+      planName={planName}
+      planPriceGbp={planPrice}
+      trialEndFormatted={trialEndFormatted}
+      alreadyAdded={org.cardAdded}
+      updateMode={updateMode}
+      upgradeToPlanKey={upgradeToPlanKey}
+    />
   );
 }

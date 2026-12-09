@@ -2,11 +2,12 @@
 
 The UI is built. The AI side goes in one file: `src/lib/assistant/agent.ts`.
 Until it's built, run `ASSISTANT_MOCK=1 npm run dev` to see example answers
-(`src/lib/assistant/mock.ts`). Example answers never run in production.
+(`src/lib/assistant/mock.ts`). Example answers only run locally, never on a
+preview or in production.
 
 The whole feature is off unless `ASSISTANT_ENABLED=1` (`src/lib/assistant/flag.ts`):
 no panel, no Settings card or page, and the API answers 404. `ASSISTANT_MOCK=1`
-turns it on too, except in production. To work on `agent.ts` with the real
+turns it on too, but only locally. To work on `agent.ts` with the real
 model, set `ASSISTANT_ENABLED=1` in `.env.local`.
 
 ## The one rule

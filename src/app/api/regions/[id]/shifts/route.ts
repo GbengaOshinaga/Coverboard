@@ -25,7 +25,11 @@ export async function GET(
 ) {
   const session = await getServerSession(authOptions);
   if (!session?.user) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
-  const orgId = (session.user as Record<string, unknown>).organizationId as string;
+  const sessionUser = session.user as Record<string, unknown>;
+  if (!isAdminOrManager(sessionUser.role as string)) {
+    return NextResponse.json({ error: "Forbidden" }, { status: 403 });
+  }
+  const orgId = sessionUser.organizationId as string;
   if (!(await isRegionsEnabled(orgId))) return regionsDisabledResponse();
 
   const { id } = await params;

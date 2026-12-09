@@ -3,16 +3,17 @@
 import { formatGBP } from "@/lib/money";
 import { useState, useEffect } from "react";
 import { useSession } from "next-auth/react";
-import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
+import { SettingsPage } from "@/components/settings/settings-page";
+import { SettingsRow, SettingsSection } from "@/components/settings/settings-row";
+import { Switch } from "@/components/ui/switch";
 import { Badge } from "@/components/ui/badge";
 import { Avatar } from "@/components/ui/avatar";
 import { COUNTRY_NAMES, enumLabel } from "@/lib/utils";
 import { ProfileSkeleton } from "@/components/ui/skeleton";
 import { useToast } from "@/components/ui/toast";
-import { ArrowLeft, CheckCircle, User, Lock, Bell, Banknote } from "lucide-react";
+import { CheckCircle } from "lucide-react";
 
 type Profile = {
   id: string;
@@ -156,257 +157,185 @@ export default function ProfilePage() {
 
   if (loading) {
     return (
-      <div className="max-w-2xl">
+      <SettingsPage title="Profile" description="Manage your account settings">
         <ProfileSkeleton />
-      </div>
+      </SettingsPage>
     );
   }
 
+  const field = "sm:text-[15px]";
+
   return (
-    <div className="max-w-2xl space-y-6">
-      <div className="flex items-center gap-3">
-        <Link
-          href="/settings"
-          className="rounded-md p-1.5 text-stone hover:bg-mist hover:text-slate transition-colors"
-        >
-          <ArrowLeft size={18} />
-        </Link>
-        <div>
-          <h1 className="text-ink text-headline">Profile</h1>
-          <p className="text-sm text-stone">
-            Manage your account settings
-          </p>
-        </div>
-      </div>
-
-      {/* Profile overview */}
-      <Card>
-        <CardContent className="pt-6">
-          <div className="flex items-center gap-4">
-            <Avatar name={profile?.name ?? "User"} size="lg" />
-            <div className="flex-1 min-w-0">
-              <p className="text-lg font-semibold text-ink truncate">
-                {profile?.name}
-              </p>
-              <p className="text-sm text-stone truncate">{profile?.email}</p>
-              <div className="mt-2 flex flex-wrap items-center gap-2">
-                <Badge variant={profile?.role === "ADMIN" ? "default" : "outline"}>
-                  {enumLabel(profile?.role)}
-                </Badge>
-                <Badge variant="outline">{enumLabel(profile?.memberType)}</Badge>
-                {profile?.countryCode && (
-                  <Badge variant="outline">
-                    {COUNTRY_NAMES[profile.countryCode] ?? profile.countryCode}
-                  </Badge>
-                )}
-              </div>
-            </div>
-          </div>
-        </CardContent>
-      </Card>
-
-      {/* Edit name */}
-      <Card>
-        <CardHeader>
-          <CardTitle className="flex items-center gap-2 text-base">
-            <User size={18} />
-            Edit profile
-          </CardTitle>
-          <CardDescription>Update your display name</CardDescription>
-        </CardHeader>
-        <CardContent>
-          <form onSubmit={handleUpdateProfile} className="space-y-4">
-            {profileError && (
-              <div className="rounded-md bg-short-wash p-3 text-sm text-short">
-                {profileError}
-              </div>
+    <SettingsPage title="Profile" description="Manage your account settings">
+      <div className="space-y-9">
+        <SettingsSection id="details" title="Your details">
+          <SettingsRow
+            title={
+              <span className="flex items-center gap-3">
+                <Avatar name={profile?.name ?? "User"} size="lg" />
+                <span className="min-w-0 break-words">{profile?.name}</span>
+              </span>
+            }
+          >
+            <Badge>{enumLabel(profile?.role)}</Badge>
+            <Badge variant="outline">{enumLabel(profile?.memberType)}</Badge>
+            {profile?.countryCode && (
+              <Badge variant="outline">{COUNTRY_NAMES[profile.countryCode] ?? profile.countryCode}</Badge>
             )}
-            {profileSuccess && (
-              <div className="flex items-center gap-2 rounded-md bg-available-wash p-3 text-sm text-available">
-                <CheckCircle size={16} />
-                Profile updated successfully
+          </SettingsRow>
+          <form onSubmit={handleUpdateProfile}>
+            <SettingsRow
+              title="Full name"
+              htmlFor="name"
+              description="How you appear to your team."
+              below={
+                profileError ? (
+                  <p role="alert" className="rounded-md bg-short-wash p-3 text-sm text-short">{profileError}</p>
+                ) : profileSuccess ? (
+                  <p className="flex items-center gap-2 rounded-md bg-available-wash p-3 text-sm text-available">
+                    <CheckCircle size={16} />
+                    Profile updated successfully
+                  </p>
+                ) : null
+              }
+            >
+              <div className="min-w-0 flex-1">
+                <Input id="name" className={field} value={name} onChange={(e) => setName(e.target.value)} required />
               </div>
-            )}
-            <Input
-              id="name"
-              label="Full name"
-              value={name}
-              onChange={(e) => setName(e.target.value)}
-              required
-            />
-            <Input
-              id="email"
-              label="Email"
-              value={profile?.email ?? ""}
-              disabled
-              readOnly
-            />
-            <p className="text-xs text-stone">
-              Email cannot be changed. Contact your admin if you need to update it.
-            </p>
-            <Button type="submit" disabled={savingProfile || name === profile?.name}>
-              {savingProfile ? "Saving..." : "Save changes"}
-            </Button>
+              <Button type="submit" className="px-4" disabled={savingProfile || name === profile?.name}>
+                {savingProfile ? "Saving…" : "Save"}
+              </Button>
+            </SettingsRow>
           </form>
-        </CardContent>
-      </Card>
+          <SettingsRow title="Email" description="It can't be changed here. Contact your admin if you need to update it.">
+            <span className="min-w-0 break-all text-[15px] font-medium text-ink">{profile?.email}</span>
+          </SettingsRow>
+        </SettingsSection>
 
-      {/* Email preferences */}
-      <Card>
-        <CardHeader>
-          <CardTitle className="flex items-center gap-2 text-base">
-            <Bell size={18} />
-            Email preferences
-          </CardTitle>
-          <CardDescription>Control which emails you receive</CardDescription>
-        </CardHeader>
-        <CardContent>
-          <label className="flex items-center justify-between cursor-pointer">
-            <div>
-              <p className="text-sm font-medium text-ink">Weekly digest</p>
-              <p className="text-xs text-stone mt-0.5">
-                Receive a Monday summary of who&apos;s out this week and next week
-              </p>
-            </div>
-            <button
-              type="button"
-              role="switch"
-              aria-checked={!digestOptOut}
+        <SettingsSection id="emails" title="Emails">
+          <SettingsRow
+            title="Weekly digest"
+            description="A Monday summary of who's out this week and next week."
+            compact
+          >
+            <Switch
+              label="Weekly digest"
+              checked={!digestOptOut}
               disabled={savingDigest}
-              onClick={async () => {
-                const newValue = !digestOptOut;
-                setDigestOptOut(newValue);
+              onChange={async (on) => {
+                setDigestOptOut(!on);
                 setSavingDigest(true);
                 try {
                   const res = await fetch("/api/auth/profile", {
                     method: "PATCH",
                     headers: { "Content-Type": "application/json" },
-                    body: JSON.stringify({ digestOptOut: newValue }),
+                    body: JSON.stringify({ digestOptOut: !on }),
                   });
-                  if (res.ok) {
-                    toast(newValue ? "Weekly digest disabled" : "Weekly digest enabled", "success");
-                  }
+                  if (!res.ok) throw new Error();
+                  toast(on ? "Weekly digest enabled" : "Weekly digest disabled", "success");
                 } catch {
-                  setDigestOptOut(!newValue);
+                  // Show what's actually saved, not the change that failed.
+                  setDigestOptOut(on);
+                  toast("Couldn't change the weekly digest. Try again.", "error");
                 } finally {
                   setSavingDigest(false);
                 }
               }}
-              className={`relative inline-flex h-6 w-11 shrink-0 rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none focus:ring-2 focus:ring-brand focus:ring-offset-2 ${
-                !digestOptOut ? "bg-brand" : "bg-sand"
-              }`}
-            >
-              <span
-                className={`pointer-events-none inline-block h-5 w-5 transform rounded-full bg-paper shadow ring-0 transition duration-200 ease-in-out ${
-                  !digestOptOut ? "translate-x-5" : "translate-x-0"
-                }`}
-              />
-            </button>
-          </label>
-        </CardContent>
-      </Card>
+            />
+          </SettingsRow>
+        </SettingsSection>
 
-      {/* Holiday pay — read-only self-service (UK-only) */}
-      {profile?.workCountry === "GB" && holidayPayOnPlan && (
-        <Card>
-          <CardHeader>
-            <CardTitle className="flex items-center gap-2 text-base">
-              <Banknote size={18} />
-              Holiday pay
-            </CardTitle>
-            <CardDescription>
-              Your holiday pay rate, calculated from your recent earnings history
-            </CardDescription>
-          </CardHeader>
-          <CardContent>
+        {/* Holiday pay: read-only, UK only */}
+        {profile?.workCountry === "GB" && holidayPayOnPlan && (
+          <SettingsSection id="holiday-pay" title="Holiday pay">
             {holidayPay === null || holidayPay.weeksOnRecord === 0 ? (
-              <p className="text-sm text-stone">
-                Holiday pay rate is calculated automatically after earnings history is recorded.
-              </p>
+              <SettingsRow
+                title="Daily rate"
+                description="Your holiday pay rate is calculated automatically after earnings history is recorded."
+              >
+                <span className="text-[15px] font-medium text-ink">Not known yet</span>
+              </SettingsRow>
             ) : (
-              <div className="space-y-2 text-sm text-slate">
-                <p>
-                  Your holiday pay is calculated based on your average earnings over your last{" "}
-                  <strong>{holidayPay.paidWeeksCount}</strong> recorded paid week
-                  {holidayPay.paidWeeksCount !== 1 ? "s" : ""}.
-                </p>
-                <p>
-                  Current daily rate:{" "}
-                  <span className="font-semibold text-ink">
-                    {holidayPay.averageDailyRate !== null
-                      ? formatGBP(holidayPay.averageDailyRate)
-                      : "Not known yet"}
-                  </span>
-                </p>
-                <p className="text-xs text-stone">
-                  This rate will apply to your next approved holiday.
-                </p>
-              </div>
+              <SettingsRow
+                title="Daily rate"
+                description={`Based on your average earnings over your last ${holidayPay.paidWeeksCount} recorded paid week${
+                  holidayPay.paidWeeksCount === 1 ? "" : "s"
+                }. This rate will apply to your next approved holiday.`}
+              >
+                <span className="text-[15px] font-medium text-ink">
+                  {holidayPay.averageDailyRate !== null ? formatGBP(holidayPay.averageDailyRate) : "Not known yet"}
+                </span>
+              </SettingsRow>
             )}
-          </CardContent>
-        </Card>
-      )}
+          </SettingsSection>
+        )}
 
-      {/* Change password */}
-      <Card>
-        <CardHeader>
-          <CardTitle className="flex items-center gap-2 text-base">
-            <Lock size={18} />
-            Change password
-          </CardTitle>
-          <CardDescription>
-            Update your password to keep your account secure
-          </CardDescription>
-        </CardHeader>
-        <CardContent>
-          <form onSubmit={handleChangePassword} className="space-y-4">
-            {passwordError && (
-              <div className="rounded-md bg-short-wash p-3 text-sm text-short">
-                {passwordError}
+        <SettingsSection id="password" title="Password">
+          <form onSubmit={handleChangePassword} className="divide-y divide-line">
+            <SettingsRow title="Current password" htmlFor="currentPassword">
+              <div className="w-full">
+                <Input
+                  id="currentPassword"
+                  type="password"
+                  autoComplete="current-password"
+                  className={field}
+                  value={currentPassword}
+                  onChange={(e) => setCurrentPassword(e.target.value)}
+                  required
+                />
               </div>
-            )}
-            {passwordSuccess && (
-              <div className="flex items-center gap-2 rounded-md bg-available-wash p-3 text-sm text-available">
-                <CheckCircle size={16} />
-                Password changed successfully
+            </SettingsRow>
+            <SettingsRow title="New password" htmlFor="newPassword" description="At least 8 characters.">
+              <div className="w-full">
+                <Input
+                  id="newPassword"
+                  type="password"
+                  autoComplete="new-password"
+                  className={field}
+                  value={newPassword}
+                  onChange={(e) => setNewPassword(e.target.value)}
+                  required
+                />
               </div>
-            )}
-            <Input
-              id="currentPassword"
-              label="Current password"
-              type="password"
-              value={currentPassword}
-              onChange={(e) => setCurrentPassword(e.target.value)}
-              placeholder="Enter your current password"
-              required
-            />
-            <Input
-              id="newPassword"
-              label="New password"
-              type="password"
-              value={newPassword}
-              onChange={(e) => setNewPassword(e.target.value)}
-              placeholder="At least 8 characters"
-              required
-            />
-            <Input
-              id="confirmPassword"
-              label="Confirm new password"
-              type="password"
-              value={confirmPassword}
-              onChange={(e) => setConfirmPassword(e.target.value)}
-              placeholder="Enter your new password again"
-              required
-            />
-            <Button
-              type="submit"
-              disabled={savingPassword || !currentPassword || !newPassword || !confirmPassword}
+            </SettingsRow>
+            <SettingsRow title="Confirm new password" htmlFor="confirmPassword">
+              <div className="w-full">
+                <Input
+                  id="confirmPassword"
+                  type="password"
+                  autoComplete="new-password"
+                  className={field}
+                  value={confirmPassword}
+                  onChange={(e) => setConfirmPassword(e.target.value)}
+                  required
+                />
+              </div>
+            </SettingsRow>
+            <SettingsRow
+              title="Change password"
+              description="You'll be signed out everywhere else."
+              below={
+                passwordError ? (
+                  <p role="alert" className="rounded-md bg-short-wash p-3 text-sm text-short">{passwordError}</p>
+                ) : passwordSuccess ? (
+                  <p className="flex items-center gap-2 rounded-md bg-available-wash p-3 text-sm text-available">
+                    <CheckCircle size={16} />
+                    Password changed successfully
+                  </p>
+                ) : null
+              }
             >
-              {savingPassword ? "Changing..." : "Change password"}
-            </Button>
+              <Button
+                type="submit"
+                className="px-4"
+                disabled={savingPassword || !currentPassword || !newPassword || !confirmPassword}
+              >
+                {savingPassword ? "Changing…" : "Change password"}
+              </Button>
+            </SettingsRow>
           </form>
-        </CardContent>
-      </Card>
-    </div>
+        </SettingsSection>
+      </div>
+    </SettingsPage>
   );
 }

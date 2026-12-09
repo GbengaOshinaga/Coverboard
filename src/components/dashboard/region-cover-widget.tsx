@@ -58,6 +58,9 @@ function CoverSetupPrompt() {
   );
 }
 
+/** Outlined, as it isn't certain. A filled amber pill is a rule or a wait, like "Needs 11h rest". */
+const MAY_BE_SHORT = "bg-paper text-rest outline-dashed outline-1 -outline-offset-1 outline-rest";
+
 export async function RegionCoverWidget({
   organizationId,
   today,
@@ -191,7 +194,7 @@ export async function RegionCoverWidget({
                               : s.available >= s.required
                                 ? "bg-available-wash text-available"
                                 : mayBeShort(r)
-                                  ? "bg-rest-wash text-rest"
+                                  ? MAY_BE_SHORT
                                   : "bg-short-wash text-short"
                           }`}
                         >
@@ -240,7 +243,7 @@ export async function RegionCoverWidget({
                     {r.available}/{r.minCover}
                   </span>
                 ) : mayBeShort(r) ? (
-                  <span className="rounded-full bg-rest-wash px-2 py-0.5 text-xs font-medium text-rest">May be short</span>
+                  <span className={`rounded-full px-2 py-0.5 text-xs font-medium ${MAY_BE_SHORT}`}>May be short</span>
                 ) : (
                   <span className="inline-flex items-center gap-1 rounded-full bg-short-wash px-2 py-0.5 text-xs font-medium tabular-nums text-short">
                     <AlertTriangle className="h-3 w-3" />

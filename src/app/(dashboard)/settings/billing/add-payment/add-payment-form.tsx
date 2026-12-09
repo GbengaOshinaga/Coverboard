@@ -12,7 +12,8 @@ import {
 } from "@stripe/react-stripe-js";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
-import { ArrowLeft, CheckCircle, Lock } from "lucide-react";
+import { SettingsPage } from "@/components/settings/settings-page";
+import { CheckCircle, Lock } from "lucide-react";
 
 type Props = {
   publishableKey: string;
@@ -66,8 +67,7 @@ export function AddPaymentForm({
   // created. So skip the "already added" short-circuit when upgrading.
   if (alreadyAdded && !updateMode && !isUpgrade) {
     return (
-      <>
-        <Header updateMode={false} isUpgrade={false} />
+      <Frame updateMode={false} isUpgrade={false}>
         <Card>
           <CardContent className="pt-6">
             <div className="flex items-start gap-3 rounded-md bg-available-wash p-4 text-sm text-available">
@@ -96,40 +96,37 @@ export function AddPaymentForm({
             </div>
           </CardContent>
         </Card>
-      </>
+      </Frame>
     );
   }
 
   if (!publishableKey) {
     return (
-      <>
-        <Header updateMode={false} isUpgrade={isUpgrade} planName={planName} />
+      <Frame updateMode={false} isUpgrade={isUpgrade} planName={planName}>
         <Card>
           <CardContent className="pt-6 text-sm text-slate">
             Billing is not configured. Set NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY and
             try again.
           </CardContent>
         </Card>
-      </>
+      </Frame>
     );
   }
 
   if (initError) {
     return (
-      <>
-        <Header updateMode={false} isUpgrade={isUpgrade} planName={planName} />
+      <Frame updateMode={false} isUpgrade={isUpgrade} planName={planName}>
         <Card>
           <CardContent className="pt-6 text-sm text-short">
             {initError}
           </CardContent>
         </Card>
-      </>
+      </Frame>
     );
   }
 
   return (
-    <>
-      <Header updateMode={updateMode} isUpgrade={isUpgrade} planName={planName} />
+    <Frame updateMode={updateMode} isUpgrade={isUpgrade} planName={planName}>
       <Card>
         <CardHeader>
           <CardTitle className="text-base">
@@ -170,18 +167,20 @@ export function AddPaymentForm({
           </div>
         </CardContent>
       </Card>
-    </>
+    </Frame>
   );
 }
 
-function Header({
+function Frame({
   updateMode,
   isUpgrade,
   planName,
+  children,
 }: {
   updateMode: boolean;
   isUpgrade: boolean;
   planName?: string;
+  children: React.ReactNode;
 }) {
   const title = isUpgrade
     ? `Upgrade to ${planName ?? "paid"}`
@@ -194,18 +193,14 @@ function Header({
     ? "Replace the card used for your Coverboard subscription"
     : "Keep your Coverboard access after the trial ends";
   return (
-    <div className="mb-6 flex items-center gap-3">
-      <Link
-        href="/settings/billing"
-        className="rounded-md p-1.5 text-stone hover:bg-mist hover:text-slate"
-      >
-        <ArrowLeft size={18} />
-      </Link>
-      <div>
-        <h1 className="text-ink text-headline">{title}</h1>
-        <p className="text-sm text-stone">{subtitle}</p>
-      </div>
-    </div>
+    <SettingsPage
+      title={title}
+      description={subtitle}
+      back={{ href: "/settings/billing", label: "Back to billing" }}
+      narrow
+    >
+      {children}
+    </SettingsPage>
   );
 }
 

@@ -19,7 +19,6 @@ import { useSession } from "next-auth/react";
 import { useSearchParams, useRouter } from "next/navigation";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
 import { Dialog } from "@/components/ui/dialog";
@@ -27,9 +26,13 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { useToast } from "@/components/ui/toast";
 import { LEAVE_COLOR, leaveTypeColor } from "@/lib/leave-colors";
 import { useAssistantSettings } from "@/components/assistant/assistant-provider";
-import { Plus, MessageSquare, CheckCircle, XCircle, User, ChevronRight, SquareKanban, ExternalLink, Unlink, Pencil, Trash2, AlertTriangle, Banknote, MapPin, CreditCard, MessageCircleQuestion } from "lucide-react";
-import { EarningsCoveragePanel } from "@/components/settings/earnings-coverage-panel";
+import { Pencil, Trash2 } from "lucide-react";
+import { EarningsCoverageRows } from "@/components/settings/earnings-coverage-panel";
+import { SettingsMenu } from "@/components/settings/settings-menu";
+import { SettingsPage } from "@/components/settings/settings-page";
+import { SettingsRow, SettingsSection } from "@/components/settings/settings-row";
 import { Select } from "@/components/ui/select";
+import { Switch } from "@/components/ui/switch";
 import { cn, enumLabel } from "@/lib/utils";
 
 type LeaveCategory = "PAID" | "UNPAID" | "STATUTORY";
@@ -80,6 +83,37 @@ function describeLeaveYear(start: LeaveYearStart, opts: { short?: boolean } = {}
   }
   const { start: from, end: to } = leaveYearBounds(year, start);
   return `${leaveYearLabel(year, start)}, ${fmtUtcDate(from)} to ${fmtUtcDate(to)}`;
+}
+
+/** "1 January to 31 December 2026", or with both years when they differ. */
+function leaveYearDates(start: LeaveYearStart): string {
+  const { start: from, end: to } = leaveYearBounds(leaveYearOf(new Date(), start), start);
+  const sameYear = from.getUTCFullYear() === to.getUTCFullYear();
+  return `${sameYear ? fmtUtcDate(from).replace(/ \d{4}$/, "") : fmtUtcDate(from)} to ${fmtUtcDate(to)}`;
+}
+
+const people = (n: number) => `${n} ${n === 1 ? "person" : "people"}`;
+
+/** A link that looks like an outline button. */
+const LINK_BUTTON =
+  "inline-flex h-11 items-center justify-center whitespace-nowrap rounded-md border border-line bg-paper px-4 text-button text-ink transition-colors hover:bg-mist focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2";
+
+function IntegrationBadge({ status }: { status: { configured: boolean; connected: boolean } | null }) {
+  if (!status) return null;
+  if (status.connected) return <Badge variant="success">Connected</Badge>;
+  return <Badge>{status.configured ? "Not connected" : "Not available"}</Badge>;
+}
+
+function NotAvailable({ name }: { name: string }) {
+  return (
+    <>
+      {" "}It isn&apos;t available for your organisation yet. If {name} is included in your plan,{" "}
+      <Link href="/help" className="font-medium text-brand hover:text-brand-pressed">
+        contact support
+      </Link>{" "}
+      to request access.
+    </>
+  );
 }
 
 /** A typed number as is (blank is NaN), so the API can refuse 12.5 rather than parseInt cutting it to 12. */
@@ -137,7 +171,7 @@ type EarningsCoverage = {
 
 type UKComplianceReport = UkComplianceReport;
 
-export default function SettingsPage() {
+export default function MainSettingsPage() {
   const assistant = useAssistantSettings();
   const [leaveTypes, setLeaveTypes] = useState<LeaveType[]>([]);
   const [loading, setLoading] = useState(true);
@@ -563,6 +597,22 @@ export default function SettingsPage() {
     return false;
   }
 
+  /** Saves a box in the table. A value that's refused goes back to what's saved. */
+  async function savePolicyDays(input: HTMLInputElement, policy: LeavePolicy, field: "annualAllowance" | "carryOverMax") {
+    // Number, not parseInt: 12.5 has to be refused, not saved as 12.
+    const next = typedNumber(input.value);
+    if (next === policy[field]) return;
+    if (!Number.isInteger(next) || next < 0 || next > 365) {
+      const label = field === "annualAllowance" ? "Annual allowance" : "Carry-over max";
+      toast(`${label} has to be a whole number of days from 0 to 365.`, "error");
+      input.value = String(policy[field]);
+      return;
+    }
+    if (!(await handleUpdatePolicy(policy.id, { [field]: next }))) {
+      input.value = String(policy[field]);
+    }
+  }
+
   async function handleDeletePolicy(id: string) {
     if (!confirm("Delete this country policy?")) return;
     const res = await fetch(`/api/leave-policies/${id}`, { method: "DELETE" });
@@ -615,215 +665,26 @@ export default function SettingsPage() {
     setSaving(false);
   }
 
-  return (
-    <div className="grid grid-cols-1 items-start gap-6 xl:grid-cols-2">
-      <div className="col-span-full">
-        <h1 className="text-ink text-headline">Settings</h1>
-        <p className="text-sm text-stone">
-          Manage your organisation and leave policies
-        </p>
-      </div>
+  const carryYear = leaveYearOf(new Date(), savedLeaveYear);
+  const nextYearStart = leaveYearBounds(carryYear + 1, savedLeaveYear).start;
+  const nextYearLabel = leaveYearLabel(carryYear + 1, savedLeaveYear);
+  const carryExpiry = companyCarryOverExpiry(
+    carryYear,
+    savedLeaveYear,
+    orgSettings?.ukCarryOverExpiryMonth ?? 3,
+    orgSettings?.ukCarryOverExpiryDay ?? 31
+  );
 
-      <div className="col-span-full grid grid-cols-[repeat(auto-fit,minmax(min(100%,20rem),1fr))] gap-6">
-      {/* Profile link */}
-      <Link href="/settings/profile" className="block">
-        <Card className="h-full cursor-pointer transition-colors hover:bg-mist">
-          <CardContent className="py-4">
-            <div className="flex items-center justify-between">
-              <div className="flex items-center gap-3">
-                <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-md bg-brand-wash text-brand">
-                  <User size={18} />
-                </div>
-                <div>
-                  <p className="text-sm font-semibold text-ink">Profile &amp; account</p>
-                  <p className="text-xs text-stone">Edit your name, change your password</p>
-                </div>
-              </div>
-              <ChevronRight size={18} className="shrink-0 text-stone" />
-            </div>
-          </CardContent>
-        </Card>
-      </Link>
-
-      {/* Billing link (admin only) */}
-      {isAdmin && (
-        <Link href="/settings/billing" className="block">
-          <Card className="h-full cursor-pointer transition-colors hover:bg-mist">
-            <CardContent className="py-4">
-              <div className="flex items-center justify-between">
-                <div className="flex items-center gap-3">
-                  <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-md bg-brand-wash text-brand">
-                    <CreditCard size={18} />
-                  </div>
-                  <div>
-                    <p className="text-sm font-semibold text-ink">Billing &amp; plan</p>
-                    <p className="text-xs text-stone">Manage your subscription, invoices, and payment method</p>
-                  </div>
-                </div>
-                <ChevronRight size={18} className="shrink-0 text-stone" />
-              </div>
-            </CardContent>
-          </Card>
-        </Link>
-      )}
-
-      {/* Ask Coverboard link (admin only, once it's released) */}
-      {isAdmin && assistant?.config.released && (
-        <Link href="/settings/assistant" className="block">
-          <Card className="h-full cursor-pointer transition-colors hover:bg-mist">
-            <CardContent className="py-4">
-              <div className="flex items-center justify-between">
-                <div className="flex items-center gap-3">
-                  <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-md bg-brand-wash text-brand">
-                    <MessageCircleQuestion size={18} />
-                  </div>
-                  <div>
-                    <p className="text-sm font-semibold text-ink">Ask Coverboard</p>
-                    <p className="text-xs text-stone">The leave assistant: turn it on, add your policy, see questions it couldn&apos;t answer</p>
-                  </div>
-                </div>
-                <ChevronRight size={18} className="shrink-0 text-stone" />
-              </div>
-            </CardContent>
-          </Card>
-        </Link>
-      )}
-
-      {/* Locations link */}
-      {canManage && orgSettings?.regionsEnabled && (
-        <Link href="/settings/regions" className="block">
-          <Card className="h-full cursor-pointer transition-colors hover:bg-mist">
-            <CardContent className="py-4">
-              <div className="flex items-center justify-between">
-                <div className="flex items-center gap-3">
-                  <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-md bg-brand-wash text-brand">
-                    <MapPin size={18} />
-                  </div>
-                  <div>
-                    <p className="text-sm font-semibold text-ink">Locations</p>
-                    <p className="text-xs text-stone">Group team members by location and set minimum cover levels</p>
-                  </div>
-                </div>
-                <ChevronRight size={18} className="shrink-0 text-stone" />
-              </div>
-            </CardContent>
-          </Card>
-        </Link>
-      )}
-
-      </div>
-
-      {/* Short cards, packed into two columns on wide screens. */}
-      <div className="col-span-full -mb-6 gap-6 xl:mb-0 xl:columns-2 [&>*]:mb-6 [&>*]:break-inside-avoid">
-      {/* Organisation info */}
-      <Card>
-        <CardHeader>
-          <CardTitle>Organisation</CardTitle>
-          <CardDescription>Your team information</CardDescription>
-        </CardHeader>
-        <CardContent>
-          <div className="space-y-2">
-            <div className="flex items-center justify-between">
-              <span className="text-sm text-stone">Name</span>
-              <span className="text-sm font-medium">{orgName ?? "Not set"}</span>
-            </div>
-            <div className="flex items-center justify-between">
-              <span className="text-sm text-stone">Your role</span>
-              <Badge variant={userRole === "ADMIN" ? "default" : "outline"}>
-                {userRole ? enumLabel(userRole) : "Not set"}
-              </Badge>
-            </div>
-          </div>
-        </CardContent>
-      </Card>
-
-      {orgSettings && isAdmin && (
-        <Card>
-          <CardHeader>
-            <CardTitle>Optional features</CardTitle>
-            <CardDescription>
-              Toggle add-on capabilities for your organisation.
-            </CardDescription>
-          </CardHeader>
-          <CardContent className="space-y-3">
-            <div className="flex items-start justify-between gap-4 rounded-md border border-line p-3">
-              <div className="min-w-0 flex-1">
-                <div className="flex items-center gap-2">
-                  <MapPin className="h-4 w-4 text-brand" />
-                  <p className="text-sm font-medium text-ink">
-                    Cover by location
-                  </p>
-                </div>
-                <p className="mt-1 text-xs text-stone">
-                  Group employees by region, set minimum cover levels, and surface cover warnings on the calendar and leave reviews.
-                </p>
-              </div>
-              <label className="inline-flex shrink-0 items-center">
-                <input
-                  type="checkbox"
-                  checked={orgSettings.regionsEnabled}
-                  onChange={(e) => {
-                    if (e.target.checked) {
-                      setConfirmRegionsEnable(true);
-                    } else {
-                      saveOrgSettings({ regionsEnabled: false });
-                    }
-                  }}
-                  className="h-4 w-4 rounded border-line text-brand focus:ring-brand"
-                />
-              </label>
-            </div>
-          </CardContent>
-        </Card>
-      )}
-
-      {orgSettings && orgSettings.missingWorkLocationCount > 0 && canManage && (
-        <div className="rounded-md border border-rest/25 bg-rest-wash px-4 py-3 text-sm text-rest">
-          We&apos;ve added work country to employee profiles. Please update your
-          team&apos;s work countries to ensure the right compliance features are
-          shown for your account.{" "}
-          <Link href="/team" className="font-medium underline hover:no-underline">
-            Update now &rarr;
-          </Link>
-        </div>
-      )}
-
-      {orgSettings && isAdmin && (
-        <Card>
-          <CardHeader>
-            <CardTitle>Leave year</CardTitle>
-            <CardDescription>
-              When your holiday year starts. Allowances, part-year starters,
-              carry-over, bank holidays and usage all count from this date.
-            </CardDescription>
-          </CardHeader>
-          <CardContent className="space-y-3">
-            <div className="grid grid-cols-2 gap-3">
-              <Select
-                id="leaveYearStartMonth"
-                label="Starts in"
-                value={String(leaveYearDraft.month)}
-                onChange={(e) => {
-                  setLeaveYearDraft({ ...leaveYearDraft, month: parseInt(e.target.value, 10) });
-                  setConfirmingLeaveYear(false);
-                }}
-                options={MONTH_OPTIONS}
-              />
-              <Select
-                id="leaveYearStartDay"
-                label="On day"
-                value={String(leaveYearDraft.day)}
-                onChange={(e) => {
-                  setLeaveYearDraft({ ...leaveYearDraft, day: parseInt(e.target.value, 10) });
-                  setConfirmingLeaveYear(false);
-                }}
-                options={Array.from({ length: 28 }, (_, i) => ({ value: String(i + 1), label: String(i + 1) }))}
-              />
-            </div>
-            <p className="text-xs text-stone">
-              Your current leave year: {describeLeaveYear(savedLeaveYear)}.
-            </p>
-            {leaveYearChanged && !confirmingLeaveYear && (
+  // With Holiday rules, or under Account when there are no UK staff, as it would
+  // be the only thing there.
+  const leaveYearRow = orgSettings && isAdmin && (
+    <SettingsRow
+      title="Leave year starts"
+      description={`Allowances, part-year starters, carry-over, bank holidays and usage all count from this date. Now: ${leaveYearDates(savedLeaveYear)}.`}
+      below={
+        leaveYearChanged && (
+          <>
+            {!confirmingLeaveYear && (
               <div className="flex gap-2">
                 <Button type="button" size="sm" onClick={() => setConfirmingLeaveYear(true)}>
                   Change leave year
@@ -838,7 +699,7 @@ export default function SettingsPage() {
                 </Button>
               </div>
             )}
-            {leaveYearChanged && confirmingLeaveYear && (
+            {confirmingLeaveYear && (
               <div className="space-y-2 rounded-md border border-rest/25 bg-rest-wash p-3 text-sm text-rest">
                 <p className="font-semibold">Change your leave year?</p>
                 <p>
@@ -896,144 +757,168 @@ export default function SettingsPage() {
                 </div>
               </div>
             )}
-          </CardContent>
-        </Card>
+          </>
+        )
+      }
+    >
+      <div className="w-[88px] shrink-0">
+        <Select
+          id="leaveYearStartDay"
+          aria-label="Day the leave year starts"
+          className="sm:text-[15px]"
+          value={String(leaveYearDraft.day)}
+          onChange={(e) => {
+            setLeaveYearDraft({ ...leaveYearDraft, day: parseInt(e.target.value, 10) });
+            setConfirmingLeaveYear(false);
+          }}
+          options={Array.from({ length: 28 }, (_, i) => ({ value: String(i + 1), label: String(i + 1) }))}
+        />
+      </div>
+      <div className="min-w-0 flex-1">
+        <Select
+          id="leaveYearStartMonth"
+          aria-label="Month the leave year starts"
+          className="sm:text-[15px]"
+          value={String(leaveYearDraft.month)}
+          onChange={(e) => {
+            setLeaveYearDraft({ ...leaveYearDraft, month: parseInt(e.target.value, 10) });
+            setConfirmingLeaveYear(false);
+          }}
+          options={MONTH_OPTIONS}
+        />
+      </div>
+    </SettingsRow>
+  );
+
+  return (
+    <SettingsPage
+      title="Settings"
+      description="Manage your organisation and leave policies"
+      back={null}
+      // Staff only have one section, so there's nowhere to jump to.
+      menu={userRole === "MEMBER" ? undefined : <SettingsMenu />}
+    >
+      <div className="space-y-9">
+      {orgSettings && orgSettings.missingWorkLocationCount > 0 && canManage && (
+        <div className="rounded-md border border-rest/25 bg-rest-wash px-4 py-3 text-sm text-rest">
+          We&apos;ve added work country to employee profiles. Please update your
+          team&apos;s work countries to ensure the right compliance features are
+          shown for your account.{" "}
+          <Link href="/team" className="font-medium underline hover:no-underline">
+            Update now &rarr;
+          </Link>
+        </div>
       )}
 
-      {canManage && (ukReportLoading || ukReport) && (
-        <Card>
-          <CardHeader>
-            <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between sm:gap-4">
-              <div className="min-w-0 space-y-1.5">
-                <CardTitle>UK Compliance</CardTitle>
-                <CardDescription>
-                  Holiday usage, absence triggers, SSP, and parental leave tracking
-                </CardDescription>
-              </div>
-              {ukReport && (
-                <Link
-                  href="/reports"
-                  className="shrink-0 text-sm font-medium text-brand hover:underline"
-                >
-                  Open reports →
-                </Link>
-              )}
-            </div>
-          </CardHeader>
-          <CardContent className="space-y-3 text-sm text-slate">
-            {ukReportLoading ? (
-              <div className="space-y-2 py-2">
-                <Skeleton className="h-4 w-full" />
-                <Skeleton className="h-4 w-3/4" />
-                <Skeleton className="h-4 w-2/3" />
-              </div>
-            ) : ukReport ? (
-              <>
-                <p>Holiday usage rows: <strong>{ukReport.holidayUsage.length}</strong></p>
-                <p className="flex flex-wrap items-center gap-1">
-                  Bradford triggers above {ukReport.absenceTrigger.threshold}:{" "}
-                  <strong>{ukReport.absenceTrigger.rows.filter((r) => r.flagged).length}</strong>
-                  <TermHint term="bradford" />
-                </p>
-                <p className="flex flex-wrap items-center gap-1">
-                  Employees on SSP today: <strong>{peopleOnSspToday(ukReport.sspLiability)}</strong>
-                  <TermHint term="ssp" />
-                </p>
-                <p>Active parental leave cases: <strong>{ukReport.parentalTracker.length}</strong></p>
-              </>
-            ) : null}
-          </CardContent>
-        </Card>
-      )}
+      <SettingsSection id="account" title="Account">
+        <SettingsRow title="Organisation" description={userRole && `Your role is ${enumLabel(userRole)}.`}>
+          <span className="text-[15px] font-medium text-ink">{orgName ?? "Not set"}</span>
+        </SettingsRow>
+        <SettingsRow title="Profile and account" description="Edit your name, change your password.">
+          <Link href="/settings/profile" className={LINK_BUTTON}>Edit profile</Link>
+        </SettingsRow>
+        {isAdmin && (
+          <SettingsRow title="Billing and plan" description="Manage your subscription, invoices and payment method.">
+            <Link href="/settings/billing" className={LINK_BUTTON}>Manage billing</Link>
+          </SettingsRow>
+        )}
+        {isAdmin && assistant?.config.released && (
+          <SettingsRow
+            title="Ask Coverboard"
+            description="The leave assistant: turn it on, add your policy, see questions it couldn't answer."
+          >
+            <Link href="/settings/assistant" className={LINK_BUTTON}>Manage assistant</Link>
+          </SettingsRow>
+        )}
+        {!orgSettings?.hasUkEmployees && leaveYearRow}
+      </SettingsSection>
 
-      {orgSettings && orgSettings.hasUkEmployees && isAdmin && (
-        <Card>
-          <CardHeader>
-            <CardTitle>UK compliance settings</CardTitle>
-            <CardDescription>Company-level UK leave and residency controls</CardDescription>
-          </CardHeader>
-          <CardContent className="space-y-4">
-            <p className="rounded-md bg-mist px-3 py-2 text-xs text-slate">
-              Holiday records (leave taken, carry-over and holiday pay) are kept
-              for at least 6 years, as employers have had to since 6 April 2026,
-              including for people who&apos;ve left. People marked as left are
-              removed 6 years after leaving.
-            </p>
-            <label className="flex cursor-pointer items-center justify-between gap-4 rounded-lg border border-line p-4 transition-colors hover:bg-mist">
-              <span className="text-sm font-semibold text-ink">
-                Annual leave includes bank holidays
-              </span>
-              <span className="relative inline-flex shrink-0">
-                <input
-                  type="checkbox"
-                  className="peer sr-only"
-                  checked={orgSettings.ukBankHolidayInclusive}
-                  onChange={(e) => saveOrgSettings({ ukBankHolidayInclusive: e.target.checked })}
-                />
-                <span className="h-6 w-11 rounded-full bg-flax transition-colors peer-checked:bg-brand peer-focus-visible:ring-2 peer-focus-visible:ring-brand peer-focus-visible:ring-offset-2" />
-                <span className="absolute left-0.5 top-0.5 h-5 w-5 rounded-full bg-paper shadow-quiet transition-transform peer-checked:translate-x-5" />
-              </span>
-            </label>
-            <Select
-              id="ukRegion"
-              label="UK bank holiday region"
-              value={orgSettings.ukBankHolidayRegion}
-              onChange={(e) => saveOrgSettings({ ukBankHolidayRegion: e.target.value as OrgSettings["ukBankHolidayRegion"] })}
-              options={[
-                { value: "ENGLAND_WALES", label: "England & Wales" },
-                { value: "SCOTLAND", label: "Scotland" },
-                { value: "NORTHERN_IRELAND", label: "Northern Ireland" },
-              ]}
-            />
-            <div
-              className={cn(
-                "rounded-lg border transition-colors",
-                orgSettings.ukCarryOverEnabled
-                  ? "border-brand/25 bg-brand-wash/40"
-                  : "border-line bg-mist/60"
-              )}
+      {orgSettings && (isAdmin || (canManage && orgSettings.regionsEnabled)) && (
+        <SettingsSection id="cover" title="Cover">
+          {isAdmin && (
+            <SettingsRow
+              title="Cover by location"
+              description="Group employees by location, set minimum cover levels, and see cover warnings on the calendar and leave reviews."
+              compact
             >
-              <label
-                className={cn(
-                  "flex cursor-pointer items-center justify-between gap-4 rounded-lg p-4 transition-colors",
-                  orgSettings.ukCarryOverEnabled
-                    ? "hover:bg-brand-wash"
-                    : "hover:bg-mist"
-                )}
-              >
-                <div className="space-y-0.5">
-                  <p className="text-sm font-semibold text-ink">
-                    Enable carry-over
-                  </p>
-                  <p className="text-xs text-stone">
-                    Let employees roll unused annual leave into the next leave
-                    year. Turn on to configure the limit and expiry below.
-                  </p>
-                </div>
-                <span className="relative inline-flex shrink-0">
-                  <input
-                    type="checkbox"
-                    className="peer sr-only"
-                    checked={orgSettings.ukCarryOverEnabled}
-                    onChange={(e) =>
-                      saveOrgSettings({
-                        ukCarryOverEnabled: e.target.checked,
-                        // Off keeps the limit for next time. A limit of 0 (saved
-                        // when switching off used to clear it) starts at 1.
-                        ...(e.target.checked && orgSettings.ukCarryOverMax === 0 ? { ukCarryOverMax: 1 } : {}),
-                      })
-                    }
-                  />
-                  <span className="h-6 w-11 rounded-full bg-flax transition-colors peer-checked:bg-brand peer-focus-visible:ring-2 peer-focus-visible:ring-brand peer-focus-visible:ring-offset-2" />
-                  <span className="absolute left-0.5 top-0.5 h-5 w-5 rounded-full bg-paper shadow-quiet transition-transform peer-checked:translate-x-5" />
-                </span>
-              </label>
+              <Switch
+                label="Cover by location"
+                checked={orgSettings.regionsEnabled}
+                onChange={(on) => {
+                  if (on) setConfirmRegionsEnable(true);
+                  else void saveOrgSettings({ regionsEnabled: false });
+                }}
+              />
+            </SettingsRow>
+          )}
+          {orgSettings.regionsEnabled && (
+            <SettingsRow
+              title="Locations"
+              description="Choose who works where and how many people each shift needs."
+              nested={isAdmin}
+            >
+              <Link href="/settings/regions" className={LINK_BUTTON}>Manage locations</Link>
+            </SettingsRow>
+          )}
+        </SettingsSection>
+      )}
 
-              {orgSettings.ukCarryOverEnabled && (
-                <div className="space-y-4 border-t border-brand/25 p-4">
+      {orgSettings?.hasUkEmployees && isAdmin && (
+        <SettingsSection id="holiday-rules" title="Holiday rules">
+          {leaveYearRow}
+          <SettingsRow title="Annual leave includes bank holidays" compact>
+            <Switch
+              label="Annual leave includes bank holidays"
+              checked={orgSettings.ukBankHolidayInclusive}
+              onChange={(on) => void saveOrgSettings({ ukBankHolidayInclusive: on })}
+            />
+          </SettingsRow>
+          <SettingsRow title="UK bank holiday region" htmlFor="ukRegion">
+            <div className="min-w-0 flex-1">
+              <Select
+                id="ukRegion"
+                className="sm:text-[15px]"
+                value={orgSettings.ukBankHolidayRegion}
+                onChange={(e) => saveOrgSettings({ ukBankHolidayRegion: e.target.value as OrgSettings["ukBankHolidayRegion"] })}
+                options={[
+                  { value: "ENGLAND_WALES", label: "England & Wales" },
+                  { value: "SCOTLAND", label: "Scotland" },
+                  { value: "NORTHERN_IRELAND", label: "Northern Ireland" },
+                ]}
+              />
+            </div>
+          </SettingsRow>
+          <SettingsRow
+            title="Carry-over"
+            description="Let employees roll unused annual leave into the next leave year."
+            compact
+          >
+            <Switch
+              label="Carry-over"
+              checked={orgSettings.ukCarryOverEnabled}
+              onChange={(on) =>
+                void saveOrgSettings({
+                  ukCarryOverEnabled: on,
+                  // Off keeps the limit for next time. A limit of 0 (saved
+                  // when switching off used to clear it) starts at 1.
+                  ...(on && orgSettings.ukCarryOverMax === 0 ? { ukCarryOverMax: 1 } : {}),
+                })
+              }
+            />
+          </SettingsRow>
+          {orgSettings.ukCarryOverEnabled && (
+            <>
+              <SettingsRow
+                title="Most days someone can carry over"
+                htmlFor="carryOverMax"
+                description="From 0 to 8."
+                nested
+                compact
+              >
+                <div className="w-[88px]">
                   <Input
                     id="carryOverMax"
-                    label="Carry-over max days (0-8)"
+                    className="sm:text-[15px]"
                     type="number"
                     min="0"
                     max="8"
@@ -1051,310 +936,209 @@ export default function SettingsPage() {
                       }
                     }}
                   />
-                  <div className="grid grid-cols-2 gap-3">
-                    <Select
-                      id="carryOverExpiryMonth"
-                      label="Expiry month"
-                      value={String(orgSettings.ukCarryOverExpiryMonth)}
-                      onChange={(e) => {
-                        const month = parseInt(e.target.value, 10);
-                        const last = lastExpiryDay(month);
-                        if (orgSettings.ukCarryOverExpiryDay > last) {
-                          const label = MONTH_OPTIONS.find((o) => o.value === String(month))?.label ?? "";
-                          setExpiryDayDraft(String(last));
-                          void saveOrgSettings(
-                            { ukCarryOverExpiryMonth: month, ukCarryOverExpiryDay: last },
-                            `Expiry moved to ${last} ${label}, the last day it can fall on in ${label}.`
-                          );
-                        } else {
-                          void saveOrgSettings({ ukCarryOverExpiryMonth: month });
-                        }
-                      }}
-                      options={MONTH_OPTIONS}
-                    />
-                    <Input
-                      id="carryOverExpiryDay"
-                      label="Expiry day"
-                      type="number"
-                      min="1"
-                      max={String(lastExpiryDay(orgSettings.ukCarryOverExpiryMonth))}
-                      value={expiryDayDraft ?? String(orgSettings.ukCarryOverExpiryDay)}
-                      onChange={(e) => setExpiryDayDraft(e.target.value)}
-                      onBlur={(e) => {
-                        const val = Number(e.target.value);
-                        const problem =
-                          e.target.value.trim() === ""
-                            ? expiryDateError(orgSettings.ukCarryOverExpiryMonth, NaN)
-                            : expiryDateError(orgSettings.ukCarryOverExpiryMonth, val);
-                        if (problem) {
-                          toast(problem, "error");
-                          setExpiryDayDraft(String(orgSettings.ukCarryOverExpiryDay));
-                          return;
-                        }
-                        if (val !== orgSettings.ukCarryOverExpiryDay) {
-                          saveOrgSettings({ ukCarryOverExpiryDay: val });
-                        }
-                      }}
-                    />
-                  </div>
-                  <p className="text-xs text-stone">
-                    {(() => {
-                      const year = leaveYearOf(new Date(), savedLeaveYear);
-                      const e = companyCarryOverExpiry(
-                        year,
-                        savedLeaveYear,
-                        orgSettings.ukCarryOverExpiryMonth,
-                        orgSettings.ukCarryOverExpiryDay
-                      );
-                      return `Days carried out of ${leaveYearLabel(year, savedLeaveYear)} expire on ${fmtUtcDate(e.expiresOn)}.`;
-                    })()}{" "}
-                    Run year-end rollover from the Reports page when the leave
-                    year closes.
-                  </p>
-                  {(() => {
-                    const year = leaveYearOf(new Date(), savedLeaveYear);
-                    const e = companyCarryOverExpiry(
-                      year,
-                      savedLeaveYear,
-                      orgSettings.ukCarryOverExpiryMonth,
-                      orgSettings.ukCarryOverExpiryDay
-                    );
-                    const next = leaveYearLabel(year + 1, savedLeaveYear);
-                    if (e.wholeNextYear) {
-                      return (
-                        <p className="rounded-md bg-rest-wash px-3 py-2 text-xs text-rest">
-                          Carried days last the whole of {next}. Many teams pick a
-                          date a few months into the year, such as{" "}
-                          {(() => {
-                            const ns = leaveYearBounds(year + 1, savedLeaveYear).start;
-                            return new Date(
-                              Date.UTC(ns.getUTCFullYear(), ns.getUTCMonth() + 3, ns.getUTCDate()) - 86_400_000
-                            ).toLocaleDateString("en-GB", { day: "numeric", month: "long", timeZone: "UTC" });
-                          })()}
-                          .
-                        </p>
-                      );
-                    }
-                    if (e.withinFirstMonth) {
-                      return (
-                        <p className="rounded-md bg-rest-wash px-3 py-2 text-xs text-rest">
-                          That&apos;s less than a month into {next}, so people have
-                          little time to use carried days.
-                        </p>
-                      );
-                    }
-                    return null;
-                  })()}
                 </div>
-              )}
-            </div>
-            <Select
-              id="dataResidency"
-              label="Data residency"
-              value={orgSettings.dataResidency}
-              disabled
-              options={[
-                { value: "UK", label: "UK" },
-                { value: "EU", label: "EU" },
-                { value: "US", label: "US" },
-              ]}
-            />
-            <p className="text-xs text-stone">
-              Data residency is set for your workspace and cannot be changed
-              from this page.
-            </p>
-            {orgSettings.dataResidency === "UK" && (
-              <div className="rounded bg-available-wash p-2 text-xs font-medium text-available">
-                Data stored in UK servers.
-              </div>
-            )}
-          </CardContent>
-        </Card>
+                <span className="text-[15px] text-slate">days</span>
+              </SettingsRow>
+              <SettingsRow
+                title="Carried days expire on"
+                description={`Days carried out of ${leaveYearLabel(carryYear, savedLeaveYear)} expire on this date in ${carryExpiry.expiresOn.getUTCFullYear()}. Run the year-end rollover from Reports when the leave year closes.`}
+                nested
+                below={
+                  carryExpiry.wholeNextYear ? (
+                    <p className="rounded-md bg-rest-wash px-3 py-2 text-xs text-rest">
+                      Carried days last the whole of {nextYearLabel}. Many teams pick a
+                      date a few months into the year, such as{" "}
+                      {new Date(
+                        Date.UTC(nextYearStart.getUTCFullYear(), nextYearStart.getUTCMonth() + 3, nextYearStart.getUTCDate()) - 86_400_000
+                      ).toLocaleDateString("en-GB", { day: "numeric", month: "long", timeZone: "UTC" })}
+                      .
+                    </p>
+                  ) : carryExpiry.withinFirstMonth ? (
+                    <p className="rounded-md bg-rest-wash px-3 py-2 text-xs text-rest">
+                      That&apos;s less than a month into {nextYearLabel}, so people have
+                      little time to use carried days.
+                    </p>
+                  ) : null
+                }
+              >
+                <div className="w-[88px] shrink-0">
+                  <Input
+                    id="carryOverExpiryDay"
+                    aria-label="Expiry day"
+                    className="sm:text-[15px]"
+                    type="number"
+                    min="1"
+                    max={String(lastExpiryDay(orgSettings.ukCarryOverExpiryMonth))}
+                    value={expiryDayDraft ?? String(orgSettings.ukCarryOverExpiryDay)}
+                    onChange={(e) => setExpiryDayDraft(e.target.value)}
+                    onBlur={(e) => {
+                      const val = Number(e.target.value);
+                      const problem =
+                        e.target.value.trim() === ""
+                          ? expiryDateError(orgSettings.ukCarryOverExpiryMonth, NaN)
+                          : expiryDateError(orgSettings.ukCarryOverExpiryMonth, val);
+                      if (problem) {
+                        toast(problem, "error");
+                        setExpiryDayDraft(String(orgSettings.ukCarryOverExpiryDay));
+                        return;
+                      }
+                      if (val !== orgSettings.ukCarryOverExpiryDay) {
+                        saveOrgSettings({ ukCarryOverExpiryDay: val });
+                      }
+                    }}
+                  />
+                </div>
+                <div className="min-w-0 flex-1">
+                  <Select
+                    id="carryOverExpiryMonth"
+                    aria-label="Expiry month"
+                    className="sm:text-[15px]"
+                    value={String(orgSettings.ukCarryOverExpiryMonth)}
+                    onChange={(e) => {
+                      const month = parseInt(e.target.value, 10);
+                      const last = lastExpiryDay(month);
+                      if (orgSettings.ukCarryOverExpiryDay > last) {
+                        const label = MONTH_OPTIONS.find((o) => o.value === String(month))?.label ?? "";
+                        setExpiryDayDraft(String(last));
+                        void saveOrgSettings(
+                          { ukCarryOverExpiryMonth: month, ukCarryOverExpiryDay: last },
+                          `Expiry moved to ${last} ${label}, the last day it can fall on in ${label}.`
+                        );
+                      } else {
+                        void saveOrgSettings({ ukCarryOverExpiryMonth: month });
+                      }
+                    }}
+                    options={MONTH_OPTIONS}
+                  />
+                </div>
+              </SettingsRow>
+            </>
+          )}
+        </SettingsSection>
       )}
-      </div>
 
-      {orgSettings?.hasUkEmployees && earningsCoverage && canManage && (
-        <Card className="col-span-full">
-          <CardHeader>
-            <div className="flex items-start justify-between gap-3">
-              <div className="min-w-0 space-y-2">
-                <CardTitle className="flex items-center gap-2">
-                  <Banknote className="h-5 w-5 shrink-0 text-brand" />
-                  Holiday pay earnings history
-                </CardTitle>
-                <CardDescription>
-                  UK law requires holiday pay to reflect normal remuneration
-                  (basic + regular overtime + commission + shift allowances)
-                  averaged over the last 52 paid weeks. Employees without
-                  earnings history will fall back to basic salary only.
-                </CardDescription>
-              </div>
-            </div>
-          </CardHeader>
-          <CardContent>
-            <EarningsCoveragePanel employees={earningsCoverage} />
-          </CardContent>
-        </Card>
-      )}
-
-      {/* Leave types (admin only) */}
       {isAdmin && (
-        <Card className="col-span-full">
-        <CardHeader>
-          <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between sm:gap-4">
-            <div className="min-w-0 flex-1 space-y-1.5">
-              <CardTitle>Leave types</CardTitle>
-              <CardDescription>
-                Configure the types of leave available in your organisation
-              </CardDescription>
-            </div>
+        <SettingsSection
+          id="leave-types"
+          title="Leave types"
+          action={
             <Button
-              size="sm"
-              className="shrink-0 sm:mt-0.5"
+              className="shrink-0 px-4"
               onClick={() => setShowAdd(true)}
               disabled={!canCreateCustomLeaveType}
-              title={
-                canCreateCustomLeaveType
-                  ? undefined
-                  : "Custom leave types are a Scale-tier feature"
-              }
+              title={canCreateCustomLeaveType ? undefined : "Custom leave types are a Scale-tier feature"}
             >
-              <Plus className="mr-1 h-3.5 w-3.5" />
-              Add type
+              Add leave type
             </Button>
-          </div>
-          {!canCreateCustomLeaveType && (
-            <p className="mt-2 text-xs text-stone">
-              Editing the leave types below is available on every plan.
-              Creating new custom types is a{" "}
-              <Link
-                href="/settings/billing/change-plan"
-                className="font-medium text-brand hover:text-brand-pressed"
-              >
-                Scale-plan feature
-              </Link>
-              .
-            </p>
-          )}
-        </CardHeader>
-        <CardContent>
+          }
+          note={
+            !canCreateCustomLeaveType && (
+              <>
+                Editing the leave types below is available on every plan.
+                Creating new custom types is a{" "}
+                <Link
+                  href="/settings/billing/change-plan"
+                  className="font-medium text-brand hover:text-brand-pressed"
+                >
+                  Scale-plan feature
+                </Link>
+                .
+              </>
+            )
+          }
+        >
           {needsUkStatutorySetup && (
-            <div className="mb-4 flex flex-col gap-3 rounded-md border border-rest/25 bg-rest-wash p-4 text-sm text-rest sm:flex-row sm:items-center sm:justify-between">
-              <div className="flex gap-3">
-                <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-rest" />
-                <p>
-                  UK statutory leave types (SSP, maternity, paternity, and
-                  others) are not enabled yet. Enable them to match what you
-                  selected during onboarding.
-                </p>
-              </div>
+            <SettingsRow
+              title="UK statutory leave types"
+              description="SSP, maternity, paternity and others aren't enabled yet. Enable them to match what you selected during onboarding."
+            >
+              <Badge variant="warning">Not enabled</Badge>
               <Button
-                size="sm"
-                className="shrink-0"
+                className="px-4"
                 disabled={enablingUkStatutory}
                 onClick={() => void handleEnableUkStatutory()}
               >
-                {enablingUkStatutory ? "Enabling…" : "Enable UK statutory types"}
+                {enablingUkStatutory ? "Enabling…" : "Enable"}
               </Button>
-            </div>
+            </SettingsRow>
           )}
           {loading ? (
-            <div className="space-y-2">
-              {Array.from({ length: 3 }).map((_, i) => (
-                <div key={i} className="flex items-center justify-between rounded-lg border border-line p-3">
-                  <div className="flex items-center gap-3">
-                    <Skeleton className="h-4 w-4 rounded-full" />
-                    <Skeleton className="h-4 w-28" />
-                  </div>
-                  <div className="flex items-center gap-3">
-                    <Skeleton className="h-3 w-14" />
-                    <Skeleton className="h-5 w-12 rounded-full" />
-                  </div>
+            Array.from({ length: 3 }).map((_, i) => (
+              <div key={i} className="flex items-center justify-between p-4 sm:px-6 sm:py-[18px]">
+                <div className="space-y-2">
+                  <Skeleton className="h-4 w-36" />
+                  <Skeleton className="h-3 w-20" />
                 </div>
-              ))}
-            </div>
+                <Skeleton className="h-11 w-36" />
+              </div>
+            ))
           ) : leaveTypes.length === 0 ? (
-            <p className="py-4 text-center text-sm text-stone">
-              No leave types configured yet.
-            </p>
+            <p className="p-6 text-center text-sm text-stone">No leave types configured yet.</p>
           ) : (
-            <div className="space-y-2">
-              {leaveTypes.map((lt) => (
-                <div
+            leaveTypes.map((lt) => {
+              const term = glossaryKeyForLeaveType(lt.name);
+              return (
+                <SettingsRow
                   key={lt.id}
-                  className="flex items-center justify-between rounded-lg border border-line p-3"
-                >
-                  <div className="flex items-center gap-3">
-                    <div
-                      className="h-4 w-4 rounded-full"
-                      style={{ backgroundColor: leaveTypeColor(lt) }}
-                    />
-                    <span className="text-sm font-medium">{lt.name}</span>
-                    {glossaryKeyForLeaveType(lt.name) && <TermHint term={glossaryKeyForLeaveType(lt.name)!} />}
-                  </div>
-                  <div className="flex items-center gap-2 sm:gap-3">
-                    <span className="text-xs text-stone">
-                      {allowanceLabel(lt)}
+                  compact
+                  title={
+                    <span className="flex items-start gap-2.5">
+                      <span
+                        aria-hidden="true"
+                        className="mt-1.5 h-2.5 w-2.5 shrink-0 rounded-full"
+                        style={{ backgroundColor: leaveTypeColor(lt) }}
+                      />
+                      <span className="min-w-0">
+                        {lt.name}
+                        {term && <TermHint term={term} className="ml-1" />}
+                      </span>
                     </span>
-                    <Badge variant={lt.isPaid ? "success" : "outline"}>
-                      {lt.isPaid ? "Paid" : "Unpaid"}
-                    </Badge>
-                    <Button
-                      size="sm"
-                      variant="outline"
-                      onClick={() => openEditType(lt)}
-                      title="Edit"
-                    >
-                      <Pencil className="h-3.5 w-3.5" />
-                    </Button>
-                    <Button
-                      size="sm"
-                      variant="outline"
-                      onClick={() => handleDeleteLeaveType(lt)}
-                      title="Delete"
-                      className="text-short hover:bg-short-wash"
-                    >
-                      <Trash2 className="h-3.5 w-3.5" />
-                    </Button>
-                  </div>
-                </div>
-              ))}
-            </div>
+                  }
+                  description={allowanceLabel(lt)}
+                >
+                  <Badge variant={lt.isPaid ? "success" : "default"}>{lt.isPaid ? "Paid" : "Unpaid"}</Badge>
+                  <Button
+                    variant="outline"
+                    className="w-11 px-0 text-slate"
+                    onClick={() => openEditType(lt)}
+                    title="Edit"
+                    aria-label={`Edit ${lt.name}`}
+                  >
+                    <Pencil className="h-4 w-4" />
+                  </Button>
+                  <Button
+                    variant="outline"
+                    className="w-11 px-0 text-slate"
+                    onClick={() => handleDeleteLeaveType(lt)}
+                    title="Delete"
+                    aria-label={`Delete ${lt.name}`}
+                  >
+                    <Trash2 className="h-4 w-4" />
+                  </Button>
+                </SettingsRow>
+              );
+            })
           )}
-        </CardContent>
-        </Card>
+        </SettingsSection>
       )}
 
-      {/* Country policies */}
       {isAdmin && (
-        <Card className="col-span-full">
-          <CardHeader>
-            <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between sm:gap-4">
-              <div className="min-w-0 flex-1 space-y-1.5">
-                <CardTitle>Country policies</CardTitle>
-                <CardDescription>
-                  Override statutory allowances and carry-over per leave type
-                  and country. Applies to employees with the matching country
-                  code.
-                </CardDescription>
-              </div>
-              <Button
-                size="sm"
-                className="shrink-0 sm:mt-0.5"
-                onClick={() => setShowAddPolicy(true)}
-              >
-                <Plus className="mr-1 h-3.5 w-3.5" />
-                Add policy
-              </Button>
-            </div>
-          </CardHeader>
-          <CardContent>
-            {policies.length === 0 ? (
-              <p className="py-4 text-center text-sm text-stone">
-                No country policies defined. Leave types fall back to their
-                default allowance.
-              </p>
-            ) : (
+        <SettingsSection
+          id="country-policies"
+          title="Country policies"
+          action={
+            <Button variant="outline" className="shrink-0 px-4" onClick={() => setShowAddPolicy(true)}>
+              Add policy
+            </Button>
+          }
+          note="Override allowances and carry-over for employees in a particular country."
+        >
+          {policies.length === 0 ? (
+            <p className="p-4 text-sm text-stone sm:px-6 sm:py-[18px]">
+              None set, so leave types use their default allowance.
+            </p>
+          ) : (
+            <div className="p-4 sm:px-6 sm:py-[18px]">
               <div className="overflow-x-auto">
                 <table className="w-full text-sm">
                   <thead>
@@ -1372,7 +1156,7 @@ export default function SettingsPage() {
                         <td className="py-2.5 pr-4">
                           <div className="flex items-center gap-2">
                             <div
-                              className="h-3 w-3 rounded-full"
+                              className="h-3 w-3 shrink-0 rounded-full"
                               style={{ backgroundColor: leaveTypeColor(p.leaveType) }}
                             />
                             <span className="font-medium text-ink">
@@ -1388,20 +1172,9 @@ export default function SettingsPage() {
                             type="number"
                             min="0"
                             max="365"
+                            aria-label={`${p.leaveType.name} (${p.countryCode}): annual allowance in days`}
                             defaultValue={p.annualAllowance}
-                            onBlur={async (e) => {
-                              const input = e.currentTarget;
-                              // Number, not parseInt: 12.5 has to be refused, not saved as 12.
-                              const next = typedNumber(input.value);
-                              // A refused or empty value goes back to what's saved.
-                              if (isNaN(next)) {
-                                input.value = String(p.annualAllowance);
-                                return;
-                              }
-                              if (next !== p.annualAllowance && !(await handleUpdatePolicy(p.id, { annualAllowance: next }))) {
-                                input.value = String(p.annualAllowance);
-                              }
-                            }}
+                            onBlur={(e) => void savePolicyDays(e.currentTarget, p, "annualAllowance")}
                             className="w-20 rounded border border-line px-2 py-1 text-right tabular-nums text-sm focus:border-brand focus:outline-none"
                           />
                         </td>
@@ -1410,20 +1183,9 @@ export default function SettingsPage() {
                             type="number"
                             min="0"
                             max="365"
+                            aria-label={`${p.leaveType.name} (${p.countryCode}): carry-over max in days`}
                             defaultValue={p.carryOverMax}
-                            onBlur={async (e) => {
-                              const input = e.currentTarget;
-                              // Number, not parseInt: 12.5 has to be refused, not saved as 12.
-                              const next = typedNumber(input.value);
-                              // A refused or empty value goes back to what's saved.
-                              if (isNaN(next)) {
-                                input.value = String(p.carryOverMax);
-                                return;
-                              }
-                              if (next !== p.carryOverMax && !(await handleUpdatePolicy(p.id, { carryOverMax: next }))) {
-                                input.value = String(p.carryOverMax);
-                              }
-                            }}
+                            onBlur={(e) => void savePolicyDays(e.currentTarget, p, "carryOverMax")}
                             className="w-20 rounded border border-line px-2 py-1 text-right tabular-nums text-sm focus:border-brand focus:outline-none"
                           />
                         </td>
@@ -1443,313 +1205,277 @@ export default function SettingsPage() {
                   </tbody>
                 </table>
               </div>
-            )}
-          </CardContent>
-        </Card>
+            </div>
+          )}
+        </SettingsSection>
+      )}
+
+      {canManage && orgSettings?.hasUkEmployees && earningsCoverage && (
+        <SettingsSection id="holiday-pay" title="Holiday pay">
+          <EarningsCoverageRows employees={earningsCoverage} />
+        </SettingsSection>
+      )}
+
+      {canManage && (ukReportLoading || ukReport || (isAdmin && orgSettings?.hasUkEmployees)) && (
+        <SettingsSection id="compliance" title="Compliance and records">
+          {(ukReportLoading || ukReport) && (
+            <SettingsRow
+              title="UK compliance"
+              description={
+                ukReportLoading || !ukReport ? (
+                  <Skeleton className="h-4 w-64 max-w-full" />
+                ) : (
+                  <>
+                    {people(ukReport.absenceTrigger.rows.filter((r) => r.flagged).length)} over the Bradford
+                    trigger <TermHint term="bradford" />, {peopleOnSspToday(ukReport.sspLiability)} on SSP today{" "}
+                    <TermHint term="ssp" />, {ukReport.parentalTracker.length} on parental leave.
+                  </>
+                )
+              }
+            >
+              <Link href="/reports" className={LINK_BUTTON}>Open reports</Link>
+            </SettingsRow>
+          )}
+          {orgSettings?.hasUkEmployees && isAdmin && (
+            <>
+              <SettingsRow
+                title="Holiday records"
+                description="Leave taken, carry-over and holiday pay are kept for at least 6 years. People marked as left are removed 6 years after leaving."
+              >
+                <span className="text-[15px] font-medium text-ink">Kept for 6 years</span>
+              </SettingsRow>
+              <SettingsRow title="Data residency" description="Set for your workspace. It can't be changed here.">
+                <span className="text-[15px] font-medium text-ink">{orgSettings.dataResidency}</span>
+              </SettingsRow>
+            </>
+          )}
+        </SettingsSection>
       )}
 
       {/* Integrations are set up by admins and managers, not staff. */}
       {canManage && (
-        <>
-        {/* Slack integration */}
-        <Card>
-          <CardHeader>
-            <div className="flex items-center justify-between">
-              <div>
-                <CardTitle className="flex items-center gap-2 mb-2">
-                  <MessageSquare className="h-5 w-5" />
-                  Slack Integration
-                </CardTitle>
-                <CardDescription>
-                  Connect your team&apos;s Slack workspace for leave commands and notifications
-                </CardDescription>
-              </div>
-              {slackStatus?.connected ? (
-                <Badge variant="success" className="flex items-center gap-1">
-                  <CheckCircle className="h-3 w-3" />
-                  Connected
-                </Badge>
-              ) : slackStatus?.configured ? (
-                <Badge variant="outline">Not connected</Badge>
+        <SettingsSection id="integrations" title="Integrations">
+          <SettingsRow
+            title="Slack"
+            description={
+              slackStatus?.connected ? (
+                <>
+                  Connected{slackStatus.teamName && ` to ${slackStatus.teamName}`} as @{slackStatus.botName}
+                  {slackStatus.connectedBy && `, by ${slackStatus.connectedBy}`}.
+                </>
               ) : (
-                <Badge variant="outline">Not available</Badge>
-              )}
-            </div>
-          </CardHeader>
-          <CardContent>
-            {slackStatus?.connected ? (
-              <div className="space-y-3">
-                <div className="flex items-center justify-between text-sm">
-                  <span className="text-stone">Bot name</span>
-                  <span className="font-medium">@{slackStatus.botName}</span>
-                </div>
-                {slackStatus.teamName && (
-                  <div className="flex items-center justify-between text-sm">
-                    <span className="text-stone">Workspace</span>
-                    <span className="font-medium">{slackStatus.teamName}</span>
-                  </div>
-                )}
-                {slackStatus.connectedBy && (
-                  <div className="flex items-center justify-between text-sm">
-                    <span className="text-stone">Connected by</span>
-                    <span className="font-medium">{slackStatus.connectedBy}</span>
-                  </div>
-                )}
+                <>
+                  Leave commands and approval notifications in your team&apos;s Slack workspace.
+                  {slackStatus?.configured &&
+                    (isAdmin
+                      ? " Slack may show a “not yet reviewed” notice during install. That's expected and safe to continue."
+                      : " Ask an admin to connect Slack.")}
+                  {slackStatus && !slackStatus.configured && <NotAvailable name="Slack" />}
+                </>
+              )
+            }
+            below={!slackStatus?.connected && slackStatus?.error && <p className="text-sm text-short">{slackStatus.error}</p>}
+          >
+            <IntegrationBadge status={slackStatus} />
+            {slackStatus?.connected && isAdmin && (
+              <Button
+                variant="outline"
+                className="px-4 text-short hover:bg-short-wash"
+                disabled={disconnectingSlack}
+                onClick={async () => {
+                  setDisconnectingSlack(true);
+                  try {
+                    const res = await fetch("/api/slack/disconnect", { method: "POST" });
+                    if (res.ok) {
+                      toast("Slack disconnected", "success");
+                      setSlackStatus({
+                        configured: true,
+                        connected: false,
+                        botName: null,
+                        teamName: null,
+                        channel: null,
+                        connectedBy: null,
+                      });
+                    } else {
+                      toast("Failed to disconnect Slack", "error");
+                    }
+                  } catch {
+                    toast("Failed to disconnect Slack", "error");
+                  } finally {
+                    setDisconnectingSlack(false);
+                  }
+                }}
+              >
+                {disconnectingSlack ? "Disconnecting…" : "Disconnect Slack"}
+              </Button>
+            )}
+            {slackStatus?.configured && !slackStatus.connected && isAdmin && (
+              <Button variant="outline" className="px-4" onClick={() => { window.location.href = "/api/slack/connect"; }}>
+                Connect Slack
+              </Button>
+            )}
+          </SettingsRow>
+          {slackStatus?.connected && (
+            <>
+              <SettingsRow
+                title="Notification channel"
+                htmlFor={isAdmin ? "slackChannel" : undefined}
+                description={isAdmin && `Invite the bot to this channel first (/invite @${slackStatus.botName}).`}
+                nested
+              >
                 {isAdmin ? (
-                  <div className="space-y-2">
-                    <label className="block text-sm font-medium text-slate">
-                      Notification channel
-                    </label>
-                    <div className="flex gap-2">
+                  <>
+                    <div className="min-w-0 flex-1">
                       <Input
                         id="slackChannel"
                         type="text"
                         placeholder="#time-off"
+                        className="sm:text-[15px]"
                         value={slackChannelInput}
                         onChange={(e) => setSlackChannelInput(e.target.value)}
                       />
-                      <Button
-                        type="button"
-                        variant="outline"
-                        size="sm"
-                        disabled={savingSlackChannel || !slackChannelInput.trim()}
-                        onClick={async () => {
-                          setSavingSlackChannel(true);
-                          try {
-                            const res = await fetch("/api/slack/channel", {
-                              method: "PATCH",
-                              headers: { "Content-Type": "application/json" },
-                              body: JSON.stringify({ channel: slackChannelInput.trim() }),
-                            });
-                            if (res.ok) {
-                              toast("Notification channel updated", "success");
-                              await refreshSlackStatus();
-                            } else {
-                              const data = await res.json();
-                              toast(data.error ?? "Failed to update channel", "error");
-                            }
-                          } catch {
-                            toast("Failed to update channel", "error");
-                          } finally {
-                            setSavingSlackChannel(false);
-                          }
-                        }}
-                      >
-                        {savingSlackChannel ? "Saving…" : "Save"}
-                      </Button>
                     </div>
-                    <p className="text-xs text-stone">
-                      Invite the bot to this channel first ({`/invite @${slackStatus.botName}`}).
-                    </p>
-                  </div>
+                    <Button
+                      type="button"
+                      variant="outline"
+                      className="px-4"
+                      disabled={savingSlackChannel || !slackChannelInput.trim()}
+                      onClick={async () => {
+                        setSavingSlackChannel(true);
+                        try {
+                          const res = await fetch("/api/slack/channel", {
+                            method: "PATCH",
+                            headers: { "Content-Type": "application/json" },
+                            body: JSON.stringify({ channel: slackChannelInput.trim() }),
+                          });
+                          if (res.ok) {
+                            toast("Notification channel updated", "success");
+                            await refreshSlackStatus();
+                          } else {
+                            const data = await res.json();
+                            toast(data.error ?? "Failed to update channel", "error");
+                          }
+                        } catch {
+                          toast("Failed to update channel", "error");
+                        } finally {
+                          setSavingSlackChannel(false);
+                        }
+                      }}
+                    >
+                      {savingSlackChannel ? "Saving…" : "Save"}
+                    </Button>
+                  </>
                 ) : (
-                  <div className="flex items-center justify-between text-sm">
-                    <span className="text-stone">Notification channel</span>
-                    <span className="font-medium">{slackStatus.channel}</span>
-                  </div>
+                  <span className="text-[15px] font-medium text-ink">{slackStatus.channel ?? "Not set"}</span>
                 )}
-                <div className="mt-3 rounded-lg bg-mist p-3">
-                  <p className="text-xs font-medium text-slate mb-2">Available commands:</p>
-                  <div className="space-y-1 text-xs text-stone">
+              </SettingsRow>
+              <SettingsRow
+                title="Slack commands"
+                nested
+                description={
+                  <>
                     <p><code className="rounded bg-sand px-1">/whosout</code>: see who&apos;s off today and this week</p>
                     <p><code className="rounded bg-sand px-1">/mybalance</code>: check your leave balance</p>
                     <p><code className="rounded bg-sand px-1">/requestleave</code>: submit a leave request from Slack</p>
-                  </div>
-                </div>
-                {isAdmin && (
-                  <Button
-                    variant="outline"
-                    size="sm"
-                    className="text-short hover:text-short hover:bg-short-wash"
-                    disabled={disconnectingSlack}
-                    onClick={async () => {
-                      setDisconnectingSlack(true);
-                      try {
-                        const res = await fetch("/api/slack/disconnect", { method: "POST" });
-                        if (res.ok) {
-                          toast("Slack disconnected", "success");
-                          setSlackStatus({
-                            configured: true,
-                            connected: false,
-                            botName: null,
-                            teamName: null,
-                            channel: null,
-                            connectedBy: null,
-                          });
-                        } else {
-                          toast("Failed to disconnect Slack", "error");
-                        }
-                      } catch {
-                        toast("Failed to disconnect Slack", "error");
-                      } finally {
-                        setDisconnectingSlack(false);
-                      }
-                    }}
-                  >
-                    <Unlink className="mr-1 h-3.5 w-3.5" />
-                    {disconnectingSlack ? "Disconnecting…" : "Disconnect Slack"}
-                  </Button>
-                )}
-              </div>
-            ) : slackStatus?.configured ? (
-              <div className="space-y-3">
-                {slackStatus.error && (
-                  <p className="text-sm text-short">{slackStatus.error}</p>
-                )}
-                <p className="text-sm text-stone">
-                  Connect your company Slack workspace so your team can use leave commands
-                  and receive approval notifications in Slack.
-                </p>
-                {isAdmin ? (
-                  <>
-                    <Button
-                      size="sm"
-                      onClick={() => {
-                        window.location.href = "/api/slack/connect";
-                      }}
-                    >
-                      Connect Slack
-                    </Button>
-                    <p className="text-xs text-stone">
-                      Slack may show a &ldquo;not yet reviewed&rdquo; notice during install. That&apos;s expected and safe to continue.
-                    </p>
                   </>
-                ) : (
-                  <p className="text-xs text-stone">Ask an admin to connect Slack.</p>
+                }
+              />
+            </>
+          )}
+          <SettingsRow
+            title="Jira"
+            description={
+              <>
+                See unfinished tasks when someone goes on leave, and reassign them with one click.
+                {jiraStatus?.connected && (
+                  <>
+                    {" "}Connected to{" "}
+                    <a
+                      href={jiraStatus.siteUrl ?? "#"}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="font-medium text-brand hover:text-brand-pressed"
+                    >
+                      {jiraStatus.siteUrl?.replace("https://", "")}
+                    </a>
+                    {jiraStatus.connectedBy && ` by ${jiraStatus.connectedBy}`}.
+                  </>
                 )}
-              </div>
-            ) : (
-              <div className="rounded-lg border border-line bg-mist/80 p-4">
-                <p className="text-sm text-slate">
-                  Slack isn&apos;t available for your organisation yet.
-                </p>
-                <p className="mt-2 text-xs text-stone">
-                  If Slack is included in your plan,{" "}
-                  <Link href="/help" className="font-medium text-brand hover:text-brand-pressed">
-                    contact support
-                  </Link>{" "}
-                  to request access. Once it&apos;s enabled, an organisation admin can connect your
-                  workspace from this page.
-                </p>
-              </div>
+                {jiraStatus?.configured && !jiraStatus.connected && !isAdmin && " Ask an admin to connect Jira."}
+                {jiraStatus && !jiraStatus.configured && <NotAvailable name="Jira" />}
+              </>
+            }
+          >
+            <IntegrationBadge status={jiraStatus} />
+            {jiraStatus?.connected && isAdmin && (
+              <Button
+                variant="outline"
+                className="px-4 text-short hover:bg-short-wash"
+                disabled={disconnectingJira}
+                onClick={async () => {
+                  setDisconnectingJira(true);
+                  try {
+                    const res = await fetch("/api/jira/disconnect", { method: "POST" });
+                    if (res.ok) {
+                      toast("Jira disconnected", "success");
+                      setJiraStatus({ configured: true, connected: false, siteUrl: null, connectedBy: null });
+                    } else {
+                      toast("Failed to disconnect Jira", "error");
+                    }
+                  } catch {
+                    toast("Failed to disconnect Jira", "error");
+                  } finally {
+                    setDisconnectingJira(false);
+                  }
+                }}
+              >
+                {disconnectingJira ? "Disconnecting…" : "Disconnect Jira"}
+              </Button>
             )}
-          </CardContent>
-        </Card>
+            {jiraStatus?.configured && !jiraStatus.connected && isAdmin && (
+              <Button variant="outline" className="px-4" onClick={() => { window.location.href = "/api/jira/connect"; }}>
+                Connect Jira
+              </Button>
+            )}
+          </SettingsRow>
+        </SettingsSection>
+      )}
 
-        {/* Jira integration */}
-        <Card>
-          <CardHeader>
-            <div className="flex items-center justify-between">
-              <div>
-                <CardTitle className="flex items-center gap-2 mb-2">
-                  <SquareKanban className="h-5 w-5" />
-                  Jira Integration
-                </CardTitle>
-                <CardDescription>
-                  See unfinished tasks when someone goes on leave and reassign with one click
-                </CardDescription>
-              </div>
-              {jiraStatus?.connected ? (
-                <Badge variant="success" className="flex items-center gap-1">
-                  <CheckCircle className="h-3 w-3" />
-                  Connected
-                </Badge>
-              ) : jiraStatus?.configured ? (
-                <Badge variant="outline">Not connected</Badge>
-              ) : (
-                <Badge variant="outline">Not configured</Badge>
-              )}
-            </div>
-          </CardHeader>
-          <CardContent>
-            {jiraStatus?.connected ? (
-              <div className="space-y-3">
-                <div className="flex items-center justify-between text-sm">
-                  <span className="text-stone">Jira site</span>
-                  <a
-                    href={jiraStatus.siteUrl ?? "#"}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="font-medium text-brand hover:text-brand flex items-center gap-1"
-                  >
-                    {jiraStatus.siteUrl?.replace("https://", "")}
-                    <ExternalLink className="h-3 w-3" />
-                  </a>
-                </div>
-                <div className="flex items-center justify-between text-sm">
-                  <span className="text-stone">Connected by</span>
-                  <span className="font-medium">{jiraStatus.connectedBy}</span>
-                </div>
-                <div className="mt-3 rounded-lg bg-mist p-3">
-                  <p className="text-xs font-medium text-slate mb-2">What this enables:</p>
-                  <div className="space-y-1 text-xs text-stone">
-                    <p>Coverage warnings when someone goes on leave with open tasks</p>
-                    <p>Available teammate suggestions for task reassignment</p>
-                    <p>One-click issue reassignment from the leave review screen</p>
-                  </div>
-                </div>
-                {isAdmin && (
-                  <Button
-                    variant="outline"
-                    size="sm"
-                    className="mt-2 text-short hover:text-short hover:bg-short-wash"
-                    disabled={disconnectingJira}
-                    onClick={async () => {
-                      setDisconnectingJira(true);
-                      try {
-                        const res = await fetch("/api/jira/disconnect", { method: "POST" });
-                        if (res.ok) {
-                          toast("Jira disconnected", "success");
-                          setJiraStatus({ configured: true, connected: false, siteUrl: null, connectedBy: null });
-                        } else {
-                          toast("Failed to disconnect Jira", "error");
-                        }
-                      } catch {
-                        toast("Failed to disconnect Jira", "error");
-                      } finally {
-                        setDisconnectingJira(false);
-                      }
-                    }}
-                  >
-                    <Unlink className="mr-1 h-3.5 w-3.5" />
-                    {disconnectingJira ? "Disconnecting..." : "Disconnect Jira"}
-                  </Button>
-                )}
-              </div>
-            ) : jiraStatus?.configured ? (
-              <div className="space-y-3">
-                <p className="text-sm text-stone">
-                  Connect your Jira Cloud site to see coverage warnings when team members go on leave.
-                </p>
-                {isAdmin ? (
-                  <Button
-                    size="sm"
-                    onClick={() => { window.location.href = "/api/jira/connect"; }}
-                  >
-                    Connect Jira
-                  </Button>
-                ) : (
-                  <p className="text-xs text-stone">Ask an admin to connect Jira.</p>
-                )}
-              </div>
-            ) : (
-              <div className="rounded-lg border border-line bg-mist/80 p-4">
-                <p className="text-sm text-slate">
-                  Jira isn&apos;t available for your organisation yet.
-                </p>
-                <p className="mt-2 text-xs text-stone">
-                  If Jira is included in your plan,{" "}
-                  <Link href="/help" className="font-medium text-brand hover:text-brand-pressed">
-                    contact support
-                  </Link>{" "}
-                  to request access. Once it&apos;s enabled, an organisation admin can connect your
-                  site from this page.
-                </p>
-              </div>
-            )}
-          </CardContent>
-        </Card>
-        </>
+      {/* The deletion banner links here. */}
+      {isAdmin && orgSettings && (
+        <SettingsSection id="danger-zone" title="Delete organisation" danger>
+          {orgSettings.deletionScheduledFor ? (
+            <SettingsRow
+              title={<span className="text-short">Account scheduled for deletion</span>}
+              description={
+                <>
+                  Your account will be permanently deleted on{" "}
+                  <strong className="text-ink">{DELETION_DATE_FMT.format(new Date(orgSettings.deletionScheduledFor))}</strong>.
+                  After that date, all team data, leave records and billing history can&apos;t be recovered.
+                </>
+              }
+            >
+              <Button
+                type="button"
+                variant="outline"
+                disabled={cancelingDeletion}
+                onClick={handleCancelDeletion}
+                className="px-4"
+              >
+                {cancelingDeletion ? "Cancelling…" : "Cancel deletion and keep my data"}
+              </Button>
+            </SettingsRow>
+          ) : (
+            <SettingsRow
+              title="Delete account and all data"
+              description="Permanently deletes your organisation. You have 30 days to change your mind."
+            >
+              <Link href="/account/delete" className={cn(LINK_BUTTON, "border-short/30 text-short hover:bg-short-wash")}>
+                Delete account
+              </Link>
+            </SettingsRow>
+          )}
+        </SettingsSection>
       )}
 
       {/* Add leave type dialog */}
@@ -2099,63 +1825,7 @@ export default function SettingsPage() {
           </div>
         </div>
       </Dialog>
-
-      {isAdmin && orgSettings && (
-        orgSettings.deletionScheduledFor ? (
-          <Card id="danger-zone" className="col-span-full scroll-mt-6 border-short/25">
-            <CardHeader>
-              <CardTitle className="text-short">
-                Account scheduled for deletion
-              </CardTitle>
-              <CardDescription>
-                Your organisation is in the 30-day grace period before permanent
-                deletion.
-              </CardDescription>
-            </CardHeader>
-            <CardContent className="space-y-3">
-              <p className="text-sm text-short">
-                Your account is scheduled for permanent deletion on{" "}
-                <strong>
-                  {DELETION_DATE_FMT.format(
-                    new Date(orgSettings.deletionScheduledFor)
-                  )}
-                </strong>
-                . After that date, all team data, leave records, and billing
-                history are irrecoverably deleted.
-              </p>
-              <Button
-                type="button"
-                variant="outline"
-                disabled={cancelingDeletion}
-                onClick={handleCancelDeletion}
-                className="border-short/25 text-short hover:bg-short-wash"
-              >
-                {cancelingDeletion
-                  ? "Cancelling…"
-                  : "Cancel deletion and keep my data"}
-              </Button>
-            </CardContent>
-          </Card>
-        ) : (
-          <Card id="danger-zone" className="col-span-full scroll-mt-6 border-short/25">
-            <CardHeader>
-              <CardTitle className="text-short">Danger zone</CardTitle>
-              <CardDescription>
-                Permanently delete your organisation and all data. A 30-day grace
-                period applies.
-              </CardDescription>
-            </CardHeader>
-            <CardContent>
-              <Link
-                href="/account/delete"
-                className="inline-flex rounded-md border border-short/25 px-4 py-2 text-sm font-medium text-short hover:bg-short-wash"
-              >
-                Delete account and all data →
-              </Link>
-            </CardContent>
-          </Card>
-        )
-      )}
-    </div>
+      </div>
+    </SettingsPage>
   );
 }

@@ -140,7 +140,7 @@ export function RegionalCoverSection() {
         {!loading && !error && data && !data.regionsEnabled && (
           <p className="text-sm text-stone">
             Locations aren&rsquo;t enabled for this organisation. Turn them on
-            in <strong>Settings &rarr; Optional features</strong>{" "}
+            in <strong>Settings &rarr; Cover</strong>{" "}
             to start tracking cover by location.
           </p>
         )}

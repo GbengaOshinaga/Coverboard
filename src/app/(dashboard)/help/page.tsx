@@ -87,7 +87,7 @@ const MANAGER_HOW_TOS: HowTo[] = [
       <>
         Coverboard doesn&apos;t draw up rotas, but it uses your shifts and each
         person&apos;s usual pattern to show who&apos;s covering. Turn on
-        Locations under Optional features in{" "}
+        Cover by location in{" "}
         <Link href="/settings" className={linkCls}>Settings</Link>, then in{" "}
         <Link href="/settings/regions" className={linkCls}>Locations</Link> add
         each location with its minimum cover and use Shifts to add your shift

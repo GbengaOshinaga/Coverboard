@@ -1,7 +1,6 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
-import Link from "next/link";
 import { useSession } from "next-auth/react";
 import { Button } from "@/components/ui/button";
 import {
@@ -17,7 +16,6 @@ import { Dialog } from "@/components/ui/dialog";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useToast } from "@/components/ui/toast";
 import {
-  ArrowLeft,
   Plus,
   Pencil,
   Trash2,
@@ -25,6 +23,7 @@ import {
   Users,
   Clock,
 } from "lucide-react";
+import { SettingsPage } from "@/components/settings/settings-page";
 import { RegionShiftsDialog } from "@/components/settings/region-shifts-dialog";
 import { REGION_PRESET_COLORS } from "@/lib/regionCover";
 
@@ -339,24 +338,10 @@ export default function RegionsSettingsPage() {
   }
 
   return (
-    <div className="max-w-3xl space-y-6">
-      <div>
-        <Link
-          href="/settings"
-          className="inline-flex items-center gap-1 text-sm text-stone hover:text-ink"
-        >
-          <ArrowLeft className="h-4 w-4" />
-          Back to settings
-        </Link>
-        <h1 className="mt-2 text-ink text-headline">
-          Locations
-        </h1>
-        <p className="text-sm text-stone">
-          Group team members by location and set minimum cover
-          levels for each.
-        </p>
-      </div>
-
+    <SettingsPage
+      title="Locations"
+      description="Group team members by location and set minimum cover levels for each."
+    >
       {enabled === false ? (
         <Card className="border-brand/25 bg-brand-wash/40">
           <CardHeader>
@@ -694,6 +679,6 @@ export default function RegionsSettingsPage() {
           </div>
         )}
       </Dialog>
-    </div>
+    </SettingsPage>
   );
 }

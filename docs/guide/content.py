@@ -348,7 +348,7 @@ FEATURES = [
     # ── Cover ──
     dict(id="locations", ch="cover", title="Locations & minimum cover", plan="All plans",
          summary="Group people by location (a care home, a kitchen) and set the minimum number on duty — per day, or per shift once shifts are set up.",
-         how=["Switched on in Settings → Optional features; managed in Settings → Locations.",
+         how=["Switched on in Settings → Cover, and managed from there.",
               "Each location decides whether weekends and bank holidays need cover.",
               "In code and the database these are still called “regions”."],
          code=[("src/app/(dashboard)/settings/regions/page.tsx", "Locations settings"),
@@ -986,7 +986,7 @@ _add("calendar", how=["Weeks start on Monday. A Month/Week switch (remembered in
 _add("onboarding", how=["“Care home or home care” is an industry, and like healthcare is offered cover by location; the UK is selected to start with, and Continue says why it's disabled."])
 _add("team", how=["Staff see colleagues' names, roles, departments, locations and who's off, not emails, contracts, FTE or start and leaving dates."],
      code=[("src/app/api/team-members/route.ts", "Staff view of the team list")])
-_add("slack", how=["The Slack and Jira cards in Settings are shown to admins and managers only."])
+_add("slack", how=["The Slack and Jira settings are shown to admins and managers only."])
 _add("calendar", how=["Staff see colleagues' approved leave as “Away” in grey, and their own with its type (leave privacy); /api/leave-calendar sends only dates, names and the type as the viewer may see it."],
      code=[("src/app/api/leave-calendar/route.ts", "Calendar leave, as each viewer may see it")])
 _add("leaveprivacy", how=["Now also on the staff calendar: colleagues show as “Away”."])

@@ -7,7 +7,8 @@ import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/com
 import { Badge } from "@/components/ui/badge";
 import { Dialog } from "@/components/ui/dialog";
 import { useToast } from "@/components/ui/toast";
-import { ArrowLeft, CreditCard, FileText } from "lucide-react";
+import { CreditCard, FileText } from "lucide-react";
+import { SettingsPage } from "@/components/settings/settings-page";
 import { BillingTaxSection, type TaxId } from "@/components/billing/tax-section";
 
 type BillingSummary = {
@@ -112,17 +113,17 @@ export default function BillingPage() {
 
   if (loading) {
     return (
-      <div className="max-w-2xl">
+      <SettingsPage title="Billing" description="Manage your Coverboard subscription">
         <p className="text-sm text-stone">Loading billing…</p>
-      </div>
+      </SettingsPage>
     );
   }
 
   if (!summary) {
     return (
-      <div className="max-w-2xl">
+      <SettingsPage title="Billing" description="Manage your Coverboard subscription">
         <p className="text-sm text-short">Could not load billing information.</p>
-      </div>
+      </SettingsPage>
     );
   }
 
@@ -163,24 +164,10 @@ export default function BillingPage() {
     : null;
 
   return (
-    <div className="grid grid-cols-1 items-start gap-6 xl:grid-cols-2">
-      <div className="col-span-full flex items-center gap-3">
-        <Link
-          href="/settings"
-          className="rounded-md p-1.5 text-stone hover:bg-mist hover:text-slate"
-        >
-          <ArrowLeft size={18} />
-        </Link>
-        <div>
-          <h1 className="text-ink text-headline">Billing</h1>
-          <p className="text-sm text-stone">
-            Manage your Coverboard subscription
-          </p>
-        </div>
-      </div>
-
+    <SettingsPage title="Billing" description="Manage your Coverboard subscription">
+      <div className="space-y-6">
       {summary.cancelAtPeriodEnd && (
-        <div className="col-span-full flex flex-col gap-3 rounded-md border border-rest/25 bg-rest-wash p-4 text-sm text-rest sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex flex-col gap-3 rounded-md border border-rest/25 bg-rest-wash p-4 text-sm text-rest sm:flex-row sm:items-center sm:justify-between">
           <p>
             {summary.pendingDowngradeToFree ? (
               accessEndsLabel ? (
@@ -224,7 +211,6 @@ export default function BillingPage() {
         </div>
       )}
 
-      <div className="space-y-6">
       <Card>
         <CardHeader>
           <CardTitle className="flex items-center gap-2 text-base">
@@ -360,8 +346,6 @@ export default function BillingPage() {
         </CardContent>
       </Card>
 
-      </div>
-
       <BillingTaxSection
         billingCountry={summary.billingCountry}
         taxIds={summary.taxIds ?? []}
@@ -432,6 +416,7 @@ export default function BillingPage() {
           </button>
         </div>
       </Dialog>
-    </div>
+      </div>
+    </SettingsPage>
   );
 }

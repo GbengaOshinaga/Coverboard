@@ -80,6 +80,6 @@ These rows must still be imported (with `zero_pay_week,true`). The 52-week avera
 
 ## Tips
 
-- **Keep weekly earnings up to date as you process payroll.** A monthly drop-in is easier than a one-off backfill of 52 weeks. Settings → Holiday pay earnings history flags any employee falling behind.
+- **Keep weekly earnings up to date as you process payroll.** A monthly drop-in is easier than a one-off backfill of 52 weeks. Settings → Holiday pay flags any employee falling behind.
 - **Imports are append-only.** To correct a single row, edit it in place from the table. To redo a whole period, delete the affected rows first.
 - **The file is parsed client-side.** Sensitive earnings data only leaves the browser when you click commit, and only the validated rows are sent to the API.
