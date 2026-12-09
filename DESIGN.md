@@ -575,6 +575,6 @@ When implementing or proposing UI for Coverboard, follow this file rather than i
 
 - This system records the brand as it should be used going forward. The live logo, `themeColor` and some buttons still use the old Tailwind blue `#2563EB`; recolour them to Coverboard Teal. Parts of the app also still use default Tailwind greens, emerald, amber and red. Prefer the tokens here for new work, and migrate old chips when those screens are next edited.
 - Dark mode is not offered. Harbour is an inverse band, not a theme.
-- Motion is limited to a short rise on marketing fragments (`rise`, 0.5s). The app should not animate colour changes in a way that hides a short shift.
+- Motion is short and never needed to understand a screen. Marketing: the hero headline blurs into focus, and feature cards and steps fade up once as they scroll into view (`rise`, 0.5s, for other fragments). App: dashboard counts count up, "Could cover" rows arrive one after another, onboarding steps fill and tick, toasts slide in and can be swiped away, buttons give slightly when pressed, and approving below minimum is a press-and-hold. All of it honours reduced motion. The app should not animate colour changes in a way that hides a short shift.
 - Iconography follows the existing Lucide set, 20-24px in nav, 16px inline, 1.75-2px stroke, currentColor.
 - Statutory pay, the parental tracker, right to work, the audit log and plan names should be worded as they are on coverboard.io; this file does not change the product offer.

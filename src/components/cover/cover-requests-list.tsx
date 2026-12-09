@@ -8,6 +8,7 @@ type Offer = {
   date: string;
   status: "PENDING" | "ACCEPTED" | "DECLINED" | "CANCELLED" | "FILLED" | "WITHDRAWN";
   offeredBy: string | null;
+  askedByYou: boolean;
   shiftName: string;
   startTime: string;
   endTime: string;
@@ -21,7 +22,7 @@ const STATUS: Record<Offer["status"], { label: string; cls: string }> = {
   PENDING: { label: "Waiting for you", cls: "bg-rest-wash text-rest" },
   ACCEPTED: { label: "You're covering", cls: "bg-available-wash text-available" },
   DECLINED: { label: "Declined", cls: "bg-mist text-slate" },
-  CANCELLED: { label: "Withdrawn by your manager", cls: "bg-mist text-slate" },
+  CANCELLED: { label: "Withdrawn", cls: "bg-mist text-slate" },
   // Someone else took it, or the gap closed another way: either way it isn't needed.
   FILLED: { label: "No longer needed", cls: "bg-mist text-slate" },
   WITHDRAWN: { label: "You dropped out", cls: "bg-mist text-slate" },
@@ -32,7 +33,16 @@ const todayIso = () => {
   return `${t.getFullYear()}-${String(t.getMonth() + 1).padStart(2, "0")}-${String(t.getDate()).padStart(2, "0")}`;
 };
 
-export function CoverRequestsList() {
+/** Who hears about an answer: the person who asked, by name where we have it. */
+function asker(o: Offer | undefined): string | null {
+  if (!o || o.askedByYou) return null;
+  return o.offeredBy ?? "The person who asked";
+}
+
+/** " Sam Patel has been told.", or nothing when they asked themselves. */
+const toldText = (o: Offer | undefined) => (asker(o) ? ` ${asker(o)} has been told.` : "");
+
+export function CoverRequestsList({ asksOthers = false }: { asksOthers?: boolean }) {
   const [offers, setOffers] = useState<Offer[] | null>(null);
   const [busy, setBusy] = useState<string | null>(null);
   const [confirmDrop, setConfirmDrop] = useState<string | null>(null);
@@ -48,6 +58,7 @@ export function CoverRequestsList() {
   }, [load]);
 
   async function respond(id: string, accept: boolean) {
+    const offer = offers?.find((o) => o.id === id);
     setBusy(id);
     setMessage(null);
     try {
@@ -62,7 +73,7 @@ export function CoverRequestsList() {
       } else if (data.status === "FILLED") {
         setMessage({ id, text: "Thanks. This shift doesn't need cover any more.", tone: "ok" });
       } else if (data.status === "ACCEPTED") {
-        setMessage({ id, text: "Thanks, you're on the shift. Your manager has been told.", tone: "ok" });
+        setMessage({ id, text: `Thanks, you're on the shift.${toldText(offer)}`, tone: "ok" });
       }
       await load();
     } finally {
@@ -71,6 +82,7 @@ export function CoverRequestsList() {
   }
 
   async function dropOut(id: string) {
+    const offer = offers?.find((o) => o.id === id);
     setBusy(id);
     setMessage(null);
     try {
@@ -78,7 +90,7 @@ export function CoverRequestsList() {
       const data = await res.json().catch(() => ({}));
       setMessage(
         res.ok
-          ? { id, text: "You're off this shift. Your manager has been told.", tone: "ok" }
+          ? { id, text: `You're off this shift.${toldText(offer)}`, tone: "ok" }
           : { id, text: data.error || "Something went wrong", tone: "error" }
       );
       setConfirmDrop(null);
@@ -94,8 +106,9 @@ export function CoverRequestsList() {
   if (offers.length === 0) {
     return (
       <div className="rounded-lg border border-line bg-paper p-6 text-sm text-stone">
-        No cover requests right now. When a manager asks you to cover a shift,
-        it&apos;ll appear here and you&apos;ll get an email.
+        {asksOthers
+          ? "No one has asked you to cover a shift. If they do, it'll appear here and you'll get an email."
+          : "No cover requests right now. When you're asked to cover a shift, it'll appear here and you'll get an email."}
       </div>
     );
   }
@@ -111,7 +124,7 @@ export function CoverRequestsList() {
               </p>
               <p className="text-sm text-stone">
                 {o.startTime}–{o.endTime} · {o.locationName}
-                {o.offeredBy ? ` · asked by ${o.offeredBy}` : ""}
+                {o.askedByYou ? " · you added yourself" : o.offeredBy ? ` · asked by ${o.offeredBy}` : ""}
               </p>
             </div>
             <span className={`rounded-full px-2 py-0.5 text-xs font-medium ${STATUS[o.status].cls}`}>
@@ -132,7 +145,10 @@ export function CoverRequestsList() {
             <div className="mt-3 flex flex-wrap items-center gap-2 text-sm">
               {confirmDrop === o.id ? (
                 <>
-                  <span className="text-slate">Drop out? Your manager will be told the shift is short again.</span>
+                  <span className="text-slate">
+                    Drop out?{" "}
+                    {asker(o) ? `${asker(o)} will be told the shift is short again.` : "The shift will be short again."}
+                  </span>
                   <Button size="sm" variant="destructive" onClick={() => dropOut(o.id)} disabled={busy === o.id}>
                     Yes, drop out
                   </Button>

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import CountUp from "@/components/motion/count-up";
 import { EmploymentType } from "@prisma/client";
 import { requireActiveSession } from "@/lib/require-active-session";
 import { leaveYearForOrg } from "@/lib/leave-year-server";
@@ -269,7 +270,7 @@ export default async function DashboardPage() {
           <CardContent>
             <div className="flex items-center gap-2">
               <Users className="h-5 w-5 text-stone" />
-              <span className="text-headline tabular-nums">{teamCount}</span>
+              <CountUp to={teamCount} duration={0.8} trigger="load" className="text-headline tabular-nums" />
             </div>
           </CardContent>
         </Card>
@@ -283,7 +284,7 @@ export default async function DashboardPage() {
           <CardContent>
             <div className="flex items-center gap-2">
               <CalendarDays className="h-5 w-5 text-available" />
-              <span className="text-headline tabular-nums">{availableCount}</span>
+              <CountUp to={availableCount} duration={0.8} trigger="load" className="text-headline tabular-nums" />
               <span className="text-sm text-stone">/ {teamCount}</span>
             </div>
           </CardContent>
@@ -298,7 +299,7 @@ export default async function DashboardPage() {
           <CardContent>
             <div className="flex items-center gap-2">
               <Clock className="h-5 w-5 text-leave" />
-              <span className="text-headline tabular-nums">{outTodayCount}</span>
+              <CountUp to={outTodayCount} duration={0.8} trigger="load" className="text-headline tabular-nums" />
             </div>
           </CardContent>
         </Card>
@@ -312,7 +313,7 @@ export default async function DashboardPage() {
           <CardContent>
             <div className="flex items-center gap-2">
               <Clock className="h-5 w-5 text-pending" />
-              <span className="text-headline tabular-nums">{pendingCount}</span>
+              <CountUp to={pendingCount} duration={0.8} trigger="load" className="text-headline tabular-nums" />
             </div>
           </CardContent>
         </Card>
