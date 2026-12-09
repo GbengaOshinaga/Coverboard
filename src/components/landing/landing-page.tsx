@@ -15,6 +15,8 @@ import {
   Check,
   ArrowRight,
 } from "lucide-react";
+import { BlurText } from "@/components/motion/blur-text";
+import { FadeIn } from "@/components/motion/fade-in";
 import { LandingNavbar } from "./navbar";
 import { PricingSection } from "./pricing-section";
 import { LandingFooter } from "./footer";
@@ -27,7 +29,7 @@ function HeroSection() {
         <p className="mb-5 text-eyebrow text-brand-pressed">Staff cover for UK shift-based teams</p>
 
         <h1 className="text-display-md text-ink md:text-display-lg lg:text-display-xl">
-          Know who&apos;s off. Know where you&apos;re short.
+          <BlurText text="Know who's off. Know where you're short." />
         </h1>
 
         <p className="mt-6 mx-auto max-w-2xl text-body-lg text-slate">
@@ -320,12 +322,12 @@ function FeaturesSection() {
         </div>
 
         <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {pillars.map((p) => (
-            <div key={p.title} className="rounded-lg border border-flax bg-paper p-6">
+          {pillars.map((p, i) => (
+            <FadeIn key={p.title} delay={i * 0.08} className="rounded-lg border border-flax bg-paper p-6">
               <p.preview />
               <h3 className="mt-6 text-title text-ink">{p.title}</h3>
               <p className="mt-1 text-base text-slate">{p.description}</p>
-            </div>
+            </FadeIn>
           ))}
         </div>
 
@@ -563,11 +565,13 @@ function HowItWorksSection() {
         </div>
 
         <ol className="grid sm:grid-cols-2 lg:grid-cols-4 gap-8">
-          {steps.map((s) => (
+          {steps.map((s, i) => (
             <li key={s.step}>
-              <p className="mb-3 text-title tabular-nums text-brand-pressed">{s.step}</p>
-              <h3 className="mb-2 text-title text-ink">{s.title}</h3>
-              <p className="text-base text-slate">{s.description}</p>
+              <FadeIn delay={i * 0.08}>
+                <p className="mb-3 text-title tabular-nums text-brand-pressed">{s.step}</p>
+                <h3 className="mb-2 text-title text-ink">{s.title}</h3>
+                <p className="text-base text-slate">{s.description}</p>
+              </FadeIn>
             </li>
           ))}
         </ol>
