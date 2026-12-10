@@ -6,6 +6,7 @@
 
 import { MotionConfig, motion } from "motion/react";
 import type { ReactNode } from "react";
+import { cn } from "@/lib/utils";
 
 export function FadeIn({
   children,
@@ -20,7 +21,7 @@ export function FadeIn({
   return (
     <MotionConfig reducedMotion="user">
       <motion.div
-        className={className}
+        className={cn("motion-fallback", className)}
         initial={{ opacity: 0, y: 16 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, margin: "0px 0px -10% 0px" }}

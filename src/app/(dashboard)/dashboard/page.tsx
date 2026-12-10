@@ -270,7 +270,7 @@ export default async function DashboardPage() {
           <CardContent>
             <div className="flex items-center gap-2">
               <Users className="h-5 w-5 text-stone" />
-              <CountUp to={teamCount} duration={0.8} trigger="load" className="text-headline tabular-nums" />
+              <CountUp to={teamCount} duration={0.8} className="text-headline tabular-nums" />
             </div>
           </CardContent>
         </Card>
@@ -284,7 +284,7 @@ export default async function DashboardPage() {
           <CardContent>
             <div className="flex items-center gap-2">
               <CalendarDays className="h-5 w-5 text-available" />
-              <CountUp to={availableCount} duration={0.8} trigger="load" className="text-headline tabular-nums" />
+              <CountUp to={availableCount} duration={0.8} className="text-headline tabular-nums" />
               <span className="text-sm text-stone">/ {teamCount}</span>
             </div>
           </CardContent>
@@ -299,7 +299,7 @@ export default async function DashboardPage() {
           <CardContent>
             <div className="flex items-center gap-2">
               <Clock className="h-5 w-5 text-leave" />
-              <CountUp to={outTodayCount} duration={0.8} trigger="load" className="text-headline tabular-nums" />
+              <CountUp to={outTodayCount} duration={0.8} className="text-headline tabular-nums" />
             </div>
           </CardContent>
         </Card>
@@ -313,7 +313,7 @@ export default async function DashboardPage() {
           <CardContent>
             <div className="flex items-center gap-2">
               <Clock className="h-5 w-5 text-pending" />
-              <CountUp to={pendingCount} duration={0.8} trigger="load" className="text-headline tabular-nums" />
+              <CountUp to={pendingCount} duration={0.8} className="text-headline tabular-nums" />
             </div>
           </CardContent>
         </Card>

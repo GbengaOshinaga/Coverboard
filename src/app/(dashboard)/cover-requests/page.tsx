@@ -15,10 +15,10 @@ export default async function CoverRequestsPage() {
       <div>
         <h1 className="text-ink text-headline">Cover requests</h1>
         <p className="text-sm text-stone">
-          {asksOthers ? "Shifts you've been asked to cover yourself." : "Shifts you've been asked to cover."} Accept
-          and you&apos;re on the shift; decline and whoever asked is told.
+          Shifts you&apos;ve been asked to cover. Accept and you&apos;re on the shift; decline and whoever asked is
+          told.
           {asksOthers &&
-            " When people answer cover you've asked for, you get an email, and the answer shows on your dashboard for a week."}
+            " Cover you've asked other people for isn't listed here: when they answer, you get an email, and the answer shows on your dashboard for a week."}
         </p>
       </div>
       <CoverRequestsList asksOthers={asksOthers} />

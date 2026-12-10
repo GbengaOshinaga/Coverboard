@@ -9,6 +9,7 @@
 
 import { MotionConfig, motion, type Variants } from "motion/react";
 import type { ComponentProps } from "react";
+import { cn } from "@/lib/utils";
 
 const list: Variants = {
   hidden: {},
@@ -28,6 +29,6 @@ export function AnimatedList(props: ComponentProps<typeof motion.ul>) {
   );
 }
 
-export function AnimatedListItem(props: ComponentProps<typeof motion.li>) {
-  return <motion.li variants={item} {...props} />;
+export function AnimatedListItem({ className, ...props }: ComponentProps<typeof motion.li>) {
+  return <motion.li variants={item} className={cn("motion-fallback", className)} {...props} />;
 }

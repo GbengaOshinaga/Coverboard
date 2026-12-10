@@ -2,7 +2,7 @@ import Link from "next/link";
 import { FileWarning } from "lucide-react";
 import { prisma } from "@/lib/prisma";
 import { hasFeatureForEnum } from "@/lib/planFeatures";
-import { fitNoteDueLabel, selectOverdueFitNotes } from "@/lib/fit-note-alerts";
+import { fitNoteDueDates, selectOverdueFitNotes } from "@/lib/fit-note-alerts";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 
 
@@ -55,8 +55,11 @@ export async function FitNotesDue({ organizationId }: { organizationId: string }
           {overdue.map((o) => (
             <li key={o.leaveId} className="flex items-center justify-between gap-3 py-2">
               <span className="font-medium text-ink">{o.userName}</span>
-              <span className="text-xs text-stone">
-                {fitNoteDueLabel(o)}
+              <span className="flex flex-wrap items-center justify-end gap-2 text-right text-xs text-slate">
+                {fitNoteDueDates(o)}
+                {o.ended && (
+                  <span className="rounded-full bg-mist px-2 py-0.5 font-medium text-ink">Back at work</span>
+                )}
               </span>
             </li>
           ))}

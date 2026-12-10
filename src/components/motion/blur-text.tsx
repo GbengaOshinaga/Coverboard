@@ -30,7 +30,7 @@ export function BlurText({
           {words.map((word, i) => (
             <Fragment key={i}>
               <motion.span
-                className="inline-block will-change-[filter,transform]"
+                className="motion-fallback inline-block will-change-[filter,transform]"
                 initial={{ opacity: 0, filter: "blur(8px)", y: 8 }}
                 animate={{ opacity: 1, filter: "blur(0px)", y: 0 }}
                 transition={{

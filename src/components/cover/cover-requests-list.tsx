@@ -124,7 +124,7 @@ export function CoverRequestsList({ asksOthers = false }: { asksOthers?: boolean
               </p>
               <p className="text-sm text-stone">
                 {o.startTime}–{o.endTime} · {o.locationName}
-                {o.askedByYou ? " · you added yourself" : o.offeredBy ? ` · asked by ${o.offeredBy}` : ""}
+                {o.askedByYou ? " · you asked yourself" : o.offeredBy ? ` · asked by ${o.offeredBy}` : ""}
               </p>
             </div>
             <span className={`rounded-full px-2 py-0.5 text-xs font-medium ${STATUS[o.status].cls}`}>
