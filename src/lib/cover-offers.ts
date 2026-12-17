@@ -497,6 +497,7 @@ export async function listCoverOffersFor(userId: string, organizationId: string)
       id: true,
       date: true,
       status: true,
+      offeredById: true,
       offeredBy: { select: { name: true } },
       shiftType: { select: { name: true, startTime: true, endTime: true, region: { select: { name: true } } } },
     },
@@ -506,6 +507,8 @@ export async function listCoverOffersFor(userId: string, organizationId: string)
     date: r.date.toISOString().slice(0, 10),
     status: r.status,
     offeredBy: r.offeredBy?.name ?? null,
+    // A manager can ask themselves; then there's no one else to tell.
+    askedByYou: r.offeredById === userId,
     shiftName: r.shiftType.name,
     startTime: r.shiftType.startTime,
     endTime: r.shiftType.endTime,

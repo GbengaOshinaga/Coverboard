@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import { MotionReady } from "@/components/motion/motion-ready";
 import { Inter } from "next/font/google";
 import "./globals.css";
 import { Providers } from "@/components/providers";
@@ -54,6 +55,10 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body className={inter.className} suppressHydrationWarning>
+        <noscript>
+          <style>{`.motion-fallback{animation:none!important;opacity:1!important;transform:none!important;filter:none!important}`}</style>
+        </noscript>
+        <MotionReady />
         <Providers>{children}</Providers>
         <CookieBanner />
         <PwaRegister />

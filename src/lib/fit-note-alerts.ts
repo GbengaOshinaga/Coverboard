@@ -66,14 +66,25 @@ export type OverdueFitNote = {
 
 const DAY_MONTH = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "short", timeZone: "UTC" });
 
+type LabelInput = Pick<OverdueFitNote, "startDate" | "endDate" | "daysOff" | "ended">;
+
 /**
- * One wording for an overdue fit note, used by the dashboard, the leave
- * operations report and the Monday email: "Off since 14 Sept · day 22", or
- * for an absence that's over, "Off 14–25 Sept (12 calendar days) · ended".
+ * The dates and days of an overdue fit note: "Off since 14 Sept · day 22",
+ * or for an absence that's over, "Off 14 Sept–25 Sept · 12 days including
+ * weekends". Fit notes count every day, so this can be more than the working
+ * days Requests shows for the same absence; saying so avoids a mismatch.
  */
-export function fitNoteDueLabel(o: Pick<OverdueFitNote, "startDate" | "endDate" | "daysOff" | "ended">): string {
+export function fitNoteDueDates(o: LabelInput): string {
   if (!o.ended) return `Off since ${DAY_MONTH.format(o.startDate)} · day ${o.daysOff}`;
-  return `Off ${DAY_MONTH.format(o.startDate)}–${DAY_MONTH.format(o.endDate)} (${o.daysOff} calendar days) · ended`;
+  return `Off ${DAY_MONTH.format(o.startDate)}–${DAY_MONTH.format(o.endDate)} · ${o.daysOff} days including weekends`;
+}
+
+/**
+ * One wording for an overdue fit note, used by the leave operations report
+ * and the Monday email; the dashboard shows the dates and a Back at work tag.
+ */
+export function fitNoteDueLabel(o: LabelInput): string {
+  return o.ended ? `${fitNoteDueDates(o)} · back at work` : fitNoteDueDates(o);
 }
 
 /** Statutory sickness leaves — SSP, Sick leave variants, etc. */
