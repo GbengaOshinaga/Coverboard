@@ -100,7 +100,7 @@ export function SettingsMenu() {
       aria-label="Settings sections"
       // Until the other sections load, there's nowhere to jump to.
       hidden={items.length < 2}
-      className="sticky top-14 z-10 -mx-4 mb-6 border-b border-line bg-paper md:top-16 md:-mx-6 lg:-mx-8 xl:top-24 xl:col-start-2 xl:row-span-2 xl:row-start-1 xl:mx-0 xl:mb-0 xl:self-start xl:border-b-0"
+      className="sticky top-14 z-10 -mx-4 mb-6 border-b border-line bg-paper md:top-16 md:-mx-6 lg:-mx-8 xl:top-24 xl:col-start-2 xl:row-span-2 xl:row-start-1 xl:mx-0 xl:mb-0 xl:self-start xl:border-b-0 short-screen:static"
     >
       <ul
         ref={row}

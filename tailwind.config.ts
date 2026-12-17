@@ -35,6 +35,9 @@ const config: Config = {
   ],
   theme: {
     extend: {
+      // A short window, as at 300% zoom: things that stick to the top would
+      // take a large share of the screen and hide what scrolls under them.
+      screens: { "short-screen": { raw: "(max-height: 500px)" } },
       colors: tokens,
       // New names here also need adding to src/lib/utils.ts, or cn() will
       // mistake them for text colours.
