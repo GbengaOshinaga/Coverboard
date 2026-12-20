@@ -116,14 +116,15 @@ export function DayCell({
           </div>
         ))}
         {shown.map((event) => {
-          // Named where it starts and again each Monday; a thin bar in between.
+          // Named where it starts and again each Monday; in between, the same
+          // chip without the name, so a long absence reads as one band.
           const named = event.isStart || expanded || date.getDay() === 1;
           return (
             <div
               key={event.id}
               className={cn(
                 "truncate text-[11px] font-medium sm:text-xs",
-                named ? "px-0.5 py-px sm:px-1 sm:py-0.5" : "h-1",
+                "px-0.5 py-px sm:px-1 sm:py-0.5",
                 event.isStart && "rounded-l",
                 event.isEnd && "rounded-r",
                 !event.isStart && !event.isEnd && "rounded-none"
@@ -132,13 +133,11 @@ export function DayCell({
               style={
                 event.pending
                   ? { ...leaveChipStyle(event.color), boxShadow: `inset 0 0 0 1px ${event.color}`, backgroundColor: "white" }
-                  : named
-                    ? leaveChipStyle(event.color)
-                    : { backgroundColor: `color-mix(in srgb, ${event.color} 45%, white)` }
+                  : leaveChipStyle(event.color)
               }
               title={`${event.userName}, ${event.leaveTypeName}${event.pending ? " (waiting for approval)" : ""}`}
             >
-              {named && (
+              {named ? (
                 <>
                   {/* A phone's cell fits a first name. */}
                   <span className={expanded ? "hidden" : "sm:hidden"}>{event.userName.split(" ")[0]}</span>
@@ -147,6 +146,8 @@ export function DayCell({
                     {event.pending ? " (pending)" : ""}
                   </span>
                 </>
+              ) : (
+                <span aria-hidden>{"\u00a0"}</span>
               )}
             </div>
           );

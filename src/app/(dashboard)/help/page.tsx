@@ -164,7 +164,8 @@ function supportFor(
       reply: REPLY.standard,
       planNote: (
         <>
-          Your trial ended on {DATE_FMT.format(trial.endsAt)}. {FASTER_ON}
+          {isAdmin ? "Your" : "Your team's"} trial ended on {DATE_FMT.format(trial.endsAt)}. We&apos;ll still
+          answer your emails.
           {billingLink}
         </>
       ),
@@ -212,7 +213,7 @@ export default async function HelpPage() {
   const howTos = canManage ? MANAGER_HOW_TOS : STAFF_HOW_TOS;
 
   return (
-    <div className="max-w-3xl space-y-6">
+    <div className="mx-auto max-w-3xl space-y-6">
       <h1 className="text-ink text-headline">
         Help &amp; contact
       </h1>

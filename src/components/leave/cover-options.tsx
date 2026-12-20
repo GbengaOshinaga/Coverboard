@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { AnimatedList, AnimatedListItem } from "@/components/motion/animated-list";
 import type { CoverCandidate, CoverOfferSummary, RuledOutMember } from "@/lib/shiftCover";
 
 const CONTRACT_LABELS: Record<string, string> = {
@@ -160,9 +161,9 @@ export function CoverOptions({
       <p className="pt-1 text-xs font-medium text-stone">
         {candidates.length > 0 ? "Could cover" : "No one free to cover"}
       </p>
-      <ul className="divide-y divide-line">
+      <AnimatedList className="divide-y divide-line">
         {candidates.map((c) => (
-          <li key={c.id} className="flex items-center justify-between gap-3 py-1.5">
+          <AnimatedListItem key={c.id} className="flex items-center justify-between gap-3 py-1.5">
             <div className="min-w-0">
               <p className="text-sm font-medium">{c.name}</p>
               <p className="text-xs text-stone">
@@ -180,10 +181,10 @@ export function CoverOptions({
               )}
             </div>
             {candidateAction(c.id)}
-          </li>
+          </AnimatedListItem>
         ))}
         {ruledOut.slice(0, MAX_RULED_OUT).map((o) => (
-          <li key={o.id} className="flex items-center justify-between gap-3 py-1.5">
+          <AnimatedListItem key={o.id} className="flex items-center justify-between gap-3 py-1.5">
             <div className="min-w-0">
               <p className="text-sm text-stone line-through">{o.name}</p>
               {o.note && <p className="truncate text-xs text-stone">{o.note}</p>}
@@ -199,9 +200,9 @@ export function CoverOptions({
             >
               {o.reason === "rest" ? (o.coverClash ? "Already covering" : "Needs 11h rest") : "On leave"}
             </span>
-          </li>
+          </AnimatedListItem>
         ))}
-      </ul>
+      </AnimatedList>
       {canAsk && candidates.length > 0 && (
         <p className="pb-1 text-xs text-stone">
           Ask sends them a request to accept or decline. The first to accept

@@ -62,3 +62,14 @@
     scrollbar-width: thin;
   }
 }
+
+/* Animated content (src/components/motion) starts hidden until JavaScript
+   runs. If it hasn't after 1.5s, show it anyway; MotionReady turns this off
+   once the page is interactive. */
+@keyframes motion-fallback-reveal {
+  from { opacity: 0; }
+  to { opacity: 1; transform: none; filter: none; }
+}
+html:not([data-motion-ready]) .motion-fallback {
+  animation: motion-fallback-reveal 0s linear 1.5s both;
+}

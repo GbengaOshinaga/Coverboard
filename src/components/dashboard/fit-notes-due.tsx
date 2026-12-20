@@ -2,7 +2,7 @@ import Link from "next/link";
 import { FileWarning } from "lucide-react";
 import { prisma } from "@/lib/prisma";
 import { hasFeatureForEnum } from "@/lib/planFeatures";
-import { fitNoteDueLabel, selectOverdueFitNotes } from "@/lib/fit-note-alerts";
+import { fitNoteDueDates, selectOverdueFitNotes } from "@/lib/fit-note-alerts";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 
 
@@ -10,6 +10,10 @@ import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/com
  * Sickness absences past day 7 without fit notes recorded. Same rule (and
  * plan) as the Monday fit-note alert email and the leave operations report,
  * so all three agree. Renders nothing when there's nothing to chase.
+ *
+ * On Scale and Pro the Operations tab of Reports lists them, so the dashboard
+ * shows only how many and links there. Starter and Growth can't open that
+ * tab, so they keep the list here.
  */
 export async function FitNotesDue({ organizationId }: { organizationId: string }) {
   const org = await prisma.organization.findUnique({
@@ -39,6 +43,32 @@ export async function FitNotesDue({ organizationId }: { organizationId: string }
   const overdue = selectOverdueFitNotes(leaves, now);
   if (overdue.length === 0) return null;
 
+  if (hasFeatureForEnum(org.plan, "absence_analytics")) {
+    const people = new Set(overdue.map((o) => o.userId)).size;
+    return (
+      <Card>
+        <CardHeader>
+          <CardTitle className="flex items-center gap-2">
+            <FileWarning className="h-5 w-5 text-rest" />
+            Fit notes due
+          </CardTitle>
+          <CardDescription>
+            {people === 1 ? "1 person has" : `${people} people have`} been off sick for more than 7 days without a fit
+            note recorded.
+          </CardDescription>
+        </CardHeader>
+        <CardContent>
+          <Link
+            href="/reports?tab=operations"
+            className="inline-block text-sm font-medium text-brand hover:text-brand-pressed"
+          >
+            See who in Reports →
+          </Link>
+        </CardContent>
+      </Card>
+    );
+  }
+
   return (
     <Card>
       <CardHeader>
@@ -55,8 +85,11 @@ export async function FitNotesDue({ organizationId }: { organizationId: string }
           {overdue.map((o) => (
             <li key={o.leaveId} className="flex items-center justify-between gap-3 py-2">
               <span className="font-medium text-ink">{o.userName}</span>
-              <span className="text-xs text-stone">
-                {fitNoteDueLabel(o)}
+              <span className="flex flex-wrap items-center justify-end gap-2 text-right text-xs text-slate">
+                {fitNoteDueDates(o)}
+                {o.ended && (
+                  <span className="rounded-full bg-mist px-2 py-0.5 font-medium text-ink">Back at work</span>
+                )}
               </span>
             </li>
           ))}

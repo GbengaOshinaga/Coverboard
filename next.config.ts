@@ -103,6 +103,10 @@ const nextConfig: NextConfig = {
       },
     ];
   },
+  async redirects() {
+    // The page is called Locations but lives at /settings/regions.
+    return [{ source: "/settings/locations", destination: "/settings/regions", permanent: false }];
+  },
   async rewrites() {
     return [
       {
