@@ -18,8 +18,21 @@ export function SettingsMenu() {
   // Whether the row has links out of sight on either side.
   const [more, setMore] = useState({ left: false, right: false });
   // A section near the end can't reach the top, so the one picked stays marked
-  // until the person scrolls.
-  const picked = useRef(false);
+  // until the page moves from where the jump left it: "pending" until the jump
+  // has happened, then that scroll position. Any scroll counts, whether by
+  // wheel, touch, keys or dragging the scrollbar.
+  const picked = useRef<"pending" | number | null>(null);
+  const pick = useCallback((id: string) => {
+    picked.current = "pending";
+    setCurrent(id);
+    // The jump happens after the click; note where it landed.
+    requestAnimationFrame(() =>
+      requestAnimationFrame(() => {
+        const scroller = document.getElementById(id)?.closest("main")?.parentElement;
+        picked.current = scroller ? scroller.scrollTop : null;
+      })
+    );
+  }, []);
 
   // After every render of the page: sections appear as its data loads.
   useEffect(() => {
@@ -32,19 +45,22 @@ export function SettingsMenu() {
     // A link straight to a section that wasn't there when the page opened.
     const wanted = window.location.hash.slice(1);
     if (wanted && found.some((f) => f.id === wanted) && !items.some((i) => i.id === wanted)) {
-      picked.current = true;
-      setCurrent(wanted);
       document.getElementById(wanted)?.scrollIntoView();
+      pick(wanted);
     }
   });
 
   useEffect(() => {
     if (items.length === 0) return;
     const mark = () => {
-      if (picked.current) return;
+      if (picked.current === "pending") return;
       const sections = items.map((i) => document.getElementById(i.id)).filter((s) => s !== null);
       const scroller = sections[0]?.closest("main")?.parentElement;
       if (!scroller) return;
+      if (picked.current !== null) {
+        if (Math.abs(scroller.scrollTop - picked.current) < 2) return;
+        picked.current = null;
+      }
       // Where a jump puts a heading, just below the bars.
       const top =
         scroller.getBoundingClientRect().top +
@@ -61,17 +77,10 @@ export function SettingsMenu() {
       const passed = sections.filter((s) => s.getBoundingClientRect().top <= line + 1);
       setCurrent((passed.at(-1) ?? sections[0]).id);
     };
-    const release = () => {
-      picked.current = false;
-    };
     mark();
     // The page scrolls inside the shell, not the window, hence capture.
     window.addEventListener("scroll", mark, { capture: true, passive: true });
-    for (const e of ["wheel", "touchmove", "keydown", "pointerdown"]) window.addEventListener(e, release, { passive: true });
-    return () => {
-      window.removeEventListener("scroll", mark, { capture: true });
-      for (const e of ["wheel", "touchmove", "keydown", "pointerdown"]) window.removeEventListener(e, release);
-    };
+    return () => window.removeEventListener("scroll", mark, { capture: true });
   }, [items]);
 
   // Keep the current link in view in the row, without moving the page.
@@ -112,10 +121,7 @@ export function SettingsMenu() {
             <a
               href={`#${i.id}`}
               aria-current={current === i.id ? "location" : undefined}
-              onClick={() => {
-                picked.current = true;
-                setCurrent(i.id);
-              }}
+              onClick={() => pick(i.id)}
               className={cn(
                 "flex min-h-11 items-center whitespace-nowrap rounded-md px-3 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand xl:min-h-10",
                 current === i.id ? "bg-brand-wash text-brand-pressed" : "text-slate hover:bg-mist"

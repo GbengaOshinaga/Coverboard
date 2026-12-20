@@ -164,7 +164,10 @@ export default function RequestsPage() {
 
     if (res.ok) {
       toast(`Request ${successLabel}`, successKind);
-      fetchRequests();
+      // In place: swapping the list for a skeleton shrank the page, which
+      // jumped to the top and took the request just changed out of sight, so
+      // it looked as if the click had done nothing.
+      fetchRequests({ silent: true });
       // The sidebar's "waiting for approval" count refreshes now, not on the next page.
       window.dispatchEvent(new Event(APPROVALS_CHANGED_EVENT));
       return true;
